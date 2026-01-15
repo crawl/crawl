@@ -79,6 +79,14 @@ class TerminalRecorder(object):
             # state)
             config.set("pidfile", None)
 
+            # Create an async event loop if it is not already running.
+            # It appears to not be copied over on a fork, so the child has its
+            # own event loop.
+            try:
+                asyncio.get_event_loop()
+            except RuntimeError:
+                asyncio.set_event_loop(asyncio.new_event_loop())
+
             # remove server's signal handling for the interim.
             # Note: I haven't found a reliable way to do this, because shared
             # resources are copied on fork. See:
