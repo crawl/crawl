@@ -1257,13 +1257,42 @@ static int _calc_mutation_amusement_value(mutation_type which_mutation)
     return amusement;
 }
 
-static bool _accept_mutation(mutation_type mutat, bool temp, bool catalyst)
+static bool _conflict_unresolvable(const mutation_conflict &conflict,
+                                   mutation_type mutation,
+                                   bool temp,
+                                   bool override)
+{
+    const mutation_type confl_mut = conflict.get_conflict(mutation);
+    if (confl_mut == MUT_NON_MUTATION || you.get_base_mutation_level(confl_mut) == 0)
+        return false;
+
+    const bool innate_only = you.get_base_mutation_level(confl_mut, true, false, false)
+                                    == you.get_base_mutation_level(confl_mut);
+
+    // Can only reduce innate mutations with temporary mutations.
+    if (conflict.is_inverse)
+        return innate_only && !temp;
+
+    // Can only resolve a non-inverse conflict when overriding, which is allowed
+    // for non-innate muts.
+    return innate_only || !override;
+}
+
+static bool _accept_mutation(mutation_type mutat, bool temp, bool catalyst,
+                             bool delete_noninv_conflicts)
 {
     if (!_is_valid_mutation(mutat))
         return false;
 
     if (!mut_is_compatible(mutat, true))
         return false;
+
+    // Don't accept a mutation that will be blocked by a conflict.
+    for (const mutation_conflict& conflict : mut_conflicts)
+    {
+        if (_conflict_unresolvable(conflict, mutat, temp, delete_noninv_conflicts))
+            return false;
+    }
 
     // Devolution gives out permanent badmuts, so we don't want to give it as
     // a temporary mut. Stat mutations are too boring to have a relevant effect
@@ -1336,7 +1365,8 @@ bool is_makhleb_mark(mutation_type mut)
 }
 
 static mutation_type _get_random_mutation(mutation_type mutclass,
-                                          mutation_permanence_class perm)
+                                          mutation_permanence_class perm,
+                                          bool delete_noninv_conflicts)
 {
     mutflag mt;
     switch (mutclass)
@@ -1367,7 +1397,8 @@ static mutation_type _get_random_mutation(mutation_type mutclass,
     {
         mutation_type mut = _get_mut_with_flag(mt);
         if (_accept_mutation(mut, perm == MUTCLASS_TEMPORARY,
-                             mutclass == RANDOM_CATALYST_MUTATION))
+                             mutclass == RANDOM_CATALYST_MUTATION,
+                             delete_noninv_conflicts))
         {
             return mut;
         }
@@ -1467,15 +1498,9 @@ static int _handle_conflicting_mutations(mutation_type mutation,
         if (confl_mut == MUT_NON_MUTATION || you.get_base_mutation_level(confl_mut) == 0)
             continue;
 
-        const bool innate_only = you.get_base_mutation_level(confl_mut, true, false, false)
-                                        == you.get_base_mutation_level(confl_mut);
-
-        // We can never delete innate mutations this way, so if there are no
-        // non-innate mutations (and we're not trying to apply to temporary
-        // invertable mutation, which is allowed), immediately fail.
-        if (innate_only && !(conflict.is_inverse && temp))
+        if (_conflict_unresolvable(conflict, mutation, temp, override))
         {
-            dprf("Delete mutation failed: %s conflicting with innate mutation %s.",
+            dprf("Delete mutation failed: %s conflicting with %s.",
                     mutation_name(mutation), mutation_name(confl_mut));
             return -1;
         }
@@ -1483,18 +1508,14 @@ static int _handle_conflicting_mutations(mutation_type mutation,
         // Check if at least one level of the conflicting mutation is temporary.
         const bool temp_b = you.has_temporary_mutation(confl_mut);
 
-        // If these are fundamentally incompatible mutations, fail unless
-        // this is a forced mutation. But if it is, delete all levels of
-        // the conflicting mutation instead, and continue on.
+        // _conflict_unresolvable guarantees that we only reach this when
+        // override is true and there is at least one non-innate level. So it
+        // is safe to delete all levels of the conflicting mutation instead,
+        // and continue on.
         if (!conflict.is_inverse)
         {
-            if (!override)
-                return -1;
-            else
-            {
-                while (delete_single_mutation_level(confl_mut, reason, true));
-                return 0;
-            }
+            while (delete_single_mutation_level(confl_mut, reason, true));
+            return 0;
         }
 
         // For inverse mutations, delete one level of the conflicting
@@ -1924,7 +1945,9 @@ bool mutate(mutation_type which_mutation, const string &reason, bool failMsg,
                                    force_mutation, false);
     }
 
-    mutat = concretize_mut(which_mutation, mutclass);
+    // God-given random mutations delete non-inverse conflicts, but other
+    // forced random mutations do not.
+    mutat = concretize_mut(which_mutation, mutclass, god_gift);
     if (!_is_valid_mutation(mutat))
         return false;
 
@@ -2152,9 +2175,14 @@ bool mutate(mutation_type which_mutation, const string &reason, bool failMsg,
  * If the given mutation is a 'random' type (e.g. RANDOM_GOOD_MUTATION),
  * turn it into a specific appropriate mut (e.g. MUT_HORNS). Otherwise, return
  * the given mut as-is.
+ *
+ * If delete_noninv_conflicts is true, mutations which need to delete
+ * non-inverse conflicts can be rolled in the case of random mutations;
+ * otherwise they are banned.
  */
 mutation_type concretize_mut(mutation_type mut,
-                             mutation_permanence_class mutclass)
+                             mutation_permanence_class mutclass,
+                             bool delete_noninv_conflicts)
 {
     switch (mut)
     {
@@ -2164,7 +2192,7 @@ mutation_type concretize_mut(mutation_type mut,
     case RANDOM_CORRUPT_MUTATION:
     case RANDOM_XOM_MUTATION:
     case RANDOM_CATALYST_MUTATION:
-        return _get_random_mutation(mut, mutclass);
+        return _get_random_mutation(mut, mutclass, delete_noninv_conflicts);
     case RANDOM_SLIME_MUTATION:
         return _get_random_slime_mutation();
     default:
