@@ -1306,10 +1306,14 @@ bool mon_special_ability(monster* mons)
     {
         for (monster_near_iterator mi(mons->pos(), LOS_NO_TRANS); mi; ++mi)
         {
-            if (!mi->wont_attack() && !mi->has_ench(ENCH_MISDIRECTED))
+            if (!mons_aligned(mons, *mi) && !mi->has_ench(ENCH_MISDIRECTED))
             {
                 if (you.aware_of(**mi))
-                    mprf("%s is distracted by your tail.", mi->name(DESC_THE).c_str());
+                {
+                    mprf("%s is distracted by %s.",
+                         mi->name(DESC_THE).c_str(),
+                         mons->friendly() ? "your tail" : mons->name(DESC_THE).c_str());
+                }
                 mi->add_ench(mon_enchant(ENCH_MISDIRECTED, mons, INFINITE_DURATION));
                 mi->target = mons->pos();
                 mi->foe = mons->mindex();
