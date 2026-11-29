@@ -504,7 +504,7 @@ BOOL:    rCorr
 
 NAME:     longbow "Zephyr"
 OBJ:      OBJ_WEAPONS/WPN_LONGBOW
-PLUS:     +12
+PLUS:     +0
 COLOUR:   ETC_GOLD
 TILE:     urand_zephyr
 TILE_EQ:  ZEPHYR
