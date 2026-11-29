@@ -3293,7 +3293,7 @@ string cannot_drink_item_reason(const item_def *item, bool temp,
         return "";
 
     // Oni can drink any potion at any time, provided an enemy is nearby.
-    if (you.has_mutation(MUT_DRUNKEN_BRAWLING) && !get_player_attack_targets().empty())
+    if (you.has_mutation(MUT_DRUNKEN_BRAWLING) && !get_player_attack_targets(true).empty())
         return "";
 
     get_potion_effect(ptyp)->can_quaff(&r, true);
