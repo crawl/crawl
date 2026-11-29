@@ -5148,7 +5148,8 @@ void melee_attack::cleave_setup()
     }
 
     // If sunder will trigger, we need to apply it before finding cleave targets.
-    if (is_sundering_weapon() && attacker->sunder_is_ready())
+    // Ripostes neither trigger nor charge sunder.
+    if (is_sundering_weapon() && attacker->sunder_is_ready() && !is_riposte)
     {
         is_sunder = true;
         attk_cleaves = true;
