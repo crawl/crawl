@@ -672,12 +672,12 @@ struct save_signal_mask
 {
     save_signal_mask()
     {
-        sigprocmask(SIG_SETMASK, nullptr, &old);
+        pthread_sigmask(SIG_SETMASK, nullptr, &old);
     }
 
     ~save_signal_mask()
     {
-        sigprocmask(SIG_SETMASK, &old, nullptr);
+        pthread_sigmask(SIG_SETMASK, &old, nullptr);
     }
 
     sigset_t old;
@@ -700,7 +700,10 @@ wint_t TilesFramework::await_input(bool(*has_console_input)())
     sigset_t signals_to_wait_for;
     sigemptyset(&signals_to_wait_for);
     sigaddset(&signals_to_wait_for, SIGWINCH);
-    sigprocmask(SIG_BLOCK, &signals_to_wait_for, nullptr);
+    sigaddset(&signals_to_wait_for, SIGHUP);
+    sigaddset(&signals_to_wait_for, SIGQUIT);
+    sigaddset(&signals_to_wait_for, SIGINT);
+    pthread_sigmask(SIG_BLOCK, &signals_to_wait_for, nullptr);
 
     while (true)
     {
