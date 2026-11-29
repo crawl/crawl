@@ -7472,7 +7472,7 @@ void xom_end_duel()
 bool xom_duel_active()
 {
     for (monster_iterator mi; mi; ++mi)
-        if (mi->hostile() && !mi->is_peripheral())
+        if (mi->hostile() && !mi->is_peripheral() && !mi->was_created_by(MON_SUMM_MISCAST))
             return true;
 
     return false;

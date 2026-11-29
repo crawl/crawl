@@ -176,7 +176,7 @@ static const map<spschool, miscast_datum> miscast_effects = {
                 int dur = mc_info.source == miscast_source::spell ? 0 : 4;
                 data.set_summoned(source, SPELL_NO_SPELL, summ_dur(dur));
                 data.set_non_actor_summoner(cause);
-                if (dur > 0)
+                if (mc_info.source == miscast_source::spell)
                     data.summon_type = MON_SUMM_MISCAST;
 
                 data.foe = target.mindex();
