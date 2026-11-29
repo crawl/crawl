@@ -5859,6 +5859,7 @@ static void _xom_duel(int)
     // Three major styles, chosen at random:
 
     // 1) Something completely harmless.
+    bool harmless = false;
     if (one_chance_in(20))
     {
         const int to_make = random_range(8, 12);
@@ -5870,6 +5871,7 @@ static void _xom_duel(int)
             if (monster* mons = create_monster(mg))
                 mons->add_ench(mon_enchant(ENCH_SLOWLY_DYING, nullptr, random_range(30, 60)));
         }
+        harmless = true;
     }
     // 2) A very sad Pan lord
     else if (you.experience_level >= 14 && one_chance_in(6))
@@ -5930,6 +5932,15 @@ static void _xom_duel(int)
 
     god_speaks(GOD_XOM, _get_xom_speech("duel").c_str());
     more();
+
+    // Duels from explore effects can only happen if the player is already
+    // healthy, but the much rarer mid-combat ones have no such protection. Try
+    // to avoid being *too* mean.
+    if (!harmless && you.hp * 2 < you.hp_max)
+    {
+        god_speaks(GOD_XOM, "Xom even heals you! (How generous.)");
+        you.heal((you.hp_max * 2 / 3) - you.hp);
+    }
 
     take_note(Note(NOTE_XOM_EFFECT, -1, -1, "duel"), true);
 }
