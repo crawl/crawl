@@ -3963,10 +3963,10 @@ void handle_flame_wave(int lvl)
 
     beam.refine_for_explosion();
     beam.explode(true, true);
-    trigger_battlesphere(&you);
 
     if (lvl > 1)
     {
+        trigger_battlesphere(&you);
         pay_mp(1);
         finalize_mp_cost();
     }
@@ -4062,7 +4062,8 @@ bool handle_searing_ray(actor& agent, int turn)
     }
 
     beam.fire();
-    trigger_battlesphere(&agent);
+    if (agent.is_monster() || turn > 1)
+        trigger_battlesphere(&agent);
 
     if (agent.is_player())
     {
