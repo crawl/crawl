@@ -6353,8 +6353,23 @@ static void _xom_guardian()
                   && mons_class_intel(mon_type) == I_HUMAN
                     ? make_name()
                     : do_mon_name_replacements(getRandMonNameString("bland name"));
-    string other_name = coinflip() ? "Other " : "Not-";
-    string other_other_name = other_name + other_name;
+
+    string other_name = "Other ";
+    string other_other_name = "Other Other ";
+
+    // Smaller chance for other name prefixes
+    switch (random2(5))
+    {
+        case 0:
+            other_name = "Not-";
+            other_other_name = "Not-Not-";
+            break;
+
+        case 1:
+            other_name = "Cooler ";
+            other_other_name = "Even Cooler ";
+            break;
+    }
     for (int i = 0; i < count; ++i)
     {
         if (monster *summons = create_monster(mg))
