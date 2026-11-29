@@ -274,6 +274,7 @@ static void _OLGREB_melee_effects(item_def* /*weapon*/, actor* attacker,
         if (defender->alive())
             defender->poison(attacker, 2, true);
     }
+    atk->trigger_attunement_mp_gain();
 }
 
 ////////////////////////////////////////////////////
@@ -842,13 +843,9 @@ static int _calc_elemental_staff_damage(beam_type flavour,
     return resist_adjust_damage(defender, flavour, postac);
 }
 
-static void _ELEMENTAL_STAFF_melee_effects(item_def*, actor* attacker,
-                                           actor* defender, int, melee_attack* atk)
+static void _do_elemental_staff_damage(actor* attacker, actor* defender,
+                                       melee_attack* atk)
 {
-    const int evoc = attacker->skill(SK_EVOCATIONS, 27);
-    if (!defender->alive() || !(x_chance_in_y(evoc, 27*27) || x_chance_in_y(evoc, 27*27)))
-        return;
-
     const char *verb = nullptr;
     beam_type flavour = BEAM_NONE;
 
@@ -892,6 +889,15 @@ static void _ELEMENTAL_STAFF_melee_effects(item_def*, actor* attacker,
 
     if (defender->alive() && flavour != BEAM_NONE)
         defender->expose_to_element(flavour, 2, attacker);
+}
+
+static void _ELEMENTAL_STAFF_melee_effects(item_def*, actor* attacker,
+                                           actor* defender, int, melee_attack* atk)
+{
+    const int evoc = attacker->skill(SK_EVOCATIONS, 27);
+    if (defender->alive() && (x_chance_in_y(evoc, 27*27) || x_chance_in_y(evoc, 27*27)))
+        _do_elemental_staff_damage(attacker, defender, atk);
+    atk->trigger_attunement_mp_gain();
 }
 
 ///////////////////////////////////////////////////
