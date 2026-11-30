@@ -113,8 +113,12 @@ static int crawl_formatted_mpr(lua_State *ls)
     if (ch < 0 || ch >= NUM_MESSAGE_CHANNELS)
         ch = MSGCH_PLAIN;
 
-    formatted_mpr(formatted_string::parse_string(message),
-                  static_cast<msg_channel_type>(ch));
+    msg_channel_type chan = static_cast<msg_channel_type>(ch);
+    formatted_string parsed_message = formatted_string::parse_string(message);
+
+    // This can call god_message_altar_colour which uses randomness
+    _use_correct_rng(ls, [&] { formatted_mpr(parsed_message, chan); });
+
     return 0;
 }
 
