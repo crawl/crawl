@@ -48,18 +48,6 @@
 # include <time.h>
 #endif
 
- // If running in a user script, use the appropriate RNG.
- // fn must not throw lua errors (or we won't unswitch the RNG), so be sure to
- // parse your parameters outside it.
-template<typename F>
-static auto _use_correct_rng(lua_State* ls, F fn) -> decltype(fn())
-{
-    if (!CLua::is_managed_vm(ls))
-        return fn();
-    rng::generator gen(rng::USER_SCRIPT);
-    return fn();
-}
-
 //
 // User accessible (clua) functions
 //
@@ -91,10 +79,7 @@ static int crawl_mpr(lua_State *ls)
     if (ch < 0 || ch >= NUM_MESSAGE_CHANNELS)
         ch = MSGCH_PLAIN;
 
-    msg_channel_type chan = static_cast<msg_channel_type>(ch);
-
-    // This can call god_message_altar_colour which uses randomness
-    _use_correct_rng(ls, [&] { mprf(chan, "%s", message); });
+    mprf(static_cast<msg_channel_type>(ch), "%s", message);
     return 0;
 }
 
@@ -125,12 +110,8 @@ static int crawl_formatted_mpr(lua_State *ls)
     if (ch < 0 || ch >= NUM_MESSAGE_CHANNELS)
         ch = MSGCH_PLAIN;
 
-    msg_channel_type chan = static_cast<msg_channel_type>(ch);
-    formatted_string parsed_message = formatted_string::parse_string(message);
-
-    // This can call god_message_altar_colour which uses randomness
-    _use_correct_rng(ls, [&] { formatted_mpr(parsed_message, chan); });
-
+    formatted_mpr(formatted_string::parse_string(message),
+                  static_cast<msg_channel_type>(ch));
     return 0;
 }
 
@@ -1060,6 +1041,18 @@ LUARET1(crawl_game_started, boolean, crawl_state.need_save
  * @function stat_gain_prompt
  */
 LUARET1(crawl_stat_gain_prompt, boolean, crawl_state.stat_gain_prompt)
+
+// If running in a user script, use the appropriate RNG.
+// fn must not throw lua errors (or we won't unswitch the RNG), so be sure to
+// parse your parameters outside it.
+template<typename F>
+static auto _use_correct_rng(lua_State *ls, F fn) -> decltype(fn())
+{
+    if (!CLua::is_managed_vm(ls))
+        return fn();
+    rng::generator gen(rng::USER_SCRIPT);
+    return fn();
+}
 
 /*** Return a random number from [0, max).
  * @tparam int max
