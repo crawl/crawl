@@ -79,7 +79,10 @@ static int crawl_mpr(lua_State *ls)
     if (ch < 0 || ch >= NUM_MESSAGE_CHANNELS)
         ch = MSGCH_PLAIN;
 
-    mprf(static_cast<msg_channel_type>(ch), "%s", message);
+    msg_channel_type chan = static_cast<msg_channel_type>(ch);
+
+    // This can call god_message_altar_colour which uses randomness
+    _use_correct_rng(ls, [&] { mprf(chan, "%s", message); });
     return 0;
 }
 
