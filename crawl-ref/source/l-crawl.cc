@@ -48,6 +48,18 @@
 # include <time.h>
 #endif
 
+ // If running in a user script, use the appropriate RNG.
+ // fn must not throw lua errors (or we won't unswitch the RNG), so be sure to
+ // parse your parameters outside it.
+template<typename F>
+static auto _use_correct_rng(lua_State* ls, F fn) -> decltype(fn())
+{
+    if (!CLua::is_managed_vm(ls))
+        return fn();
+    rng::generator gen(rng::USER_SCRIPT);
+    return fn();
+}
+
 //
 // User accessible (clua) functions
 //
@@ -1048,18 +1060,6 @@ LUARET1(crawl_game_started, boolean, crawl_state.need_save
  * @function stat_gain_prompt
  */
 LUARET1(crawl_stat_gain_prompt, boolean, crawl_state.stat_gain_prompt)
-
-// If running in a user script, use the appropriate RNG.
-// fn must not throw lua errors (or we won't unswitch the RNG), so be sure to
-// parse your parameters outside it.
-template<typename F>
-static auto _use_correct_rng(lua_State *ls, F fn) -> decltype(fn())
-{
-    if (!CLua::is_managed_vm(ls))
-        return fn();
-    rng::generator gen(rng::USER_SCRIPT);
-    return fn();
-}
 
 /*** Return a random number from [0, max).
  * @tparam int max
