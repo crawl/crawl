@@ -696,14 +696,12 @@ wint_t TilesFramework::await_input(bool(*has_console_input)())
     fd_set fds;
     int maxfd = m_sock;
 
-    save_signal_mask saved_sig_mask;
     sigset_t signals_to_wait_for;
     sigemptyset(&signals_to_wait_for);
     sigaddset(&signals_to_wait_for, SIGWINCH);
     sigaddset(&signals_to_wait_for, SIGHUP);
     sigaddset(&signals_to_wait_for, SIGQUIT);
     sigaddset(&signals_to_wait_for, SIGINT);
-    pthread_sigmask(SIG_BLOCK, &signals_to_wait_for, nullptr);
 
     while (true)
     {
@@ -713,10 +711,15 @@ wint_t TilesFramework::await_input(bool(*has_console_input)())
 
         tiles.flush_messages();
 
-        if (has_console_input())
-            return 0;
-        result = pselect(maxfd + 1, &fds, nullptr, nullptr, nullptr,
-                         &saved_sig_mask.old);
+        {
+            save_signal_mask saved_sig_mask;
+            pthread_sigmask(SIG_BLOCK, &signals_to_wait_for, nullptr);
+            if (has_console_input())
+                return 0;
+            result = pselect(maxfd + 1, &fds, nullptr, nullptr, nullptr,
+                             &saved_sig_mask.old);
+        }
+
         if (has_console_input())
             return 0;
         if (result == -1 && errno == EINTR || result == 0)
