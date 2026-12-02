@@ -842,7 +842,7 @@ static keyseq _getch_mul()
     // Break if we hit a mouse command, as we must not process multiple of
     // those without the turn ending.
     while (keys.size() == 0
-           || (a != CK_REDRAW && a != CK_MOUSE_CMD && (kbhit() || a == 0)));
+           || (a != CK_MOUSE_CMD && (kbhit() || a == 0) && a != CK_REDRAW));
 
     return keys;
 }
