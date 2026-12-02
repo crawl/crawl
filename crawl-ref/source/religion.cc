@@ -3873,7 +3873,7 @@ static void _join_xom()
 
     you.attribute[ATTR_XOM_BLESSING_TIMER] = 80;
 
-    if (you.experience_level <= 8)
+    if (you.experience_level <= 9)
         you.props[XOM_EARLY_JOIN_KEY] = true;
 }
 
