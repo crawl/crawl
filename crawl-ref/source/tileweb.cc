@@ -1278,7 +1278,7 @@ void TilesFramework::_send_player(bool force_full)
         c.position = pos;
     }
 
-    if (force_full || _update_statuses(c))
+    if (_update_statuses(c) || force_full)
     {
         json_open_array("status");
         for (const status_info &status : c.status)
