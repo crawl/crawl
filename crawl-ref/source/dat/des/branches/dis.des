@@ -34,14 +34,19 @@ function callback.grunt_iron_hall_animate(data,triggerable,trigger,marker,ev)
 end
 
 function dis_divider(e, water)
-   e.tags("dis_divider no_rotate no_hmirror unrand")
+   e.tags("dis_divider no_rotate no_hmirror unrand no_pool_fixup")
    e.orient("north")
    e.depth("Dis:$")
    e.kmons("1 = hell sentinel")
-   e.kmons("2 = quicksilver elemental / iron giant w:5")
    if water then
+      e.kmons("2 = quicksilver dragon / iron giant w:6")
+      e.kmons("3 = quicksilver elemental / iron giant w:4")
       e.kfeat("2w = deep_water")
+      e.kfeat("3 = shallow_water")
+      e.kprop("3 = no_tele_into")
       e.kmask("w = no_monster_gen")
+   else
+      e.kmons("2 = quicksilver elemental / iron giant w:5")
    end
 end
 
@@ -1461,6 +1466,7 @@ vvvv.2....2..............................................2....2.vvvv
 ENDMAP
 
 NAME:    dis_wall_4
+WEIGHT:  999999
 : dis_divider(_G, true)
 MAP
 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv++++vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
@@ -1471,8 +1477,8 @@ vvvvvvvvvvvvvvvvvvvvvvvvvv..vvvvvvvvvvvv..vvvvvvvvvvvvvvvvvvvvvvvvvv
 vvvvvvvvvvvvvvvvvvvvvvvvvv++vvvvvvvvvvvv++vvvvvvvvvvvvvvvvvvvvvvvvvv
 vvvvvvvv....................................................vvvvvvvv
 vvvvvvvv++vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv++vvvvvvvv
-vvvvwwww..wwwww2wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww2wwwww..wwwwvvvv
-vvvvwwww..wwwww2wwwwwwwwwwwwwwwww22wwwwwwwwwwwwwwwww2wwwww..wwwwvvvv
+vvvvwwww..wwwww3wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww3wwwww..wwwwvvvv
+vvvvwwww..wwwww3wwwwwwwwwwwwwwwww22wwwwwwwwwwwwwwwww3wwwww..wwwwvvvv
 ENDMAP
 
 NAME:    dis_wall_5
@@ -1481,7 +1487,7 @@ MAP
 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv++++vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv....vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 vvvvwwwwwwwwwwwwwwwwwwwwwwwwwwwww..wwwwwwwwwwwwwwwwwwwwwwwwwwwwwvvvv
-vvvvwwww2www2wwwwwwwwwwwwwwwwwwww..wwwwwwwwwwwwwwwwwww2wwww2wwwwvvvv
+vvvvwwww3www2wwwwwwwwwwwwwwwwwwww..wwwwwwwwwwwwwwwwwww2wwww3wwwwvvvv
 vvvvwwwwwwwwwwwwwwwwwwwwwwwwwwwww..wwwwwwwwwwwwwwwwwwwwwwwwwwwwwvvvv
 vvvvwwww....................................................ww2wvvvv
 vvvvww2w.........................11.........................wwwwvvvv
