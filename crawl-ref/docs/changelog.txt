@@ -1,4 +1,4 @@
-Stone Soup 0.35 (through 0.35-b1-18-g793157aa9e)
+Stone Soup 0.35 (through 0.35-b1-54-g484ba90c4d)
 ------------------------------------------------
 
 Highlights
@@ -6,7 +6,7 @@ Highlights
 * A new species: Gale Centaurs, customisable descendants of the Four Winds.
 * Two new shapeshifting backgrounds: Mystics and Stalkers.
 * A new portal: Gulch.
-* Many gods have received balance adjustments.
+* Xom has gotten a major overhaul and many other gods have received adjustments.
 * Many new unrands can be found throughout the Dungeon.
 
 Artefacts
@@ -50,7 +50,7 @@ Artefacts
 * The Wrath of Trog now has the sundering brand in addition to its antimagic
   brand, can sunder faster while its wielder is berserk, and preserves some of
   the wielder's sundering charge when not attacking while berserk.
-* Zephyr has been reworked completely: it is now a +12 longbow of {Dex+5 Fly}
+* Zephyr has been reworked completely: it is now a +0 longbow of {Dex+5 Fly}
   with the new Salvo property, which makes firing it also fire additional
   shots at up to four other unobstructed foes in range.
 
