@@ -39,7 +39,7 @@ function wad_woods_setup(e, uniq, weight, mist, delaynum, sizenum, spreadnum)
         end
     end
 
-    e.ftile(".t+%*|q012345678COGTU = floor_grass_dark")
+    e.ftile(".`t+a%*|q012345678COGTU = floor_grass_dark")
 
     e.kfeat("O = shallow_water")
     if mist then
@@ -494,7 +494,7 @@ KFEAT:  a = x
 SUBST:  8 = 6
 : end
 KMASK:  W = no_monster_gen
-KPROP:  678|abm" = no_tele_into
+KPROP:  678|abm` = no_tele_into
 COLOUR: a = yellow
 TILE:   a = wall_wax
 MAP
@@ -505,13 +505,13 @@ MAP
 t..t..t.1..tWWW.t...1..t.tt..tt.
 ttt.t1...t...tWW.1t.t...tt...ttt
 tttt....aaamaaa1Wt.t...t..tt1ttt
-t..1.t1aa6"a66aaWWt1.1t.ttttttt
- tt.ttaaa"aba"aaaWW.t..ttttt1ttt
-  tt.aa86a7a"a"6aaWtt1t...tt.tt
+t..1.t1aa6`a66aaWWt1.1t.ttttttt
+ tt.ttaaa`aba`aaaWW.t..ttttt1ttt
+  tt.aa86a7a`a`6aaWtt1t...tt.tt
   t.aaaaaab|baaaaaa.t.......ttt
- t1.1aa66a"a"a"8aa.t...t.t.ttttt
-tt.1..aaa"aba6aaa.1..t..tttt%ttt
-t.t....aa"8a6"aaWW.t.tt..t..t
+ t1.1aa66a`a`a`8aa.t...t.t.ttttt
+tt.1..aaa`aba6aaa.1..t..tttt%ttt
+t.t....aa`8a6`aaWW.t.tt..t..t
 tt.t.1.1aaaaaaaWWwW1.t..t.tt
  tt.t1.1....t1WWwW.....1ttt
   1..t.tt..tt.tWWt1.1tt...

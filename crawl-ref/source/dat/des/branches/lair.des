@@ -1144,15 +1144,15 @@ NAME:   nicolae_lair_die-orama
 TAGS:   transparent extra lairdec
 KMONS:  M = hydra / death yak / polar bear / dire elephant / alligator
 KITEM:  S = human skeleton
-KPROP:  ` = no_tele_into
 SUBST:  q = t``
-NSUBST: D = + / n, ` = M / 2=S / S` / 3=' / 3='` / `
+NSUBST: D = 1:+ / *:n, ` = 1:M / 2=S / 1:S` / 3=' / 3='` / *:`
 SUBST:  - = x:50 t, n = m:50 t, s = t.., z = t__
 KPROP:  MS' = bloody
 KMASK:  +MS'` = no_monster_gen
 KMASK:  +MS'` = no_trap_gen
 KMASK:  +MS'` = no_item_gen
 KMASK:  +MS'` = opaque
+KPROP:  +MS'` = no_tele_into
 CLEAR:  _
 MAP
   zzzzzzzzz

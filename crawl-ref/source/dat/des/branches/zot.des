@@ -2521,9 +2521,9 @@ KMONS:  P = fire dragon-shaped block of ice / red draconian-shaped block of ice
 KFEAT:  1 = l
 KFEAT:  2P = w
 : if dgn.zot_orb_type() == "orb of fire" then
-SUBST:  * = 1l, ~ = l, . = .l
+SUBST:  * = 1l, ~ = l, . = @l
 : elseif dgn.zot_orb_type() == "orb of winter" then
-SUBST:  * = 2P, ~ = w, . = .w
+SUBST:  * = 2P, ~ = w, . = @w
 : end
 veto {{
   return dgn.zot_orb_type() == "orb of entropy"
@@ -2574,6 +2574,7 @@ SHUFFLE: {([>, wW / -?, '2n / "3o / "3o
 SUBST:   { = {:80 >, ( = (:80 > , [ = [:80 >
 SUBST:   -?' = ., 2 = 1, n = m
 KMASK:   ~ = !no_monster_gen
+: display_closet_setup(_G, "1")
 CLEAR:   "3o
 MAP
 ''''''''''''''''''''''''''''
@@ -2736,6 +2737,7 @@ KFEAT:  MFX = W
 MARKER: X = lua:fog_machine { cloud_type="steam", \
             pow_min = 2, pow_max = 10, delay = 25, \
             size = 2, walk_dist = 3, spread_rate= 10 }
+: display_closet_setup(_G, "F")
 : vault_metal_statue_setup(_G, "g", "enigmatic dynamo")
 veto {{
   return dgn.zot_orb_type() ~= "orb of fire"

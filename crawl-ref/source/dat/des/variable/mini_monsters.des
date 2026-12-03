@@ -959,6 +959,7 @@ SUBST:  c : cv
 NSUBST: 3 = 1:6 / 2:3 / 5:4 / 8 = 444... / *:.
 NSUBST: 2 = 1:6 / *:2, 1 = 1:2 / 1:12 / 4:. / *:11.
 KMASK:  5 = opaque
+KPROP:  5 = no_tele_into
 MAP
 ...............................
 .ccccccccccccccccccccccccccccc.
@@ -2045,20 +2046,19 @@ KFEAT:   m = iron_grate
 MARKER:  P = lua:fog_machine { cloud_type = "grey smoke", \
              pow_min = 3, pow_max = 3, delay = 100, \
              size = 1, walk_dist = 1, start_clouds = 1 }
-SUBST:   y = 2 3 x:5
-NSUBST:  W = 5:.
-NSUBST:  t = 6:2 3 / 6:x / *:t
+NSUBST:  W = 5:. / *:W, t = 6:2 3 / 6:x / *:t
+SUBST:   T = ttx, y = x2233
 MAP
 xxxxxxxxxxxxx
-xtttttttttttxxxx
-xtyyWWWyyyyytttx
-xyy.....y3yyyttx
+xTttttttttttxxxx
+xtyyWWWyyyyytTTx
+xyy.....y3yyytTx
 xy..s1s..m'5yytx
 @...1P1..m'5'ytx
 xy..s14..m'5yytx
-xyy.....y2yyyttx
-xtyyWWWyyyyyttxx
-xttttttttxxttxxx
+xyy.....y2yyytTx
+xtyyWWWyyyyytTxx
+xTtttttttxxtTxxx
 xxxxxxxxxxxxxx
 ENDMAP
 
@@ -4071,7 +4071,7 @@ NAME:   minmay_metal_thing
 TAGS:   no_descent
 DEPTH:  Depths
 MONS:   iron dragon, rust devil
-KPROP:  .1$| = no_tele_into
+KPROP:  .12$| = no_tele_into
 NSUBST: ? = 1:+ / *:v
 MAP
 xxxlllllllllllllllllxxx
@@ -4828,14 +4828,15 @@ NAME:  minmay_protected_statue
 TAGS:  transparent
 DEPTH: D:9-, Depths, !Depths:$
 : if you.in_branch("Depths") then
-MONS: orange crystal statue
+MONS:  orange crystal statue
 : else
 MONS:  obsidian statue / orange crystal statue
 : end
-MONS: plant, bush
-SUBST: n : n:20 G 2:1 3:1
+MONS:  plant, bush
 KFEAT: n = iron_grate
+SUBST: n : n:20 G 2:1 3:1
 KMASK: 1 = opaque
+KPROP: 1 = no_tele_into
 MAP
   ...
  .*|*.
