@@ -1,3 +1,8 @@
+crawl (2:0.35.0-1) unstable; urgency=low
+
+  * New upstream release.
+ -- gammafunk <gammafunk@gmail.com>  Thu, 03 Dec 2026 17:23:30 -0600
+
 crawl (2:0.34.1-1) unstable; urgency=low
 
   * New upstream release.
