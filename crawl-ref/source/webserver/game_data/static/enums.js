@@ -234,7 +234,8 @@ define(function () {
     bg_flags.flags.KRAKEN_SE  = highbit;
     bg_flags.flags.KRAKEN_SW  = [0, 0x01];
 
-    bg_flags.flags.RAMPAGE     = [0, 0x020];
+    bg_flags.flags.RAMPAGE         = [0, 0x010];
+    bg_flags.flags.RAMPAGE_INSTANT = [0, 0x020];
 
     bg_flags.mask              = 0x0000FFFF;
 
