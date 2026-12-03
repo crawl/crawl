@@ -483,11 +483,13 @@ void cscroll(int n, GotoRegion region)
 
 mouse_mode mouse_control::ms_current_mode = MOUSE_MODE_NORMAL;
 
-mouse_control::mouse_control(mouse_mode mode)
+mouse_control::mouse_control(mouse_mode mode, bool notify)
+    : m_notify(notify)
 {
 #ifdef USE_TILE_WEB
     // relies on being called before ms_current_mode is updated
-    tiles.update_input_mode(mode);
+    if (m_notify)
+        tiles.update_input_mode(mode);
 #endif
 
     m_previous_mode = ms_current_mode;
@@ -497,7 +499,8 @@ mouse_control::mouse_control(mouse_mode mode)
 mouse_control::~mouse_control()
 {
 #ifdef USE_TILE_WEB
-    tiles.update_input_mode(m_previous_mode);
+    if (m_notify)
+        tiles.update_input_mode(m_previous_mode);
 #endif
     ms_current_mode = m_previous_mode;
 }
