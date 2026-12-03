@@ -1030,6 +1030,8 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
 
             if (bg.RAMPAGE)
                 this.draw_icon(icons.RAMPAGE, x, y, undefined, undefined, img_scale);
+            else if (bg.RAMPAGE_INSTANT)
+                this.draw_icon(icons.RAMPAGE_INSTANT, x, y, undefined, undefined, img_scale);
 
             // Don't let the "new stair" icon cover up any existing icons, but
             // draw it otherwise.

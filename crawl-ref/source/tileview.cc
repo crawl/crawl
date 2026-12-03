@@ -1313,7 +1313,10 @@ void tile_apply_properties(const coord_def &gc, packed_cell &cell)
         cell.has_bfb_corpse = true;
 
     if (you.on_current_level && you.rampage_hints.count(gc) > 0)
-        cell.bg |= TILE_FLAG_RAMPAGE;
+    {
+        cell.bg |= you.duration[DUR_TAILWIND] ? TILE_FLAG_RAMPAGE_INSTANT
+                                              : TILE_FLAG_RAMPAGE;
+    }
 
     if (Options.show_travel_trail)
     {

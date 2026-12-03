@@ -637,12 +637,9 @@ void DungeonCellBuffer::pack_foreground(int x, int y, const packed_cell &cell)
     }
 
     if (bg.has_flag(TILE_FLAG_RAMPAGE))
-    {
-        if (you.duration[DUR_TAILWIND])
-            m_buf_icons.add(TILEI_RAMPAGE_INSTANT, x, y);
-        else
-            m_buf_icons.add(TILEI_RAMPAGE, x, y);
-    }
+        m_buf_icons.add(TILEI_RAMPAGE, x, y);
+    else if (bg.has_flag(TILE_FLAG_RAMPAGE_INSTANT))
+        m_buf_icons.add(TILEI_RAMPAGE_INSTANT, x, y);
 
     // Don't let the "new stair" icon cover up any existing icons, but
     // draw it otherwise.
