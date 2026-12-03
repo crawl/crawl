@@ -682,7 +682,8 @@ Shoots a stream of webbing at a creature, ensnaring the target in a sticky web.
 Ensorcelled Hibernation spell
 
 Lowers its target's metabolic rate, inducing hibernation. After awakening, the
-target will be unable to be put to sleep again for some time.
+target will be unable to be put to sleep again for some time. Creatures who
+resist cold are immune to this spell.
 %%%%
 Entropic Weave spell
 
