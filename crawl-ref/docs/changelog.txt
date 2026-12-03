@@ -81,7 +81,7 @@ Branches, Environment
     Abyss before it can spawn. Scrolls of teleportation always move the player
     further away from the rune.
   * Abyss:1 is mildly easier than before, while Abyss:5-7 are somewhat harder.
-* Troves now contain better weapons, a small additional chances for manuals,
+* Troves now contain better weapons, a small additional chance for manuals,
   and more reliably offer bardings to the species which can wear them.
 * Ziggurats now provide fewer potions of experience and more potions of mutation
   after fully completing each Ziggurat.
@@ -166,7 +166,7 @@ Gods
   Ashenzari offers boosts to three different individual skills (aside from melee
   weapons and ranged weapons, which remain grouped).
 * Elyvilon has received several changes:
-  * 2* worshippers can now use Divine Alms, which costs MP but no piety. This
+  * 3* worshippers can now use Divine Alms, which costs MP but no piety. This
     ability heals a single ally, cleanses them of the same debuffs as
     Purification, and briefly extends the summon duration of anything it heals.
   * Heal Other has been renamed to Pacify and now only works on hostile
@@ -210,7 +210,7 @@ Gods
   worshippers to read scrolls of amnesia.
 * Xom has been wildly reworked:
   - Xom mood and boredom have both been removed. Nearly all Xom actions that
-    that have long-term effects (eg: mutations and item gifts) will happen only
+    have long-term effects (eg: mutations and item gifts) will happen only
     as the player explores the dungeon and not randomly over time otherwise.
    - Xom's piety stars now track tension to give an extremely loose display
      of how likely it is for Xom to intervene in the current situation.
@@ -255,7 +255,7 @@ Gods
   - Summoned allies (no matter their type) will never expire while fighting evil
     monsters.
   - Their previous ally blessing effects have been replaced. Now, whenever the
-    player kills a monster themselves, there is a piety-based change for TSO to
+    player kills a monster themselves, there is a piety-based chance for TSO to
     provide one of two blessings to an ally:
     - Fervor: Causes that ally to perform 3 immediate actions.
     - Protection: Gives the Divine Shield effect to an injured ally, granting
@@ -331,7 +331,7 @@ Items
 * Great maces, giant clubs, and triple swords now have +1 base damage.
 * Bardiches, executioner's axes, and giant spiked clubs now have +2 base damage.
 * Armour of Archery now has 66% less encumbrance reduction for the purposes of
-  ranged weapons (up from 50% less), and boost ranged weapon damage by 1% per
+  ranged weapons (up from 50% less), and boosts ranged weapon damage by 1% per
   point of Armour skill.
 * Armour of Resonance now only provides its damage boost when adjacent to a
   Forgecraft construct, but this boost is increased to 2% per level of
@@ -365,7 +365,7 @@ Monsters
     known to be in a specific location (for example, because you walked into
     it), as well as remembering the presence of nearby invisible monsters whose
     specific location is currently unknown to the player.
-    - This allows autofight to work seemlessly in many more cases than before,
+    - This allows autofight to work seamlessly in many more cases than before,
       as well as allowing one to examine the known details of currently
       invisible monsters.
   - Monsters casting the Invisibility spell are now immediately displaced up to
