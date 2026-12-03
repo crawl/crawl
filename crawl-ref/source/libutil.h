@@ -299,12 +299,14 @@ void text_popup(const string& text, const wchar_t *caption);
 class mouse_control
 {
 public:
-    mouse_control(mouse_mode mode);
+    mouse_control(mouse_mode mode, bool notify = true);
     ~mouse_control();
     static mouse_mode current_mode() { return ms_current_mode; }
 
 private:
     mouse_mode m_previous_mode;
+    // Whether to notify webtiles of this change.
+    bool m_notify;
     static mouse_mode ms_current_mode;
 };
 

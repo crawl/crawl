@@ -552,6 +552,13 @@ int CLua::pcall(int argc, int retc)
     int msgh = 0;
     lua_call_throttle strangler(this);
 
+    // Do not allow mouse commands during player Lua. Also do not notify
+    // webtiles of this, as it can run at any time including during another
+    // webtiles message.
+    unique_ptr<mouse_control> mc;
+    if (managed_vm && mouse_control::current_mode() == MOUSE_MODE_COMMAND)
+        mc.reset(new mouse_control(MOUSE_MODE_NORMAL, false));
+
     // For the dlua state, we use an error handler that saves a stack trace.
     if (!managed_vm)
     {
