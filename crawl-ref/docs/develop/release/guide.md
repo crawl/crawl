@@ -74,16 +74,17 @@ make it the default until the end of the tournament. This will increase the
 amount of play-testing the branch gets before release. The current list of
 servers, their admin, and preferred point of contact.
 
-* CAO: gammafunk or advil on IRC or the dev Discord.
+* CAO: gammafunk or advil on IRC or the dev Discord
 * CBR2: ZureaL on the dev Discord
-* CDI: gammafunk on IRC or the dev Discord.
-* CDO: Recently CDO has not been installing stable branches and just hosts
-  trunk. It still hosts the crawl website and tournament, among other things.
+* CBRG: tarballqc on the dev Discord
+* CDI: gammafunk on IRC or the dev Discord
+* CDO: CDO only hosts the development version and doesn't host stable branches.
 * CNC: ASCIIPhilia on the dev Discord.
-* CPO: mcursa on the dev Discord or the crawl-anz Discord.
-* CUE: TZer0 on the dev Discord or the CUE Discord.
-* CXC: melvinkitnick on the dev Discord or the CXC Discord.
-* LLD: dplusplus on the Roguelikes Discord or the LLD Discord.
+* CPO: mcursa on the dev Discord or the crawl-anz Discord
+* CRG: tarballqc on the dev Discord
+* CUE: TZer0 on the dev Discord or the CUE Discord
+* CXC: melvinkitnick on the dev Discord or the CXC Discord
+* LLD: dplusplus on the Roguelikes Discord or the LLD Discord
 
 Server admins may not have the new release branch set for daily updates. Hence
 it may be necessary to ask them to rebuild the stable branch after the release
