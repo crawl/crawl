@@ -202,6 +202,10 @@ jobs:
 
     name: Linux AppImage ${{ matrix.build_type }}
     runs-on: ubuntu-latest
+    # Runs all steps inside a Debian oldstable container
+    container:
+      image: debian:oldstable
+      options: --privileged
     if: github.event.release.tag_name != null
     strategy:
       matrix:
@@ -217,9 +221,16 @@ jobs:
           - build_type: tiles
             build_opts: LINUXDEPLOY=/tmp/linuxdeploy-x86_64.AppImage
     steps:
+      - name: Install packages missing in the container
+        run: |
+          apt-get update && apt-get install -y --no-install-recommends \
+            ca-certificates git python3 python3-yaml sudo wget
+      - name: Trust workspace directory
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - uses: actions/checkout@v3
         with:
           fetch-depth: 0 # all history
+          fetch-tags: true
           submodules: false
       - name: Fix tags for release # work around https://github.com/actions/checkout/issues/882
         run: git fetch --depth=1 origin +refs/tags/*:refs/tags/* # will break on a lightweight tag
