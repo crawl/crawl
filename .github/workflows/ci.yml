@@ -294,10 +294,10 @@ jobs:
       - name: Update changelog if needed
         run: .github/workflows/debian_changelog.py crawl-deb/crawl-${{ github.ref_name }}/debian/changelog ${{ github.ref_name }}
       - name: Build the i386 packages
-        run: sudo DEBFULLNAME=Crawl\ bot DEBEMAIL=bot@crawl.develz.org OS=debian DIST=oldstable ARCH=i386 pdebuild
+        run: sudo DEBFULLNAME=Crawl\ bot DEBEMAIL=bot@crawl.develz.org OS=debian DIST=oldstable ARCH=i386 pdebuild --pbuilderroot ""
         working-directory: crawl-deb/crawl-${{ github.ref_name }}
       - name: Build the amd64 packages
-        run: sudo DEBFULLNAME=Crawl\ bot DEBEMAIL=bot@crawl.develz.org OS=debian DIST=oldstable ARCH=amd64 pdebuild
+        run: sudo DEBFULLNAME=Crawl\ bot DEBEMAIL=bot@crawl.develz.org OS=debian DIST=oldstable ARCH=amd64 pdebuild --pbuilderroot ""
         working-directory: crawl-deb/crawl-${{ github.ref_name }}
       - name: Join the release files
         run: tar Jcvf "${GITHUB_WORKSPACE}/debian.tar.xz" crawl*
