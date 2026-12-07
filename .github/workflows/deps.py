@@ -93,7 +93,7 @@ def _packages_to_install(args: argparse.Namespace) -> Set[str]:
 
 
 def apt_install(args: argparse.Namespace) -> None:
-    cmd = ["sudo", "apt-get", "install", *_packages_to_install(args)]
+    cmd = ["sudo", "apt-get", "install", "-y", *_packages_to_install(args)]
     run(cmd, max_retries=5)
 
 
