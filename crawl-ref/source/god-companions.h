@@ -124,6 +124,7 @@ bool apostle_has_unique_name(const monster& apostle);
 
 void beogh_swear_vengeance(const monster& apostle);
 void beogh_follower_banished(monster& apostle);
+void beogh_end_vengeance();
 void beogh_progress_vengeance();
 void beogh_progress_resurrection(int amount);
 void beogh_resurrect_followers(bool end_ostracism_only = false);
