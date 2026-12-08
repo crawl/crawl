@@ -717,6 +717,7 @@ static coord_def _find_best_step(monster* mons)
     // Try to find a move that brings us closer to the player while
     // keeping us in view.
     int matches = 0;
+    dir.reset();
     for (int i = 0; i < 3; i++)
         for (int j = 0; j < 3; j++)
         {
@@ -738,7 +739,14 @@ static coord_def _find_best_step(monster* mons)
 
             if (grid_distance(you.pos(), tmp) < old_dist)
             {
-                if (one_chance_in(++matches))
+                // Prefer the most visually direct path, where multiple paths of
+                // equal mechanical distance exist.
+                if (dir.origin() || distance2(you.pos(), tmp) < distance2(you.pos(), dir))
+                {
+                    dir = d;
+                    matches = 1;
+                }
+                else if (distance2(you.pos(), tmp) == distance2(you.pos(), dir) && one_chance_in(++matches))
                     dir = d;
                 break;
             }
