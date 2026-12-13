@@ -14,6 +14,7 @@
 #include "l-defs.h"
 #include "libutil.h" // map_find
 #include "mon-book.h"
+#include "mon-info.h"
 #include "mon-pick.h"
 #include "mon-place.h"
 #include "ranged-attack.h"
@@ -970,29 +971,33 @@ bool in_show_bounds(const coord_def &s)
 LUAFN(mi_get_monster_at)
 {
     COORDSHOW(s, 1, 2)
-    coord_def p = player2grid(s);
-    if (!you.see_cell(p))
-        return 0;
-    if (env.mgrid(p) == NON_MONSTER)
-        return 0;
-    monster* m = &env.mons[env.mgrid(p)];
-    if (!you.aware_of(*m))
-        return 0;
+    const coord_def p = player2grid(s);
+
+    monster* m = monster_at(p);
+    if (m && !you.aware_of(*m))
+        m = nullptr;
+
+    // Only use the map knowledge monster info at this location if 1) it's out
+    // of LOS or 2) there's a remembered invis monster there or 3) there's a
+    // monster we're aware of there that matches the monster information. For
+    // (3), checking for a match is important because this function can be
+    // called from hooks where map knowledge is still out of date.
     monster_info *mi = env.map_knowledge(p).monsterinfo();
-    // If the map knowledge is up to date, return that. If not (very possible,
-    // because this can be called at essentially any time), and we can see the
-    // monster, build a new monsterinfo from it.
-    if (mi && mi->mid == m->mid)
+    if (mi && (!you.see_cell(p)
+                || !m && mi->is(MB_REMEMBERED_INVIS)
+                || m && mi->mid == m->mid))
     {
         lua_push_moninf(ls, mi);
         return 1;
     }
-    if (you.can_see(*m))
+
+    if (m)
     {
         monster_info mi_fresh(m);
         lua_push_moninf(ls, &mi_fresh);
         return 1;
     }
+
     return 0;
 }
 
