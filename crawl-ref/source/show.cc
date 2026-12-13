@@ -391,7 +391,7 @@ void force_show_update_at(const coord_def &gp, layers_type layers)
         if (!did_monster)
         {
             if (monster* old_mon = env.invis_knowledge.memory_at(gp))
-                env.map_knowledge(gp).set_old_invisible_monster(old_mon);
+                env.map_knowledge(gp).set_old_invisible_monster(old_mon, gp);
         }
     }
 

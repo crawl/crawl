@@ -391,6 +391,11 @@ void monster_info::_populate_as_generic()
 
     fire_blocker = DNGN_UNSEEN;
 
+    // XXX: This isn't accurate even for a generic monster, but it's not easy
+    // to consider known sources of ranges like spells without some significant
+    // refactoring.
+    threat_range = reach_range();
+
     if (mons_is_pghost(type))
     {
         i_ghost.species = SP_HUMAN;

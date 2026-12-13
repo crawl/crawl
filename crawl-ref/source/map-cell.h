@@ -2,6 +2,7 @@
 
 #include <libutil.h>
 
+#include "coord-def.h"
 #include "enum.h"
 #include "mon-info.h"
 #include "monster.h"
@@ -272,9 +273,12 @@ struct map_cell
         _mons->mb.set(MB_KNOWN_INVIS);
     }
 
-    void set_old_invisible_monster(const monster* mon)
+    void set_old_invisible_monster(const monster* mon, const coord_def &p)
     {
         _mons = make_unique<monster_info>(mon->type, mon->base_monster);
+        // Don't use the monster's true position, since it may be different
+        // from that of this remembered invis monster indicator.
+        _mons->pos = p;
         _mons->mb.set(MB_INVISIBLE, false); // Avoid redundant invisibility descriptions.
         flags |= MAP_OLD_INVIS_MONSTER;
         _mons->mb.set(MB_REMEMBERED_INVIS);
