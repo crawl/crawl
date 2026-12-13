@@ -1,3 +1,22 @@
+Stone Soup 0.35.1 (through 0.35.0-9-g4ccfde8510)
+------------------------------------------------
+
+Bugfix release
+--------------
+* Fix monsters sometimes taking movement paths that unnecessarily avoided
+  walls.
+* The clua monster.get_monster_at() function has been improved:
+  - It now returns monster info for out of LOS monsters in the player's map
+    knowledge.
+  - It also returns monster info for invisible monsters whose positions are
+    either known or remembered. The :is("known_invis"),
+    :is("remembered_invis"), and :flags() monster info methods can be used to
+    check for these types of invisibility.
+* The clua view.invisibile_monster() function has been removed, since its
+  information was no longer fully accurate and is redundant with that provided
+  by monster.get_monster_at().
+
+
 Stone Soup 0.35.0 (20261203)
 ----------------------------
 
