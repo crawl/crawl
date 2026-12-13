@@ -13,6 +13,7 @@
 #include "fight.h"
 #include "l-defs.h"
 #include "libutil.h" // map_find
+#include "map-knowledge.h"
 #include "mon-book.h"
 #include "mon-info.h"
 #include "mon-pick.h"
@@ -970,8 +971,9 @@ bool in_show_bounds(const coord_def &s)
  */
 LUAFN(mi_get_monster_at)
 {
-    COORDSHOW(s, 1, 2)
-    const coord_def p = player2grid(s);
+    PLAYERCOORDS(p, 1, 2);
+    if (!in_known_map_bounds(p))
+        return 0;
 
     monster* m = monster_at(p);
     if (m && !you.aware_of(*m))
