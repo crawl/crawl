@@ -104,6 +104,7 @@ TilesFramework::TilesFramework() :
     default_cell.tile.bg = TILE_FLAG_UNSEEN;
     m_current_view.fill(default_cell);
     m_next_view.fill(default_cell);
+    m_msg_buf.reserve(8192);
 }
 
 TilesFramework::~TilesFramework()
@@ -1601,9 +1602,15 @@ void TilesFramework::write_tile_with_flags(tile_with_flags_t t)
     const int lo = t.value & 0xFFFFFFFF;
     const int hi = t.value >> 32;
     if (hi == 0)
-        tiles.write_message("%d", lo);
+        m_msg_buf += std::to_string(lo);
     else
-        tiles.write_message("[%d,%d]", lo, hi);
+    {
+        m_msg_buf.push_back('[');
+        m_msg_buf += std::to_string(lo);
+        m_msg_buf.push_back(',');
+        m_msg_buf += std::to_string(hi);
+        m_msg_buf.push_back(']');
+    }
 }
 
 void TilesFramework::_send_cell(const coord_def &gc,
@@ -2618,7 +2625,7 @@ void TilesFramework::json_write_comma()
     char last = m_msg_buf[m_msg_buf.size() - 1];
     if (last == '{' || last == '[' || last == ',' || last == ':')
         return;
-    write_message(",");
+    m_msg_buf.push_back(',');
 }
 
 void TilesFramework::json_write_icons(const set<tileidx_t> &icons)
@@ -2633,16 +2640,16 @@ void TilesFramework::json_write_name(const string& name)
 {
     json_write_comma();
 
-    write_message("\"");
+    m_msg_buf.push_back('"');
     write_message_escaped(name);
-    write_message("\":");
+    m_msg_buf.append("\":", 2);
 }
 
 void TilesFramework::json_write_int(int value)
 {
     json_write_comma();
 
-    write_message("%d", value);
+    m_msg_buf += std::to_string(value);
 }
 
 void TilesFramework::json_write_int(const string& name, int value)
@@ -2658,9 +2665,9 @@ void TilesFramework::json_write_bool(bool value)
     json_write_comma();
 
     if (value)
-        write_message("true");
+        m_msg_buf.append("true", 4);
     else
-        write_message("false");
+        m_msg_buf.append("false", 5);
 }
 
 void TilesFramework::json_write_bool(const string& name, bool value)
@@ -2675,7 +2682,7 @@ void TilesFramework::json_write_null()
 {
     json_write_comma();
 
-    write_message("null");
+    m_msg_buf.append("null", 4);
 }
 
 void TilesFramework::json_write_null(const string& name)
@@ -2690,9 +2697,9 @@ void TilesFramework::json_write_string(const string& value)
 {
     json_write_comma();
 
-    write_message("\"");
+    m_msg_buf.push_back('"');
     write_message_escaped(value);
-    write_message("\"");
+    m_msg_buf.push_back('"');
 }
 
 void TilesFramework::json_write_string(const string& name, const string& value)
