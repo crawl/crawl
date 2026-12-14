@@ -4090,6 +4090,76 @@ PP.xx....xx....xx....xx.PP
       PPcPP    PPcPP
 ENDMAP
 
+# Some natural visitors from the excluded Lair branches
+# I guess this spoils your lair branches if you dive or get shafted
+NAME:    hellmonk_lair_end_unbranches
+TAGS:    no_monster_gen no_item_gen no_trap_gen
+PLACE:   Lair:$
+ORIENT:  east
+SHUFFLE: AB/14/25/36
+: if crawl.game_started() and dgn.br_exists("Swamp") then
+MONS: manticore, wind drake / snapping turtle, sea snake / harpy band / skyshark
+ITEM: wellspring talisman
+SUBST: A = wWW.
+: elseif crawl.game_started() and dgn.br_exists("Shoals") then
+MONS: vampire mosquito / swamp drake, tyrant leech / goliath frog
+MONS: eight-headed hydra / swamp dragon / alligator
+ITEM: dragon-coil talisman
+SUBST: A = tW
+KFEAT: t = mangrove
+: end
+: if crawl.game_started() and dgn.br_exists("Spider") then
+MONS: water moccasin / black mamba w:5, black mamba / mana viper
+MONS: anaconda / guardian serpent w:3
+ITEM: serpent talisman
+NSUBST: B = 1:B / *=xxl..
+KFEAT: B = trap_tyrant / trap_archmage
+: elseif crawl.game_started() and dgn.br_exists("Snake") then
+MONS: jumping spider / redback, boulder beetle / tarantella
+MONS: wolf spider / torpor snail
+ITEM: spider talisman
+SUBST: B = xB
+KFEAT: B = web
+: end
+SUBST:   C = cc.
+NSUBST:  7 = 1:52 / *:., 4 = 4:4 / *=4., 1 = 4:1 / *=1.
+NSUBST:  5 = 2:5 / *=5.., 2 = 2:2 / *=2..
+KFEAT:   Z = stone_arch
+NSUBST: ' = 1:R / 1:de, % = 10:% / 2 = %. / *:.
+: lair_small_ending(_G)
+MAP
+        xxxx
+       xxxxxx
+     xxxBBBxxx
+     xBB.54BBxxxx
+    xxB.....5xxxxxx
+    xB.4.C...Bxxxxxxx
+    xB..CcC..Bxxxxxxxxx
+    xB..CccC.Bxxxxxxxxxx
+    xB4.CccC4.xxxxxxxxxxx
+    xB...Ccc..4xxxxcccxxx
+   xxxB...CcC..xxxcc%ccxx
+  xx.xBB..4cC5C4xcc%C%xcx
+ xx..xxxB.4cC...cc%C%C%cx
+ x..4..xxx.cC7C7.cC.6%Ccx
+@......4...cC4Z..45..%'cx
+@......1...cC1Z..12..%'cx
+ x..1..xxx.cC7C7.cC.3%Ccx
+ xx..xxxA.1cC...cc%C%C%cx
+  xx.xAA..1cC2C1xcc%C%ccx
+   xxxA...CcC..xxxcc%ccxx
+    xA...Ccc..1xxxxcccxxx
+    xA1.CccC1.xxxxxxxxxxx
+    xA..CccC.Axxxxxxxxxx
+    xA..CcC..Axxxxxxxxx
+    xA.1.C...Axxxxxxx
+    xxA.....2xxxxxx
+     xAA.21AAxxxx
+     xxxAAAxxx
+       xxxxxx
+        xxxx
+ENDMAP
+
 ###############################################################################
 # <<6>> Large (normal) Lair ending vaults.
 ###############################################################################
