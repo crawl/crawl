@@ -21,6 +21,8 @@ function ($, comm, client, textinput, util, options) {
     var prefix_glyph_classes = "turn_marker command_marker";
     function set_last_prefix_glyph(text, classes)
     {
+        if (!options.get("show_newturn_mark"))
+            return;
         var last_msg_elem = $("#messages .game_message").last();
         var prefix_glyph = last_msg_elem.find(".prefix_glyph");
         prefix_glyph.text(text);
