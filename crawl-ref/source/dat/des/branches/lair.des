@@ -4217,6 +4217,53 @@ MAP
   @
 ENDMAP
 
+# vermin (very loosely defined) cave. Each chamber gets a different monster.
+NAME:    hellmonk_lair_end_various_pests
+PLACE:   Lair:$
+ORIENT:  north
+MONS:    hell rat, boulder beetle, black mamba, cane toad / blink frog
+MONS:    oklob plant
+KMONS:   P = plant
+ITEM:    spider talisman / scarab talisman randart / spore talisman randart
+SHUFFLE: 1234
+SUBST:   P = PP...
+NSUBST:  5 = 1:5 / *:.
+NSUBST:  1 = 8:1 / *= 1., 2 = 2:2 / 1:2. / *:., 3 = 3:3 / 4 = 3.. / *:.
+NSUBST:  4 = 4:4 / 4 = 4. / *:.
+NSUBST:  % = 10:% / 2 = %. / 1=d / *:.
+: lair_small_ending(_G)
+MAP
+           xxxxxx
+          xxxxxxxxxxx
+        xxxxP..xxxxxxxx
+        x.....P..xxxxxxxx
+     xxxxP.xxxx..xxxxxxxxx
+  xxxx....xxxxxx.xxxxxxxxxx
+  xxx2..xxxxxxxx..Pxxxxxx3xx
+ xx222..2xxxxxxx.3...3.3..%x
+xx.2...2...xxxxxx..3..3..%%x
+x2..2...xx..xxxxxx3....3.%xx
+x2..xx.%%xx..xxxxxxx..3.3xxx
+xxx.xxx%%xxx+x.PPP.+....xxxx
+xxxP.xxxxxxP......Pxxx..xxxxx
+xxxx..xxxxx......Pxxxx..Pxxxx
+ xxxxP.xxxxx...PPxxxxxxP..xxx
+ xxxxx.....+..x+xxxxxxx...Pxx
+ xxxxx.1...x..x..xxxxxxx...xx
+ xxx111.1.xx..xx..xxxxxx..Pxx
+ xxx.1.1.xx...Px4..4.xxxx...x
+ xxx1..1.xP..Pxx..4.4..4..Pxx
+ xxxx%1..x...xx.4.xxx...PPxx
+  xxx%%%xxP..xx4.xxRxx4.xxx
+   xxxxxxxx.Px...xxdxx..xx
+    xxxxxxx..xx4..x..x54xx
+     xxxxx..xxxx..5.5%%xx
+      xxx...xxxxxxxx%%xx
+      xxxx..Pxxxxxxxxxx
+      xxxxxP..xxxxxxx
+       xxxx@@@xxxxxx
+ENDMAP
+
 ###############################################################################
 # <<6>> Large (normal) Lair ending vaults.
 ###############################################################################
