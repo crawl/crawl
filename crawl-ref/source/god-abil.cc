@@ -3437,7 +3437,7 @@ bool gozag_setup_purchase_blessing(bool quiet)
     {
         if (!quiet)
         {
-            mprf("You need at least %d gold to purchase potions right now!",
+            mprf("You need at least %d gold to purchase a blessing right now!",
                  GOZAG_PURCHASE_BLESSING_COST);
         }
         return false;
