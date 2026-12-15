@@ -4264,6 +4264,59 @@ xxxx..xxxxx......Pxxxx..Pxxxx
        xxxx@@@xxxxxx
 ENDMAP
 
+# fire crab and mountainshell end
+NAME:   hellmonk_lair_end_crabshell
+ORIENT: north
+MONS:   wolf / yak / polar bear, death yak / elephant / komodo dragon
+MONS:   basilisk / rime drake, mountainshell, fire crab
+KMONS:  P = plant
+KMONS:  Q = pile of debris
+ITEM:   fortress talisman
+SHUFFLE: FG, AB, DE, 45, Rd
+SUBST:  A = xxPP., B = xPQ.., C = xP..., D = xxQQ..., E = xPQ...., l = ll.
+NSUBST: F = 1:4 / 1:PQ / *:., G = 1:3 / *=Q.
+NSUBST: 1 = 5:1 / *=1.., 2 = 2:2 / * = 2..., 3 = 2:3 / *=31
+NSUBST:  % = 10:% / 2 = %. / *:.
+: lair_small_ending(_G)
+MAP
+     xxxxxxxx
+  xxxxxxxxxxxxxx
+ xxxxDDxxxxEExxxx
+xxxxD.DDxxEE.Exxxx
+xxxD1D.DxxE.E1Exxx
+xxD23c.DxxE.c32Exx
+xxD2cc.DxxE.cc2Exx
+xD.cc..DxxE..cc.Ex
+xD1c...DDEE...c1Ex
+xD.c....ll2...c.Ex
+xD2c%%.4ll5.%%c2Ex
+xD.cc%%%53%%%cc.Ex
+xD.ccc%%%%%%ccc.Ex
+xD2QccccRdccccQ2Ex
+xDD.DDccccccEE.EEx
+xxxD1.DDFGEE.1Exxx
+xxxxD.2.11.2.Exxxx
+xxxxxDFDxxEGExxxxx
+xxxxxDFDxxEGExxxxx
+xxxxxDFxxxxGExxxxx
+xxxxxDFxxxxGExxxxx
+xxxxxDFxxxxGExxxxx
+xxxxA..Dxx...Bxxxx
+xxxA.2..D1..2.Bxxx
+xxA..AA....BB..Bxx
+xxA.AxxCCCCxxB.Bxx
+xA.AxxxC2CCxxxB.Bx
+xA1xxxxxC1xxxxx1Bx
+xA.Axxxx1CxxxxB.Bx
+xA1.AxxxC1xxxB.1Bx
+xxA1.Axx.CxxB.1Bxx
+xxxA...xC.x...Bxxx
+xxxxAAA.11.BBBxxxx
+xxxxxxxx..xxxxxxxx
+  xxxxxx..xxxxxx
+    xxxc@@cxxx
+ENDMAP
+
 ###############################################################################
 # <<6>> Large (normal) Lair ending vaults.
 ###############################################################################
