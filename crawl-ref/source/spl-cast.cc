@@ -1511,6 +1511,7 @@ unique_ptr<targeter> find_spell_targeter(spell_type spell, int pow, int range)
     case SPELL_BATTLESPHERE:
     case SPELL_PHALANX_BEETLE:
     case SPELL_WALKING_ALEMBIC:
+    case SPELL_MARTYRS_KNELL:
         return make_unique<targeter_maybe_radius>(&you, LOS_NO_TRANS, 2, 0, 1);
     case SPELL_SUMMON_SEISMOSAURUS_EGG:
     case SPELL_HOARFROST_CANNONADE:
