@@ -512,13 +512,13 @@ string electric_charge_impossible_reason(bool allow_safe_monsters)
         bool invalid_target = false;
         if (get_electric_charge_landing_spot(you, mi->pos(), &fail_reason, &invalid_target).origin())
         {
-            const bool low_priorty = invalid_target && !ends_with(fail_reason, "properly.");
-            if (!low_priorty || example_reason.empty())
+            const bool low_priority = invalid_target && !ends_with(fail_reason, "properly.");
+            if (!low_priority || example_reason.empty())
             {
                 example_reason = make_stringf("you can't charge at %s because %s",
                                             mi->name(DESC_THE).c_str(),
-                                            fail_reason.c_str());
-                if (!low_priorty)
+                                            lowercase_string(fail_reason).c_str());
+                if (!low_priority)
                     num_reasons++;
             }
         }
@@ -530,7 +530,7 @@ string electric_charge_impossible_reason(bool allow_safe_monsters)
         }
     }
     if (!example_reason.empty() && num_reasons <= 1)
-        return lowercase_string(example_reason);
+        return example_reason;
     return "there are no targets in range which are valid to charge at.";
 }
 
