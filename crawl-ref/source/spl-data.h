@@ -84,7 +84,7 @@ static const struct spell_desc spelldata[] =
 {
     SPELL_DIG, "Dig",
     spschool::earth,
-    spflag::dir_or_target | spflag::not_self | spflag::aim_at_space,
+    spflag::dir_or_target | spflag::not_self | spflag::aim_at_space | spflag::helpful,
     4,
     200,
     LOS_RADIUS, LOS_RADIUS,

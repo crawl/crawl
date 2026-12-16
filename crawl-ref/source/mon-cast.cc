@@ -9626,8 +9626,12 @@ ai_action::goodness monster_spell_goodness(monster* mon, spell_type spell)
     if (get_spell_flags(spell) & spflag::dummy)
         return ai_action::impossible();
 
-    if (!foe && (get_spell_flags(spell) & spflag::targeting_mask))
+    if (!foe
+        && !(get_spell_flags(spell) & spflag::helpful)
+        && (get_spell_flags(spell) & spflag::targeting_mask))
+    {
         return ai_action::impossible();
+    }
 
     // Don't use abilities while rolling.
     if (mon->has_ench(ENCH_ROLLING))
