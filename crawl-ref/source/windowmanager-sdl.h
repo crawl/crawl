@@ -40,7 +40,6 @@ public:
                                    wm_timer_callback callback) override;
     virtual void remove_timer(unsigned int& timer_id) override;
     virtual unsigned int get_ticks() const override;
-    virtual void delay(unsigned int ms) override;
 
     // Event functions
     virtual int wait_event(wm_event *event, int timeout) override;

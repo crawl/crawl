@@ -1847,8 +1847,7 @@ void delay(unsigned int time)
 #endif
 
     refresh();
-    if (time)
-        usleep(time * 1000);
+    wait_for_hups(time);
 }
 
 static bool _headless_kbhit()

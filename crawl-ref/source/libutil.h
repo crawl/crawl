@@ -313,3 +313,5 @@ private:
 void handle_hangup(int);
 void init_signals();
 void release_cli_signals();
+
+void wait_for_hups(unsigned int timeout_ms);

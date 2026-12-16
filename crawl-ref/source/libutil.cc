@@ -603,6 +603,8 @@ int get_taskbar_size()
     return 0;
 }
 
+static HANDLE _hups_event = nullptr;
+
 static BOOL WINAPI console_handler(DWORD sig)
 {
     switch (sig)
@@ -619,6 +621,8 @@ static BOOL WINAPI console_handler(DWORD sig)
         //     own threads, so this is UB
         if (crawl_state.seen_hups++)
             return true; // abort immediately
+
+        SetEvent(_hups_event);
 
 #ifndef USE_TILE_LOCAL
         // Should never happen in tiles -- if it does (Cygwin?), this will
@@ -640,6 +644,9 @@ static BOOL WINAPI console_handler(DWORD sig)
 
 void init_signals()
 {
+    _hups_event = CreateEvent(nullptr, TRUE, FALSE, nullptr);
+    if (_hups_event == nullptr)
+        die("Failed to initialize signals");
     // If there's no console, this will return an error, which we ignore.
     // For GUI programs there's no controlling terminal, but there might be
     // one on Cygwin.
@@ -649,6 +656,8 @@ void init_signals()
 void release_cli_signals()
 {
     SetConsoleCtrlHandler(nullptr, false);
+    CloseHandle(_hups_event);
+    _hups_event = nullptr;
 }
 
 void text_popup(const string& text, const wchar_t *caption)
@@ -738,3 +747,61 @@ void release_cli_signals()
 }
 
 #endif
+
+void wait_for_hups(unsigned int timeout_ms)
+{
+    // XXX: local tiles needs to pump the SDL event queue to set
+    // crawl_state.seen_hups which we don't do.
+
+#ifdef TARGET_OS_WINDOWS
+    auto start_time = std::chrono::steady_clock::now();
+    unsigned int elapsed_time_ms = 0;
+
+    while (true)
+    {
+        if (elapsed_time_ms >= timeout_ms || crawl_state.seen_hups)
+            break;
+
+        if (_hups_event != nullptr)
+            WaitForSingleObject(_hups_event, (DWORD)timeout_ms);
+        else
+            Sleep((DWORD)timeout_ms);
+
+        auto now = std::chrono::steady_clock::now();
+        auto elapsed_time = now - start_time;
+        using M = std::chrono::milliseconds;
+        elapsed_time_ms = std::chrono::duration_cast<M>(elapsed_time).count();
+    }
+#else
+    auto start_time = std::chrono::steady_clock::now();
+    unsigned int elapsed_time_ms = 0;
+
+    sigset_t signals_to_wait_for;
+    sigemptyset(&signals_to_wait_for);
+    sigaddset(&signals_to_wait_for, SIGHUP);
+    sigaddset(&signals_to_wait_for, SIGINT);
+
+    sigset_t old_sig_mask;
+    pthread_sigmask(SIG_BLOCK, &signals_to_wait_for, &old_sig_mask);
+    while (true)
+    {
+        if (elapsed_time_ms >= timeout_ms || crawl_state.seen_hups)
+        {
+            pthread_sigmask(SIG_SETMASK, &old_sig_mask, nullptr);
+            break;
+        }
+
+        unsigned int remaining_ms = timeout_ms - elapsed_time_ms;
+        timespec remaining;
+        remaining.tv_sec = remaining_ms / 1000;
+        remaining.tv_nsec = (remaining_ms % 1000) * 1000000;
+
+        pselect(0, nullptr, nullptr, nullptr, &remaining, &old_sig_mask);
+
+        auto now = std::chrono::steady_clock::now();
+        auto elapsed_time = now - start_time;
+        using M = std::chrono::milliseconds;
+        elapsed_time_ms = std::chrono::duration_cast<M>(elapsed_time).count();
+    }
+#endif
+}

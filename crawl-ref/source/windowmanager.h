@@ -162,7 +162,6 @@ public:
                                    wm_timer_callback callback) = 0;
     virtual void remove_timer(unsigned int& timer_id) = 0;
     virtual unsigned int get_ticks() const = 0;
-    virtual void delay(unsigned int ms) = 0;
 
     // Event functions
     virtual int wait_event(wm_event *event, int timeout) = 0;
