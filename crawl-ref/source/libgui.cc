@@ -218,8 +218,7 @@ void delay(unsigned int ms)
         return;
 
     tiles.redraw();
-    if (wm)
-        wm->delay(ms);
+    wait_for_hups(ms);
 }
 
 void update_screen()

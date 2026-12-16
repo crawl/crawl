@@ -933,7 +933,7 @@ void delay(unsigned int ms)
     if (crawl_state.disables[DIS_DELAY])
         return;
 
-    Sleep((DWORD)ms);
+    wait_for_hups(ms);
 }
 
 void puttext(int x1, int y1, const crawl_view_buffer &vbuf)

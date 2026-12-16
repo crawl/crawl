@@ -1064,11 +1064,6 @@ void SDLWrapper::swap_buffers()
     SDL_GL_SwapWindow(m_window);
 }
 
-void SDLWrapper::delay(unsigned int ms)
-{
-    SDL_Delay(ms);
-}
-
 bool SDLWrapper::next_event_is(wm_event_type type)
 {
     // check for enqueued characters from a multi-char textinput event
