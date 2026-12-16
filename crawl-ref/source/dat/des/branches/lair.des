@@ -4317,6 +4317,46 @@ xxxxxxxx..xxxxxxxx
     xxxc@@cxxx
 ENDMAP
 
+# I have arranged some lair monsters for you in order of speed
+NAME:   hellmonk_lair_end_speed_gauge
+ORIENT: northwest
+MONS:   torpor snail / mountainshell w:2
+MONS:   dream sheep / basilisk / yak / death yak / elephant / komodo dragon
+MONS:   cane toad / rime drake / hell rat / alligator w:1
+MONS:   blink frog / water moccasin, hornet / wyvern, wolf, black mamba
+ITEM:   riddle talisman
+KMONS:  8 = raven
+KMONS:  P = plant
+NSUBST: ' = 3:2 / 4 = 2. / 2:P / *:., 3 = 2:3 / *= 3.., 5 = 1:5 / *=5.
+NSUBST: 6 = 5:6 / *=6., 7 = 2:7 / 3=7. / *:., 8 = 2:8 / 1:1 / *:t
+NSUBST:  % = 10:% / 2 = %. / *:.
+: lair_small_ending(_G)
+MAP
+          xxxxxxxx
+     xxxxxxxx..xxxx
+    xxx4xxx.......xx
+    xx%.4x....xx...xx
+    xx4.....x.5xx...xx
+   xxxxxx.xxx55xxx..xxx
+   xxxxx..xx5%xx6xx.xxxx
+  xxxxxx.xxxxxx66...xxxxx
+ xxxxx.x...xxx666x..xxxxxx
+xxx..x......xx666xx..xxxxxx
+xx......xxx..xx66%xx..xxxxxx
+xx'xx.xxxx....xxx%%xx.xxxxxxx
+xx''x.xx..3..xtttttxx..xxx7.xxx
+x'''x..x.3.3%tttRdtt....x7.7%xx
+x'''x..xx.3.xt8%t%8tPx..x.7.%xx
+xx''xx..xx.3%t%%%%8txxt.7.77%xx
+xxx'x....xxxxt8t.tttxxx.xx.x%xx
+xxx'''xx1xxxxtt...txxxt..xxxxx
+xxx''''x..xxxxxx..xtt....Pxx
+xxxxx''xx....xxxt.P...ttxxx
+xxxxxxxxx.....xxxt.tttxxx
+ xxxxxxxxx...xxxxxxxxx
+        xc@@@c
+ENDMAP
+
 ###############################################################################
 # <<6>> Large (normal) Lair ending vaults.
 ###############################################################################
