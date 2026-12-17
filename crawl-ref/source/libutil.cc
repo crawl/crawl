@@ -34,10 +34,11 @@
 
 #ifdef UNIX
     #include <csignal>
+    #include <sys/time.h>
+    #include <sys/select.h>
 #endif
 
 #ifdef DGL_ENABLE_CORE_DUMP
-    #include <sys/time.h>
     #include <sys/resource.h>
 #endif
 
