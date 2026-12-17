@@ -4194,6 +4194,10 @@ static void _paragon_tempest(const coord_def& target)
         // not worry about the details.
         atk.is_projected = true;
         atk.attack();
+
+        // If the paragon has somehow died, stop attacking.
+        if (!paragon->alive())
+            return;
     }
 
     monster_die(*paragon, KILL_NON_ACTOR, NON_MONSTER);
