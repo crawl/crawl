@@ -3445,8 +3445,12 @@ void melee_attack::attacker_sustain_passive_damage()
     if (attacker->res_corr() >= 3)
         return;
 
-    if (!adjacent(attacker->pos(), defender->pos()) || is_riposte)
+    if (!adjacent(attacker->pos(), defender->pos())
+        || is_riposte
+        || is_projected)
+    {
         return;
+    }
 
     const int dmg = resist_adjust_damage(attacker, BEAM_ACID, roll_dice(1, 5));
 
