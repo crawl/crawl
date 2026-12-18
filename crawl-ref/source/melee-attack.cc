@@ -43,6 +43,7 @@
 #include "mon-poly.h"
 #include "mon-tentacle.h"
 #include "nearby-danger.h"
+#include "player.h"
 #include "religion.h"
 #include "shout.h"
 #include "spl-clouds.h" // ghost crab claws
@@ -118,6 +119,17 @@ bool melee_attack::bad_attempt()
 
     if (!is_projected && player_unrand_bad_attempt())
         return true;
+
+    // A miss is still unknown, but still check for movement prompt when a hit
+    // could knock the defender back and this attack would step into
+    // their square.
+    if (you.damage_brand(weapon) == SPWPN_CONCUSSION
+        && !defender->stumble_pos(attack_position).origin()
+        && concussion_would_step_onto(defender->pos())
+        && !check_moveto(defender->pos(), "follow"))
+    {
+        return true;
+    }
 
     targeter_cleave hitfunc(defender->pos());
     if (hitfunc.affects_anything())
@@ -648,6 +660,18 @@ void melee_attack::do_vampire_lifesteal()
     }
 }
 
+// True when this concussive attack would move the attacker onto target.
+// Cleave, whirlwind, wall jump, and projected attacks knock the defender
+// away without the attacker stepping onto that square.
+bool melee_attack::concussion_would_step_onto(const coord_def &target) const
+{
+    return !is_projected && !cleaving && !never_cleave
+        && wu_jian_attack != WU_JIAN_ATTACK_WHIRLWIND
+        && wu_jian_attack != WU_JIAN_ATTACK_WALL_JUMP
+        && adjacent(attacker->pos(), target)
+        && !attacker->cannot_move();
+}
+
 void melee_attack::handle_concussion_brand(bool unrand)
 {
     const coord_def old_pos = defender->pos();
@@ -680,14 +704,8 @@ void melee_attack::handle_concussion_brand(bool unrand)
 
     // Do followup movement only for attacks that have a reasonably defined
     // 'primary target', such as regular bump attacks, lunges, or Vhi's.
-    if (did_move && !is_projected && !cleaving && !never_cleave
-        && wu_jian_attack != WU_JIAN_ATTACK_WHIRLWIND
-        && wu_jian_attack != WU_JIAN_ATTACK_WALL_JUMP
-        && adjacent(attacker->pos(), old_pos)
-        && !attacker->cannot_move())
-    {
+    if (did_move && concussion_would_step_onto(old_pos))
         schedule_trample_follow_fineff(attacker, old_pos);
-    }
 
     if (unrand && damage_done > 0 && (did_move || one_chance_in(4)))
             schedule_stardust_fineff(attacker, 20 + damage_done * 3 / 2, 1, SHOOTING_STAR_CARINA);

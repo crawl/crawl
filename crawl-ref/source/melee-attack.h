@@ -202,6 +202,7 @@ private:
     void handle_spectral_brand();
     void do_valour_beam();
     bool is_sundering_weapon() const;
+    bool concussion_would_step_onto(const coord_def &target) const;
     void handle_concussion_brand(bool unrand = false);
     void grow_burstshrooms(int hd);
     void handle_centipede_poison(int power) const;
