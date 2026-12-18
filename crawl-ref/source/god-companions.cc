@@ -981,9 +981,6 @@ void beogh_follower_banished(monster& apostle)
 
 void beogh_end_vengeance()
 {
-    if (!you.duration[DUR_BEOGH_SEEKING_VENGEANCE])
-        return;
-
     you.duration[DUR_BEOGH_SEEKING_VENGEANCE] = 0;
     // Mark any current vengeance targets as invalid
     you.props[BEOGH_VENGEANCE_NUM_KEY].get_int() += 1;
@@ -1112,7 +1109,8 @@ void beogh_resurrect_followers(bool end_ostracism_only)
     you.props.erase(BEOGH_RES_PIETY_NEEDED_KEY);
 
     // End vengeance statuses (in case we revived companions without finishing them)
-    beogh_end_vengeance();
+    if (you.duration[DUR_BEOGH_SEEKING_VENGEANCE])
+        beogh_end_vengeance();
 }
 
 bool tile_has_valid_bfb_corpse(const coord_def pos)
