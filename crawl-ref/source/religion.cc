@@ -3006,7 +3006,8 @@ void excommunication(bool voluntary, god_type new_god)
         you.duration[DUR_BEOGH_DIVINE_CHALLENGE] = 0;
         you.duration[DUR_BLOOD_FOR_BLOOD] = 0;
         you.duration[DUR_BEOGH_CAN_RECRUIT] = 0;
-        beogh_end_vengeance();
+        if (you.duration[DUR_BEOGH_SEEKING_VENGEANCE])
+            beogh_end_vengeance();
 
         env.level_state |= LSTATE_BEOGH;
         break;
