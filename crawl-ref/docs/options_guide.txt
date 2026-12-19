@@ -1294,7 +1294,7 @@ sort_menus = [menu:](true | false | auto:X)[:sort_order]
 
         You can explicitly specify sort criteria in the sort_menus
         option as:
-             sort_menus = true : art, basename, qualname, curse, qty
+             sort_menus = true : art, basename, qualname, qty
 
         Two items will be compared based on the first sort criteria
         where they differ. So with the sort_menus line given above,
@@ -1309,30 +1309,25 @@ sort_menus = [menu:](true | false | auto:X)[:sort_order]
 
         * basename:
           This is the name of the item type. The basename for all of
-          "a +0 robe", "an embroidered robe" and "the cursed +2 robe of
-          Ponies" is just "robe". The basename for both of "a brass
-          ring" and "a ring of fire resistance" are "ring".
+          "a +0 robe", "an embroidered robe" and "the +2 robe of Ponies"
+          is just "robe". The basename for both of "a brass ring" and
+          "a ring of fire resistance" are "ring".
 
         * qualname:
           The name of the item without articles (a/an/the), quantities,
-          enchantments, or curse-status. The qualified names for the
-          robes described above are "robe", "embroidered robe" and "robe
-          of Ponies", respectively. The qualified names for the rings
-          described above are "brass ring" and "ring of fire
-          resistance", respectively.
+          enchantments. The qualified names for the robes described above
+          are "robe", "embroidered robe" and "robe of Ponies", respectively.
+          The qualified names for the rings described above are "brass ring"
+          and "ring of fire resistance", respectively.
 
         * fullname:
           This is the name of the item as displayed in menus (including
-          (quantities, curse-status, etc.)
+          quantities etc.)
 
         * dbname:
           Sorts based on an item's unique internal name which is linked
           to its description. Items with the same description will be
           grouped together.
-
-        * curse:
-          Curse-status of the item (if known). Uncursed items show up
-          first.
 
         * equipped:
           Equipped items show up first.
@@ -1391,7 +1386,7 @@ sort_menus = [menu:](true | false | auto:X)[:sort_order]
         any:    All menus; this is the default when unspecified.
 
         For example,
-             sort_menus = true : equipped, basename, qualname, curse, qty
+             sort_menus = true : equipped, basename, qualname, qty
         will produce the same inventory and drop menus as by default,
         with the exception that all worn/wielded items come first. This
         can be convenient if you use the '.' command to select
@@ -1399,11 +1394,6 @@ sort_menus = [menu:](true | false | auto:X)[:sort_order]
         If you define sort_menus differently for two or more selectors,
         the last one matching will always take precedence, i.e. "any"
         as last setting would override any of the others.
-
-        By default pickup menus are sorted, and the sort criteria are:
-             "equipped, basename, qualname, curse, qty".
-        Inv and drop menus are sorted by "equipped, charged, identified,
-             usefulness, slot".
 
 spell_slot ^= <regex>:<list of spell letters>
         (Ordered list option, one value per line)

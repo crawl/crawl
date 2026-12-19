@@ -14,7 +14,6 @@ enum object_selector
     OSEL_ENCHANTABLE_WEAPON      = -10,
     OSEL_BLESSABLE_WEAPON        = -11,
     OSEL_CURSABLE                = -12, // Items that are worn and cursable
-    OSEL_UNCURSED_WORN_RINGS     = -13,
     OSEL_QUIVER_ACTION           = -14,
     OSEL_EQUIPABLE               = -16, // armour, jewellery, weapons
     OSEL_WORN_JEWELLERY_OR_TALISMAN = -17,
