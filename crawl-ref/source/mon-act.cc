@@ -416,7 +416,7 @@ static void _tweak_wall_move(const monster* mons, coord_def &dir)
 
     // Wall dwellers will try to move through walls for as long as
     // possible. If the player is walking through a corridor, for example,
-    // moving along in the wall beside him is much preferable to actually
+    // moving along in the wall beside them is much preferable to actually
     // leaving the wall.
     // This might cause the monster to take detours but it still
     // comes off as smarter than otherwise.
