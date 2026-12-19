@@ -1546,6 +1546,10 @@ void print_stats()
         you.redraw_evasion = true;
     }
 
+    // Displayed shield is tied to dex.
+    if (you.redraw_stats[STAT_DEX])
+        you.redraw_armour_class = true;
+
     if (HP_Bar.wants_redraw())
         you.redraw_hit_points = true;
 
