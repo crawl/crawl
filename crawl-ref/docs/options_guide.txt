@@ -1277,13 +1277,17 @@ sort_menus = [menu:](true | false | auto:X)[:sort_order]
         Controls if and how items are sorted in inventory and pickup
         menus.
 
-        When sort_menus = false (the default), items are not sorted, and
-        will be ordered by inventory letter (or in the order they're
-        stacked for items on the floor).
+        When sort_menus = false, items are not sorted, and will be ordered
+        by inventory letter (or in the order they're stacked for items on
+        the floor).
 
-        When sort_menus = true, items are sorted according to the specified
-        sort_order, with the default being:
-             equipped, basename, qualname, curse, qty
+        When sort_menus = true (the default), items are sorted according to
+        the specified sort_order.
+
+        By default pickup menus are sorted by:
+            "equipped, basename, qualname, qty".
+        Inventory and drop menus are sorted by:
+            "equipped, charged, identified, usefulness, slot".
 
         If sort_menus = auto:X, items are sorted if there are at least
         X items in the same category. For instance:
@@ -2165,7 +2169,7 @@ CHANNEL_NAME can currently be one of these:
    duration        = messages about character spells/effects wearing off
    danger          = serious threats to the character's existence
    warning         = various other warnings
-   recovery        = recovery from disease/stat loss/poison conditions
+   recovery        = recovery from negative status conditions
    talk            = monsters talking
    talk_visual     = monster performing some action that the player sees
    timed_portal    = portal timeout messages
@@ -2183,7 +2187,7 @@ CHANNEL_NAME can currently be one of these:
    banishment      = messages about banishing and being banished to the Abyss
    equipment       = messages indicating worn/wielded equipment
    floor           = messages when looking at or walking over a floor item
-   multiturn       = indicates long actions (wearing armour, dissecting etc.)
+   multiturn       = indicates long actions (wearing armour etc.)
    examine         = messages from examining your surroundings
    examine_filter  = boring messages from examining your surroundings
    diagnostic      = debugging messages
