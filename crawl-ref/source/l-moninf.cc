@@ -146,16 +146,57 @@ MIRET1(integer, number, number)
  * @function speed_description
  */
 MIRET1(string, speed_description, speed_description().c_str())
+
 /*** The monster's x coordinate in player centered coordinates.
  * @treturn int
  * @function x_pos
  */
-MIRET1(integer, x_pos, pos.x - you.pos().x)
-/*** The monster's y coordinate in player centered coordinates.
- * @treturn int
- * @function y_pos
+
+/*** The x coordinate of the monster in player centered coordinates. Returns
+ * nil if this monster info does not have a valid map position, which can
+ * happen for remembered invisible monsters.
  */
-MIRET1(integer, y_pos, pos.y - you.pos().y)
+static int moninf_get_x_pos(lua_State *ls)
+{
+    MONINF(ls, 1, mi);
+    if (!in_bounds(mi->pos))
+        return 0;
+
+    lua_pushinteger(ls, mi->pos.x - you.pos().x);
+    return 1;
+}
+
+/*** The y coordinate of the monster in player centered coordinates. Returns
+ * nil if this monster info does not have a valid map position, which can
+ * happen for remembered invisible monsters.
+ */
+static int moninf_get_y_pos(lua_State *ls)
+{
+    MONINF(ls, 1, mi);
+    if (!in_bounds(mi->pos))
+        return 0;
+
+    lua_pushinteger(ls, mi->pos.y - you.pos().y);
+    return 1;
+}
+
+/*** The x,y coordinates of the monster in player centered coordinates.
+ * Returns nil if this monster info does not have a valid map position, which
+ * can happen for remembered invisible monsters.
+ * @treturn int|nil
+ * @treturn int|nil
+ * @function pos
+ */
+static int moninf_get_pos(lua_State *ls)
+{
+    MONINF(ls, 1, mi);
+    if (!in_bounds(mi->pos))
+        return 0;
+
+    lua_pushinteger(ls, mi->pos.x - you.pos().x);
+    lua_pushinteger(ls, mi->pos.y - you.pos().y);
+    return 2;
+}
 
 /*** Monster glyph colour.
  * Return is a crawl colour number.
@@ -167,19 +208,6 @@ static int moninf_get_colour(lua_State *ls)
     MONINF(ls, 1, mi);
     lua_pushinteger(ls, mi->colour());
     return 1;
-}
-
-/*** The x,y coordinates of the monster in player centered coordinates.
- * @treturn int
- * @treturn int
- * @function pos
- */
-static int moninf_get_pos(lua_State *ls)
-{
-    MONINF(ls, 1, mi);
-    lua_pushinteger(ls, mi->pos.x - you.pos().x);
-    lua_pushinteger(ls, mi->pos.y - you.pos().y);
-    return 2;
 }
 
 #define MIRES1(field, resist) \
@@ -962,8 +990,12 @@ bool in_show_bounds(const coord_def &s)
 }
 
 /*** Get information about a monster at a cell.
- * Returns a monster.info object of a monster at the specified coordinates.
- * Uses player coordinates
+ * Returns a monster.info object for a monster at the specified player
+ * coordinates. Note that this can return map knowledge information for
+ * monsters that are either out of LOS or are remembered invisible monsters.
+ * Hence, in some cases, a monster might not actually exist at the provided
+ * coordinates. Remembered invisible monsters will always have the
+ * "remembered_invis" flag.
  * @tparam int x
  * @tparam int y
  * @treturn monster.info|nil
@@ -1003,9 +1035,33 @@ LUAFN(mi_get_monster_at)
     return 0;
 }
 
+/*** Get information about remembered invisible monsters in LOS.
+ * These are invisible monsters that have been detected by the player. Their
+ * current position isn't known, but they may have a remembered last known
+ * position. For monsters without a remembered position, their position fields
+ * (x_pos, y_pos, and pos) will be nil.
+ * @treturn table An array of monster.info objects of all remembered invisible
+ *                monster in LOS.
+ * @function get_remembered_monsters
+ */
+LUAFN(mi_get_remembered_monsters)
+{
+    vector<monster_info> unknown = env.invis_knowledge.get_unknown_in_los();
+    lua_newtable(ls);
+    int index = 0;
+    for (auto mi : unknown)
+    {
+        lua_push_moninf(ls, &mi);
+        lua_rawseti(ls, -2, ++index);
+    }
+    return 1;
+}
+
+
 static const struct luaL_Reg mon_lib[] =
 {
     { "get_monster_at", mi_get_monster_at },
+    { "get_remembered_monsters", mi_get_remembered_monsters },
 
     { nullptr, nullptr }
 };
