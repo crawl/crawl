@@ -1967,6 +1967,7 @@ bool is_brandable_weapon(const item_def &wpn, bool allow_ranged, bool divine)
 
     if (is_artefact(wpn)
         && (is_unrandom_artefact(wpn)
+            || divine
             || !you.has_mutation(MUT_ARTEFACT_ENCHANTING)))
     {
         return false;
