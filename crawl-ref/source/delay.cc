@@ -506,6 +506,9 @@ void ImprintDelay::start()
 
 void TransformDelay::start()
 {
+    if (you.form != transformation::none)
+        duration = 3;
+
     if (form == transformation::none)
         mprf(MSGCH_MULTITURN_ACTION, "You begin untransforming.");
     else

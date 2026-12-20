@@ -666,7 +666,7 @@ class TransformDelay : public Delay
     void finish() override;
 public:
     TransformDelay(transformation f, const item_def *t) :
-                   Delay(3), form(f), talisman(t)
+                   Delay(1), form(f), talisman(t)
     { }
 
     bool try_interrupt(bool force = false) override;
