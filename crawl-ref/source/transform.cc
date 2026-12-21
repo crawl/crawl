@@ -2591,7 +2591,6 @@ void untransform(bool skip_move, bool scale_hp, bool preserve_equipment,
     if (was_flying)
         land_player();
 
-    you.turn_is_over = true;
     if (you.transform_uncancellable)
         you.transform_uncancellable = false;
 
