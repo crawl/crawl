@@ -677,6 +677,9 @@ void viewwindow(bool show_updates, bool tiles_only, animation *a, view_renderer 
                 // should be called directly on changing location, or something
                 // like that...
                 show_init(_layers);
+
+                if (show_updates)
+                    player_view_update();
             }
 
 #ifdef USE_TILE
@@ -685,9 +688,6 @@ void viewwindow(bool show_updates, bool tiles_only, animation *a, view_renderer 
 #endif
             view_clear_overlays();
         }
-
-        if (show_updates)
-            player_view_update();
 
         if (_viewwindow_should_render())
         {
