@@ -688,7 +688,7 @@ static const mutation_def mut_data[] =
 { MUT_NO_JEWELLERY, 0, 1, mutflag::bad,
   "no jewellery",
 
-  {"You cannot equip rings or amulets.",
+  {"You cannot equip rings or amulets (regardless of form or other equipment).",
    "", ""},
   {"", "", ""},
   {"", "", ""},
@@ -2220,7 +2220,7 @@ static const mutation_def mut_data[] =
 { MUT_NO_ARMOUR, 0, 1, mutflag::bad,
   "no armour",
 
-  {"You cannot wear armour.", "", ""},
+  {"You cannot wear armour (regardless of your form).", "", ""},
   {"You can no longer wear armour.", "", ""},
   {"You can now wear armour.", "", ""},
   TILEG_MUT_NO_ARMOUR,
