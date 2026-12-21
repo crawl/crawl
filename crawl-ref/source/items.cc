@@ -969,6 +969,11 @@ bool item_def::is_identified() const
     return false;
 }
 
+// Set on an underfoot staff that was wanted while unknown, when this
+// identification will be followed by autopickup. Cleared after that pass,
+// or at the next input if autopickup does not run.
+static const char * const PICKUP_UNKNOWN_STAFF_KEY = "pickup_unknown_staff";
+
 void identify_item(item_def& item)
 {
     if (item.is_identified())
@@ -1000,7 +1005,7 @@ void identify_item(item_def& item)
 
 // Identify a wand or equipment item the player stepped on.
 // Returns true if the player learned something.
-static bool _id_floor_item(item_def &item)
+static bool _id_floor_item(item_def &item, bool preserve_unknown_pickup)
 {
     if (item.base_type == OBJ_WANDS)
     {
@@ -1020,7 +1025,15 @@ static bool _id_floor_item(item_def &item)
     {
         if (item.is_identified())
             return false;
+
+        const bool pickup_unknown_staff = preserve_unknown_pickup
+                                          && item.base_type == OBJ_STAVES
+                                          && item_needs_autopickup(item);
         identify_item(item);
+        // Floor ID happens before autopickup, so keep this staff's unknown
+        // pickup decision for the pickup pass that follows.
+        if (pickup_unknown_staff && !is_useless_item(item))
+            item.props[PICKUP_UNKNOWN_STAFF_KEY] = true;
         return true;
     }
 
@@ -1028,10 +1041,20 @@ static bool _id_floor_item(item_def &item)
 }
 
 /// Auto-ID whatever stuff the player stands on.
-void id_floor_items()
+void id_floor_items(bool preserve_unknown_pickup)
 {
     for (stack_iterator si(you.pos()); si; ++si)
-        _id_floor_item(*si);
+        _id_floor_item(*si, preserve_unknown_pickup);
+}
+
+void clear_unknown_staff_pickup_marks()
+{
+    // The player may have been moved off the staff after it was marked.
+    for (auto &item : env.item)
+    {
+        if (item.defined() && item.props.exists(PICKUP_UNKNOWN_STAFF_KEY))
+            item.props.erase(PICKUP_UNKNOWN_STAFF_KEY);
+    }
 }
 
 void pickup_menu(int item_link)
@@ -1715,6 +1738,9 @@ static void _got_item(item_def& item)
     seen_item(item);
     shopping_list.cull_identical_items(item);
     item.flags |= ISFLAG_HANDLED;
+
+    if (item.props.exists(PICKUP_UNKNOWN_STAFF_KEY))
+        item.props.erase(PICKUP_UNKNOWN_STAFF_KEY);
 }
 
 void get_gold(const item_def& item, int quant, bool quiet)
@@ -2636,7 +2662,7 @@ bool move_item_to_grid(int *const obj, const coord_def& p, bool silent)
         maybe_identify_base_type(item);
     }
 
-    if (p == you.pos() && _id_floor_item(item))
+    if (p == you.pos() && _id_floor_item(item, false))
         mprf("You see here %s.", item.name(DESC_A).c_str());
 
     return true;
@@ -3221,6 +3247,9 @@ bool item_needs_autopickup(const item_def &item, bool ignore_force)
     if (item.flags & ISFLAG_DROPPED)
         return false;
 
+    if (item.props.exists(PICKUP_UNKNOWN_STAFF_KEY))
+        return true;
+
     return _is_option_autopickup(item, ignore_force);
 }
 
@@ -3473,6 +3502,8 @@ void autopickup(bool forced)
         _do_autopickup();
     else
         item_check();
+
+    clear_unknown_staff_pickup_marks();
 }
 
 // Count how many items (of a given inventory category) are in the player's inventory.

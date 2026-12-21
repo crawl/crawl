@@ -921,7 +921,8 @@ void player::finalise_movement(const actor* /*to_blame*/)
         }
     }
 
-    id_floor_items();
+    // Walking, stairs arrival, and wall jumps autopickup. Translocations do not.
+    id_floor_items(!(last_move_flags & MV_TRANSLOCATION));
 
     if (!actor_slime_wall_immune(this))
     {

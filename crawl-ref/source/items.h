@@ -98,7 +98,8 @@ string item_message(vector<const item_def *> const &items);
 void item_check();
 void identify_item(item_def& item);
 void request_autopickup(bool do_pickup = true);
-void id_floor_items();
+void id_floor_items(bool preserve_unknown_pickup = false);
+void clear_unknown_staff_pickup_marks();
 
 bool player_on_single_stack();
 void pickup_menu(int item_link);

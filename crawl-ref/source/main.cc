@@ -1186,6 +1186,8 @@ static void _input()
             return;
         }
     }
+    else
+        clear_unknown_staff_pickup_marks();
 
     if (need_to_autoinscribe())
         autoinscribe();
