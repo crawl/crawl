@@ -1274,65 +1274,41 @@ bool attack::apply_damage_brand(const char *what)
         ret = distortion_affects_defender();
         break;
 
-    case SPWPN_CONFUSE:
+    // Player-only
+    case SPWPN_CONFUSING_TOUCH:
     {
-        // If a monster with a chaos weapon gets this brand, act like
-        // AF_CONFUSE.
-        if (attacker->is_monster())
-        {
-            if (one_chance_in(3))
-            {
-                defender->confuse(attacker,
-                                  1 + random2(3+attacker->get_hit_dice()));
-            }
-            break;
-        }
-
-        // Also used for players in fungus form.
-        if (attacker->is_player()
-            && you.form == transformation::fungus
-            && !you.duration[DUR_CONFUSING_TOUCH]
-            && defender->is_unbreathing())
-        {
-            break;
-        }
-
         // Declaring these just to pass to the enchant function.
         bolt beam_temp;
-        beam_temp.thrower   = attacker->is_player() ? KILL_YOU : KILL_MON;
+        beam_temp.thrower   = KILL_YOU;
         beam_temp.flavour   = BEAM_CONFUSION;
-        beam_temp.source_id = attacker->mid;
+        beam_temp.source_id = MID_PLAYER;
+        beam_temp.ench_power = you.props[CONFUSING_TOUCH_KEY].get_int();
 
-        if (attacker->is_player() && damage_brand == SPWPN_CONFUSE
-            && you.duration[DUR_CONFUSING_TOUCH])
+        int margin;
+        monster* mon = defender->as_monster();
+        if (beam_temp.try_enchant_monster(mon, margin) == MON_AFFECTED)
         {
-            beam_temp.ench_power = you.props[CONFUSING_TOUCH_KEY].get_int();
-            int margin;
-            monster* mon = defender->as_monster();
-            if (beam_temp.try_enchant_monster(mon, margin) == MON_AFFECTED)
-            {
-                you.duration[DUR_CONFUSING_TOUCH] = 0;
-                obvious_effect = false;
-            }
-            else if (!ench_flavour_affects_monster(attacker, beam_temp.flavour, mon)
-                     || mons_invuln_will(*mon))
-            {
-                mprf("%s is completely immune to your confusing touch!",
-                     mon->name(DESC_THE).c_str());
-                you.duration[DUR_CONFUSING_TOUCH] = 1;
-            }
+            you.duration[DUR_CONFUSING_TOUCH] = 0;
+            obvious_effect = false;
         }
-        else if (!x_chance_in_y(melee_confuse_chance(defender->get_hit_dice()),
-                                                     100)
-                 || defender->as_monster()->clarity())
+        else if (!ench_flavour_affects_monster(attacker, beam_temp.flavour, mon)
+                    || mons_invuln_will(*mon))
         {
-            beam_temp.apply_enchantment_to_monster(defender->as_monster());
-            obvious_effect = beam_temp.obvious_effect;
-            break;
+            mprf("%s is completely immune to your confusing touch!",
+                    mon->name(DESC_THE).c_str());
+            you.duration[DUR_CONFUSING_TOUCH] = 1;
         }
-
         break;
     }
+
+    // Player fungus-form
+    case SPWPN_CONFUSING_SPORES:
+        if (!defender->is_unbreathing()
+            && x_chance_in_y(fungus_confuse_chance(defender->get_hit_dice()), 100))
+        {
+            obvious_effect = enchant_actor_with_flavour(defender, &you, BEAM_CONFUSION);
+        }
+        break;
 
     case SPWPN_CHAOS:
         special_damage_flavour = BEAM_CHAOS;

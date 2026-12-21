@@ -413,3 +413,5 @@ void mistmane_distill_potions(int tiles_explored);
 cloud_type mistmane_cloud_type(potion_type potion);
 void mistmane_quaff_potion(potion_type potion);
 void mistmane_spew_potion(const coord_def& target);
+
+int fungus_confuse_chance(int HD);

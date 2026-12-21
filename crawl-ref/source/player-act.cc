@@ -187,7 +187,7 @@ brand_type player::damage_brand(const item_def* wpn) const
 {
     // confusing touch always overrides
     if (duration[DUR_CONFUSING_TOUCH])
-        return SPWPN_CONFUSE;
+        return SPWPN_CONFUSING_TOUCH;
 
     if (wpn)
     {

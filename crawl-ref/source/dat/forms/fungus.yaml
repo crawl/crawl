@@ -6,7 +6,7 @@ size: tiny
 ac: {base: 12}
 can_cast: no
 unarmed: {base: 9, xl_based: yes}
-unarmed_brand: confuse
+unarmed_brand: confusing_spores
 unarmed_colour: brown
 unarmed_name: Spores
 unarmed_verbs: [release spores at, release spores at, release spores at, release spores at]

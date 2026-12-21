@@ -167,7 +167,7 @@ enum brand_type // item_def.special
 #endif
 
 #if TAG_MAJOR_VERSION == 34
-    SPWPN_CONFUSE, // XXX not a real weapon brand, only for Confusing Touch
+    SPWPN_CONFUSING_TOUCH, // XXX not a real weapon brand, only for Confusing Touch
 #endif
     SPWPN_PENETRATION,
     SPWPN_REAPING,
@@ -184,12 +184,12 @@ enum brand_type // item_def.special
 
     SPWPN_ACID,    // acid bite and Punk
 #if TAG_MAJOR_VERSION > 34
-    SPWPN_CONFUSE, // Confusing Touch only for the moment
+    SPWPN_CONFUSING_TOUCH, // Confusing Touch only
 #endif
     SPWPN_WEAKNESS,  // Weakness Stinger
     SPWPN_VULNERABILITY, // Demonic Touch
     SPWPN_FOUL_FLAME, // Pan lords and Brilliance
-    SPWPN_DEBUG_RANDART,
+    SPWPN_CONFUSING_SPORES, // Fungus form
     NUM_SPECIAL_WEAPONS,
 };
 

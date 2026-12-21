@@ -370,11 +370,11 @@ bool is_weapon_brand_ok(int type, int brand, bool /*strict*/)
         return false;
 #endif
 
-    case SPWPN_CONFUSE:
+    case SPWPN_CONFUSING_TOUCH:
+    case SPWPN_CONFUSING_SPORES:
     case SPWPN_WEAKNESS:
     case SPWPN_VULNERABILITY:
     case SPWPN_FORBID_BRAND:
-    case SPWPN_DEBUG_RANDART:
     case NUM_SPECIAL_WEAPONS:
     case NUM_REAL_SPECIAL_WEAPONS:
         die("invalid brand %d on weapon %d (%s)", brand, type,
@@ -2416,7 +2416,7 @@ void makeitem_tests()
         if (item.brand == SPWPN_ORC_SLAYING
             || item.brand == SPWPN_REACHING
             || item.brand == SPWPN_RETURNING
-            || item.brand == SPWPN_CONFUSE
+            || item.brand == SPWPN_CONFUSING_TOUCH
             || item.brand == SPWPN_DRAGON_SLAYING)
         {
             item.brand = SPWPN_FORBID_BRAND;

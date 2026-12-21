@@ -47,8 +47,6 @@ int resist_adjust_damage(const actor *defender, beam_type flavour,
 
 int apply_chunked_AC(int dam, int ac);
 
-int melee_confuse_chance(int HD);
-
 bool wielded_weapon_check(string attack_verb="");
 
 stab_type find_player_stab_type(const monster &victim);

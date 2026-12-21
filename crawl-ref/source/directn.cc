@@ -29,7 +29,6 @@
 #include "dungeon.h"
 #include "english.h"
 #include "externs.h" // INVALID_COORD
-#include "fight.h" // melee_confuse_chance
 #include "god-abil.h"
 #include "hints.h"
 #include "invent.h"
@@ -3405,7 +3404,7 @@ static vector<string> _get_monster_desc_vector(const monster_info& mi)
              && !mons_is_unbreathing(mi.type))
     {
         descs.emplace_back(make_stringf("chance to confuse on hit: %d%%",
-                                        melee_confuse_chance(mi.hd)));
+                                        fungus_confuse_chance(mi.hd)));
     }
 
     if (you.duration[DUR_JINXBITE])
