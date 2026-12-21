@@ -4096,9 +4096,10 @@ NAME:    hellmonk_lair_end_unbranches
 TAGS:    no_monster_gen no_item_gen no_trap_gen
 PLACE:   Lair:$
 ORIENT:  east
-SHUFFLE: AB/14/25/36
+SHUFFLE: A123/B456
 : if crawl.game_started() and dgn.br_exists("Swamp") then
-MONS: manticore, wind drake / snapping turtle, sea snake / harpy band / skyshark
+MONS: manticore / harpy, wind drake / snapping turtle
+MONS: sea snake / harpy band / skyshark
 ITEM: wellspring talisman
 SUBST: A = wWW.
 : elseif crawl.game_started() and dgn.br_exists("Shoals") then
@@ -4109,52 +4110,53 @@ SUBST: A = tW
 KFEAT: t = mangrove
 : end
 : if crawl.game_started() and dgn.br_exists("Spider") then
-MONS: water moccasin / black mamba w:5, black mamba / mana viper
-MONS: anaconda / guardian serpent w:3
+MONS: water moccasin / black mamba w:3, black mamba / mana viper
+MONS: anaconda / guardian serpent w:2
 ITEM: serpent talisman
 NSUBST: B = 1:B / *=xxl..
 KFEAT: B = trap_tyrant / trap_archmage
 : elseif crawl.game_started() and dgn.br_exists("Snake") then
 MONS: jumping spider / redback, boulder beetle / tarantella
-MONS: wolf spider / torpor snail
+MONS: wolf spider / torpor snail / demonic crawler
 ITEM: spider talisman
 SUBST: B = xB
 KFEAT: B = web
 : end
 SUBST:   C = cc.
-NSUBST:  7 = 1:52 / *:., 4 = 4:4 / *=4., 1 = 4:1 / *=1.
+NSUBST:  4 = 4:4 / *=4.., 1 = 4:1 / *=1..
 NSUBST:  5 = 2:5 / *=5.., 2 = 2:2 / *=2..
+NSUBST:  6 = 1:6 / *:%, 3 = 2:3 / *:%
 KFEAT:   Z = stone_arch
-NSUBST: ' = 1:R / 1:de, % = 10:% / 2 = %. / *:.
+NSUBST: ' = 1:R / 1 = d e $:140 / *:., % = 10:% / 2 = %$ / 2 = $ / *:.
 : lair_small_ending(_G)
 MAP
-        xxxx
-       xxxxxx
-     xxxBBBxxx
-     xBB.54BBxxxx
-    xxB.....5xxxxxx
-    xB.4.C...Bxxxxxxx
-    xB..CcC..Bxxxxxxxxx
-    xB..CccC.Bxxxxxxxxxx
-    xB4.CccC4.xxxxxxxxxxx
-    xB...Ccc..4xxxxcccxxx
-   xxxB...CcC..xxxcc%ccxx
-  xx.xBB..4cC5C4xcc%C%xcx
- xx..xxxB.4cC...cc%C%C%cx
- x..4..xxx.cC7C7.cC.6%Ccx
-@......4...cC4Z..45..%'cx
-@......1...cC1Z..12..%'cx
- x..1..xxx.cC7C7.cC.3%Ccx
- xx..xxxA.1cC...cc%C%C%cx
-  xx.xAA..1cC2C1xcc%C%ccx
-   xxxA...CcC..xxxcc%ccxx
-    xA...Ccc..1xxxxcccxxx
-    xA1.CccC1.xxxxxxxxxxx
-    xA..CccC.Axxxxxxxxxx
+        xxxx     xxxxxxxx
+       xxxxxxxxxxxccccccx
+     xxxBBBxxxxxxcc6%%'cx
+     xBB..4BBxxxxcB..%%cx
+    xxB..44.4xxxxcc.Z.%cx
+    xB4..C...Bxxxc.5..6cx
+    xB..CcC..Bxxx.4.cBccx
+    xB.CcccC5Bxx.B.ccccxx
+    xB.CcccC..x.5.xxxxxxx
+    xB..CCcc.....xxxxxxxx
+   xxxB..4CcC..xxxcccccxx
+  xx4xBB..BcC4C4xxc%'%cxx
+ xxB.xxxB..cC..Bxcc%%%ccx
+ xB..BBxx..cC.CBxcA%%%Acx
+@..........cC.5Bxc%3Z3%cx
+@..........cC.2AxcA.3.Acx
+ xA..AAxx..cC.CAxcc.2.ccx
+ xxA.xxxA..cC..Axxc...cxx
+  xx1xAA..AcC1C1xxcc.ccxx
+   xxxA..1CcC....xxc1cxxx
+    xA..CCcc...x.....xxxx
+    xA.CcccC..xxx2..xxxxx
+    xA.CcccC2Axxxxxxxxxx
     xA..CcC..Axxxxxxxxx
-    xA.1.C...Axxxxxxx
-    xxA.....2xxxxxx
-     xAA.21AAxxxx
+    xA1..C...Axxxxxxx
+    xxA..11.1xxxxxx
+     xAA..1AAxxxx
      xxxAAAxxx
        xxxxxx
         xxxx
@@ -4165,18 +4167,18 @@ NAME:   hellmonk_lair_end_fliers_eels
 TAGS:   no_pool_fixup
 PLACE:  Lair:$
 ORIENT: northeast
-MONS:   wyvern / killer bee / goblin rider
+MONS:   wyvern / killer bee / goblin rider / vampire mosquito
 MONS:   rime drake / steam dragon
-MONS:   raven w:3 / hornet, spriggan rider / skyshark
+MONS:   raven w:3 / hornet, spriggan rider / skyshark w:15
 MONS:   skyshark w:50 / fire dragon / ice dragon
 KMONS:  6 = electric eel
 KFEAT:  6 = w
 ITEM:   eel talisman
 NSUBST: 3 = 1:3 / *=1
 NSUBST: 5 = 1:5 / 2:4 / *:3
-NSUBST: 1 = 8:1 / *= 1.., 2 = 3:2 / *:.
-NSUBST: % = 10:% / 2 = %. / 1=d / *:.
-NSUBST: w = 4:6 / 4=6. / *:w
+NSUBST: 1 = 7:1 / *= 1.., 2 = 3:2 / *:.
+NSUBST: % = 10:% / 2 = %$ / 1 = d $:70 / 2=$ / *:.
+NSUBST: w = 3:6 / 3=6w / *:wwW
 SHUFFLE: ABC
 SUBST:  A:xt, B:xt, C:xct
 : lair_small_ending(_G)
@@ -4218,6 +4220,7 @@ MAP
 ENDMAP
 
 # vermin (very loosely defined) cave. Each chamber gets a different monster.
+# add trapdoor spiders to this once they exist
 NAME:    hellmonk_lair_end_various_pests
 PLACE:   Lair:$
 ORIENT:  north
@@ -4226,38 +4229,38 @@ MONS:    oklob plant
 KMONS:   P = plant
 ITEM:    spider talisman / scarab talisman randart / spore talisman randart
 SHUFFLE: 1234
-SUBST:   P = PP...
+SUBST:   P = PP..., X = xx.
 NSUBST:  5 = 1:5 / *:.
-NSUBST:  1 = 8:1 / *= 1., 2 = 2:2 / 1:2. / *:., 3 = 3:3 / 4 = 3.. / *:.
+NSUBST:  1 = 8:1 / *= 1., 2 = 2:2 / 1=2. / *:., 3 = 2:3 / 4 = 3.. / *:.
 NSUBST:  4 = 4:4 / 4 = 4. / *:.
-NSUBST:  % = 10:% / 2 = %. / 1=d / *:.
+NSUBST:  % = 10:% / 2 = %$ / 1 = d $:70 / 2:$ / *:.
 : lair_small_ending(_G)
 MAP
            xxxxxx
           xxxxxxxxxxx
-        xxxxP..xxxxxxxx
+        xxxxP.XXxxxxxxx
         x.....P..xxxxxxxx
-     xxxxP.xxxx..xxxxxxxxx
-  xxxx....xxxxxx.xxxxxxxxxx
-  xxx2..xxxxxxxx..Pxxxxxx3xx
- xx222..2xxxxxxx.3...3.3..%x
-xx.2...2...xxxxxx..3..3..%%x
-x2..2...xx..xxxxxx3....3.%xx
-x2..xx.%%xx..xxxxxxx..3.3xxx
-xxx.xxx%%xxx+x.PPP.+....xxxx
-xxxP.xxxxxxP......Pxxx..xxxxx
-xxxx..xxxxx......Pxxxx..Pxxxx
- xxxxP.xxxxx...PPxxxxxxP..xxx
- xxxxx.....+..x+xxxxxxx...Pxx
- xxxxx.1...x..x..xxxxxxx...xx
- xxx111.1.xx..xx..xxxxxx..Pxx
- xxx.1.1.xx...Px4..4.xxxx...x
- xxx1..1.xP..Pxx..4.4..4..Pxx
- xxxx%1..x...xx.4.xxx...PPxx
-  xxx%%%xxP..xx4.xxRxx4.xxx
-   xxxxxxxx.Px...xxdxx..xx
-    xxxxxxx..xx4..x..x54xx
-     xxxxx..xxxx..5.5%%xx
+     xxxxP.xXXx..Xxxxxxxxx
+  xxxx....XxxxxX.xxxxxxxxxx
+  xxx2.XXxxxxxxx..PxXXXXx3xx
+ xx222..2xxxxxxX.3..33.3..%x
+xx.2...2...XxxxxXX.3..3..%%x
+x2..2.2.xX..xxxxxx3..3.3.%xx
+x2..xx2%%xX..xxxxxxx..3.3xxx
+xxX.Xxx%%xxx+x.PPP.+...XXxxx
+xxxP.xxxxxxP......PxxX..xxxxx
+xxxx..xxxxx......PxxxX..Pxxxx
+ xxxxP.xxxxx...PPxxxxxXP..xxx
+ xxxxx..XX.+..x+xxxxxxx...Pxx
+ xxxxX.1...x..x..xxxxxxXX..xx
+ xxX111.1.xx..xx.XXXxxxX..Pxx
+ xxX.1.1.xx...Px4..4.xxxX...x
+ xxx1..11xP..Pxx..4.4..4..Pxx
+ xxxx%1.1x...xxX4.xxx4..PPxx
+  xxx%%%xxP..xx4.XxRxx4.xxx
+   xxxxxxxx+Px..4xxdxx..xx
+    xxxxxxx..xx4..x..X54xx
+     xxxxx..xxxxX.5.5%%xx
       xxx...xxxxxxxx%%xx
       xxxx..Pxxxxxxxxxx
       xxxxxP..xxxxxxx
@@ -4273,10 +4276,11 @@ KMONS:  P = plant
 KMONS:  Q = pile of debris
 ITEM:   fortress talisman
 SHUFFLE: FG, AB, DE, 45, Rd
-SUBST:  A = xxPP., B = xPQ.., C = xP..., D = xxQQ..., E = xPQ...., l = ll.
+SUBST:  A = xxxP., B = xxPQ.., C = xxP.., D = xxQ.., E = xPQ..., l = ll.
 NSUBST: F = 1:4 / 1:PQ / *:., G = 1:3 / *=Q.
 NSUBST: 1 = 5:1 / *=1.., 2 = 2:2 / * = 2..., 3 = 2:3 / *=31
-NSUBST:  % = 10:% / 2 = %. / *:.
+NSUBST: % = 10:% / 2 = %$ / 2:$ / *:.
+SUBST:  d = d $:70
 : lair_small_ending(_G)
 MAP
      xxxxxxxx
@@ -4315,46 +4319,6 @@ xxxxAAA.11.BBBxxxx
 xxxxxxxx..xxxxxxxx
   xxxxxx..xxxxxx
     xxxc@@cxxx
-ENDMAP
-
-# I have arranged some lair monsters for you in order of speed
-NAME:   hellmonk_lair_end_speed_gauge
-ORIENT: northwest
-MONS:   torpor snail / mountainshell w:2
-MONS:   dream sheep / basilisk / yak / death yak / elephant / komodo dragon
-MONS:   cane toad / rime drake / hell rat / alligator w:1
-MONS:   blink frog / water moccasin, hornet / wyvern, wolf, black mamba
-ITEM:   riddle talisman
-KMONS:  8 = raven
-KMONS:  P = plant
-NSUBST: ' = 3:2 / 4 = 2. / 2:P / *:., 3 = 2:3 / *= 3.., 5 = 1:5 / *=5.
-NSUBST: 6 = 5:6 / *=6., 7 = 2:7 / 3=7. / *:., 8 = 2:8 / 1:1 / *:t
-NSUBST:  % = 10:% / 2 = %. / *:.
-: lair_small_ending(_G)
-MAP
-          xxxxxxxx
-     xxxxxxxx..xxxx
-    xxx4xxx.......xx
-    xx%.4x....xx...xx
-    xx4.....x.5xx...xx
-   xxxxxx.xxx55xxx..xxx
-   xxxxx..xx5%xx6xx.xxxx
-  xxxxxx.xxxxxx66...xxxxx
- xxxxx.x...xxx666x..xxxxxx
-xxx..x......xx666xx..xxxxxx
-xx......xxx..xx66%xx..xxxxxx
-xx'xx.xxxx....xxx%%xx.xxxxxxx
-xx''x.xx..3..xtttttxx..xxx7.xxx
-x'''x..x.3.3%tttRdtt....x7.7%xx
-x'''x..xx.3.xt8%t%8tPx..x.7.%xx
-xx''xx..xx.3%t%%%%8txxt.7.77%xx
-xxx'x....xxxxt8t.tttxxx.xx.x%xx
-xxx'''xx1xxxxtt...txxxt..xxxxx
-xxx''''x..xxxxxx..xtt....Pxx
-xxxxx''xx....xxxt.P...ttxxx
-xxxxxxxxx.....xxxt.tttxxx
- xxxxxxxxx...xxxxxxxxx
-        xc@@@c
 ENDMAP
 
 ###############################################################################
