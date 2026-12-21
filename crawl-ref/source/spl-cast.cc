@@ -2372,6 +2372,13 @@ spret your_spells(spell_type spell, int powc, bool actual_spell,
                 return spret::abort;
             }
         }
+
+        if (spell == SPELL_GALVANIC_BREATH)
+        {
+            vector<coord_def> secondaries = galvanic_targets(you, target->target, false);
+            if (warn_about_bad_targets(SPELL_GALVANIC_BREATH, secondaries))
+                return spret::abort;
+        }
     }
 
     if (evoked_wand)
