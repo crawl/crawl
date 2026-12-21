@@ -4623,6 +4623,7 @@ ENDMAP
 NAME:    hellmonk_lair_end_abyssal_woods
 PLACE:   Lair:$
 ORIENT:  northwest
+WEIGHT:  5
 MONS:    blink frog / basilisk w:3, small abomination / brain worm w:2
 MONS:    shapeshifter / chaos spawn / smoke demon / ynoxinul / neqoxec w:2
 MONS:    raiju, ugly thing, thrashing horror / large abomination w:5
