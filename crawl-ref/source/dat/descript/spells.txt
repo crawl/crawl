@@ -355,7 +355,8 @@ The spell bypasses half of defenders' armour and resistance to electricity.
 Charm spell
 
 Causes an otherwise hostile creature to fight on the caster's side for a while.
-Adventurers, set on their quest for the ORB, instead suffer momentary confusion.
+Adventurers, set on their quest for the ORB, instead lash out in frustration
+for several turns and attack nearby spaces randomly.
 %%%%
 Chaos Breath spell
 
