@@ -846,7 +846,7 @@ static like_map divine_likes[] =
     DEFAULT_KILL_CONDUCT,
     // GOD_SIF_MUNA,
     {
-        { DID_EXPLORATION, explore_response(75) },
+        { DID_EXPLORATION, explore_response(85) },
     },
     // GOD_TROG,
     default_kill_conduct_with_extra(
