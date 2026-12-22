@@ -2551,7 +2551,7 @@ MONS:   orc knight band / orc warlord band w:8
 KMONS:  _ = orc high priest
 KMONS:  B = obsidian bat
 SUBST:  ' = ."", ; = c", ! = x:3 .
-NSUBST: " = 28 = 1""" / 96 = 2""" / 2=B / 2=B. / *=", 3 = 3:3 / * = 3....
+NSUBST: " = 28 = 1""" / 96 = 2""" / 2=B / 2=B" / *=", 3 = 3:3 / * = 3....
 NSUBST: 4 = 2:4 / 3
 KFEAT:  _ = altar_beogh
 KFEAT:  p = abandoned_shop
