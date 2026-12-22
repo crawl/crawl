@@ -2546,16 +2546,18 @@ WEIGHT: 5
 ORIENT: southwest
 MONS:   saltling, orc-shaped pillar of salt
 MONS:   orc knight w:30 / kobold blastminer w:2 / two-headed ogre / troll / \
-        orc sorcerer w:15 / cyclops / ettin w:2 / stone giant w:1
-MONS:   orc knight band / orc warlord band w:5
+        orc sorcerer w:15 / cyclops / ettin w:3 / stone giant w:3
+MONS:   orc knight band / orc warlord band w:8
 KMONS:  _ = orc high priest
+KMONS:  B = obsidian bat
 SUBST:  ' = ."", ; = c", ! = x:3 .
-NSUBST: " = 28 = 1""" / 96 = 2""" / *=", 3 = 2:3 / * = 3...., 4 = 2:4 / 3
+NSUBST: " = 28 = 1""" / 96 = 2""" / 2=B / 2=B. / *=", 3 = 3:3 / * = 3....
+NSUBST: 4 = 2:4 / 3
 KFEAT:  _ = altar_beogh
 KFEAT:  p = abandoned_shop
 KFEAT:  S = any shop
-FTILE:  ";p12 = FLOOR_SALT
-COLOUR: ";p12 = LIGHTGREY
+FTILE:  ";p12B = FLOOR_SALT
+COLOUR: ";p12B = LIGHTGREY
 MAP
            !!!!!@@@!!!!!
        !!!!!...........!!!!!
