@@ -1,14 +1,14 @@
 name: "alderking"
 glyph: {char: "f", colour: cyan}
 resists: {poison: 1, fire: -1}
-flags: [speaks]
+flags: [speaks, see_invis]
 exp: 1978
 genus: plant
 holiness: [plant]
 will: 140
 attacks:
- - {type: hit, damage: 50}
- - {type: hit, damage: 40}
+ - {type: hit, damage: 48}
+ - {type: hit, damage: 38}
 hd: 17
 hp_10x: 1250
 ac: 16
