@@ -11091,7 +11091,7 @@ ENDMAP
 
 NAME:    regret_index_guardbook_plasma_beam
 TAGS:    no_monster_gen no_item_gen vaults_hard vaults_orient_n vaults_orient_s
-DEPTH:   D:8-, Vaults, !Vaults:$, Elf, Depths, Zot
+DEPTH:   D:8-, Vaults, !Vaults:$, Elf, Depths, Zot, !Zot:$
 WEIGHT:  10 (Vaults), 6
 SHUFFLE: d|
 : if you.in_branch("D") then

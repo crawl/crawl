@@ -2406,17 +2406,18 @@ MONS:   black bear, polar bear, wolf, hog, yak, wyvern, manticore
 KMONS:  D = dream sheep
 KMONS:  E = death yak
 : if you.depth() < 9 then
-SUBST:  D = 1:30 2 3 4:5 5 6 7:5 D:5 E:5 .
+SUBST:  D = 1:30 2 3 4:5 5 6 7:5 D:5 E:5 '
 : else
-SUBST:  D = 1 2:30 3:5 4:5 5:5 6:5 7 D E .
+SUBST:  D = 1 2:30 3:5 4:5 5:5 6:5 7 D E '
 : end
+KPROP:  '1234567DE%*| = no_tele_into
 MAP
 ccccccccc
 c|D*D*D|c
 cD%D%D%Dc
-c.D.D.D.c
-cD.D.D.Dc
-c.D.D.D.c
+c'D'D'D'c
+cD'D'D'Dc
+c'D'D.D'c
 cnn===nnc
 .........
 @.......@
@@ -3204,12 +3205,12 @@ WEIGHT: 20 (Vaults), 10
 SUBST:  % = .:5 %:3, P = 4, a = .4, b = 45
 : if you.in_branch("Lair") then
 MONS:   elephant, dire elephant, spriggan
-SUBST:  ' = .
+NSUBST: '. = 4:1 / 6 = 1.. / *:.
 :   dgn.delayed_decay(_G, '%', 'elephant corpse w:1 / elephant skeleton w:5')
 : else
 MONS:   dire elephant, ogre mage, ironbound thunderhulk
 SUBST:  W = w, c = n
-NSUBST: . = 2:1 / *:.
+NSUBST: . = 2:1 / 2:1.. / *:.
 CLEAR:  '@
 :   dgn.delayed_decay(_G, '%', 'dire elephant corpse w:1 / ' ..
 :                              'dire elephant skeleton w:5')
@@ -3217,13 +3218,13 @@ CLEAR:  '@
 FTILE:  45nt = floor_pebble_brown
 : end
 MONS:   fungus, plant
-SUBST:  . = .:69 1:1,  c = 5tt
+SUBST:  c = 5tt
 : decorative_floor(_G, 'V', "mourning vase")
 MAP
-''''''''''''''''''''''''''''
-''''''''''''''''''''''''''''
-''''''''''''''''''''''''''''
-''''''''''''''''''''''''''''
+    ''''''''''''''''''''
+  ''''''''''''''''''''''''
+ ''''''''''''''''''''''''''
+ ''''''''''''''''''''''''''
 ''''''''tttttttttttt''''''''
 ''''''tttccccccccccttt''''''
 '''''ttcccbbbbbbbbccctt'''''
@@ -3247,10 +3248,10 @@ MAP
 ''''ttccbbbba..abbbbcctt''''
 '''''ttccccca..accccctt'''''
 ''''''tttttta..atttttt''''''
-''''''''''''1..1''''''''''''
-''''''''''''''''''''''''''''
-''''''''''''''''''''''''''''
-'''''''''''''@@'''''''''''''
+ '''''''''''1..1'''''''''''
+ ''''''''''''''''''''''''''
+  ''''''''''''''''''''''''
+    '''''''''@@'''''''''
 ENDMAP
 
 ##############################################################################

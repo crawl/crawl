@@ -5362,7 +5362,7 @@ FTILE:   t = floor_pebble_brown
 TILE:    t = dngn_tree_dead
 :   set_feature_name("tree", "dead tree")
 : end
-: decorative_floor(_G, 'v', "mourning vase")
+: decorative_floor(_G, 'V', "mourning vase")
 : standard_overflow_setup(_G, { { "yredelemnul", "_" } }, false)
 MAP
 xxxxxxxx      x

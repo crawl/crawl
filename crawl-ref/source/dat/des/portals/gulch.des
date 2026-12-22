@@ -1623,7 +1623,7 @@ NAME:     regret_index_gulch_coil_compartments
 # Other coil subvaults don't use doors inside them, so the standard
 # broken door subst is only explicitly done for this one subvault.
 KFEAT:    - = broken_door
-NSUBST:   A = 1:- / 1:+ / 1:x / * = + -:2, B = 1:- / 1:+ / 1:x / * = + -:2
+NSUBST:   A = 1:- / 1:+ / 1:c / * = + -:2, B = 1:- / 1:+ / 1:c / * = + -:2
 : gulch_winding_coils(_G)
 MAP
            ...     ...

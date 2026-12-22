@@ -279,8 +279,8 @@ SUBST:  v : ....cnblw, z :..cnblw
 NSUBST: d = 1:0 / 4:1 / 2:2 / *:'
 SUBST:  D = +
 COLOUR: x+- = magenta
-FTILE:  '0123 = floor_depthstone
-FTILE:  -OR+Z = floor_zot_diamonds
+FTILE:  .'0123+ = floor_depthstone
+FTILE:  -ORZ = floor_zot_diamonds
 TILE:   x = wall_zot_magenta
 : zot_entry_setup(_G, true)
 MAP
@@ -4406,7 +4406,7 @@ ORIENT:  float
 MONS:    glass eye, protean progenitor, blizzard demon
 MONS:    draconian annihilator, balrug, draconian scorcher, executioner
 KMONS:   8 = curse toe
-NSUBST:  1 = 2:1 / 2:2 / 1 = 112. / *:.,  3 = 3:3 / 2:4 / 4 = 334. / *:.
+NSUBST:  1 = 2:1 / 2:2 / 1 = 112. / *:.,  3 = 2:3 / 2:4 / 3 = 334. / *:.
 NSUBST:  5 = 2:5 / 2:6 / 4 = 556. / *:., 7 = 1:7 / 1:8 / 3 = 7.. / 2 = 8.. / *:.
 SHUFFLE: {([}
 SUBST:   ( = (:40 U, [ = [:40 Y

@@ -110,7 +110,8 @@ function crypt_loot_plus(e, glyph)
                                    "vampires_tooth", "finisher",
                                    "scythe_of_curses", "sceptre_of_torment",
                                    "undeadhunter", "brilliance", "majin-bo",
-                                   "cigotuvis_embrace", "skull of zonguldrok"})
+                                   "cigotuvis_embrace", "bone_dragon_armour",
+                                   "skull_of_zonguldrok"})
   local aux = util.random_from({"hat", "helmet", "cloak", "pair of gloves",
                                 "pair of boots"}) .. " randart artprops:Bane"
   local rand = util.random_choose_weighted {

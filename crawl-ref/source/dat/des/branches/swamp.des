@@ -2754,20 +2754,22 @@ ____ttD.0Dtt____
    __tD@@Dt__
 ENDMAP
 
-# The way the terrain is laid out means that autoexplore should notice the
-# corpse through a window and stop before YOLOing into the hydra death house.
+# The way the terrain is laid out means that autoexplore should stop before
+# the plant and not YOLO into the hydra death house.
 NAME:   nicolae_swamp_necromancy_gone_wrong
 TAGS:   no_trap_gen patrolling
-MONS:   20-headed hydra zombie
-ITEM:   scimitar good_item ego:none / glaive good_item ego:none \
-        / broad axe good_item ego:none / staff of necromancy / nothing w:40
-: item(dgn.good_aux_armour .. " / nothing w:60")
-ITEM:   scroll of brand weapon / scroll of fear / scroll of teleportation \
-        / scroll of blinking / nothing w:40
+MONS:   16-headed hydra zombie, 20-headed hydra zombie
+KMONS:  P = withered plant
+ITEM:   scimitar good_item ego:none / glaive good_item ego:none / \
+        broad axe good_item ego:none / staff of necromancy
+: item(dgn.good_aux_armour)
+ITEM:   scroll of brand weapon / scroll of fear / \
+        scroll of teleportation / scroll of blinking
 ITEM:   randbook title:Reanimation_Made_Easy spells:animate_dead numspells:4 \
             disc:necromancy
-NSUBST: ' = 1 / 2=1' / d / e / f / g / K / '
-SUBST:  Q = t_, D = t., . = ...W
+NSUBST: ' = 3:? / 1:d' / 1:e' / 1:f' / 1:g / 1:K / *:'
+SUBST:  Q = t_, D = t., . = ...W, ? = 12
+NSUBST: 1 = 2:1 / 1:1'' / *:', 2 = 1:2 / 1:2'' / *:'
 : dgn.delayed_decay(_G, "K", "human corpse")
 KMASK:  'defgK = no_monster_gen
 KMASK:  'defgK = no_item_gen
@@ -2777,7 +2779,7 @@ CLEAR:  _
 MAP
  QttttttQ
 QttD.DtttQ
-Qt......ttQ
+Qt....PPttQ
  txm+mx.DttQ
 QQx'''x..DtQQ
  Qm'''m.tttttQ
