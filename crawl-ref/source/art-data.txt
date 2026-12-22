@@ -1110,16 +1110,13 @@ VALUE:   400
 DESCRIP: Umbra:     It surrounds you with an aura of shadow, increasing your
  stealth and reducing the accuracy of all others within it.
 
-# start TAG_MAJOR_VERSION == 34
 NAME:    amulet of Cekugob
-OBJ:     OBJ_JEWELLERY/AMU_ACROBAT
+OBJ:     OBJ_JEWELLERY/AMU_DISSIPATION
 COLOUR:  ETC_SILVER
 TILE:    urand_cekugob
-AC:      1
-EV:      1
-LIFE:    2
-BOOL:    elec, poison, notelep, deleted
-# end TAG_MAJOR_VERSION
+EV:      4
+WILL:    -1
+BOOL:    rcorr, seeinv, enh_tloc
 
 NAME:    amulet of Tranquillity
 OBJ:     OBJ_JEWELLERY/AMU_NOTHING
