@@ -2039,10 +2039,10 @@ dice_def scorch_damage(int pow, bool random)
 {
     if (random)
     {
-        const int max_dam = 10 + div_rand_round(pow, 6);
+        const int max_dam = 9 + div_rand_round(pow, 6);
         return calc_dice(2, max_dam);
     }
-    return dice_def(2, (10 + pow / 6) / 2);
+    return dice_def(2, (9 + pow / 6) / 2);
 }
 
 spret cast_scorch(const actor& agent, int pow, bool fail)
