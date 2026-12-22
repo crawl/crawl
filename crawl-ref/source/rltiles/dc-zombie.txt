@@ -28,6 +28,9 @@ zombie_hydra2
 zombie_hydra3
 zombie_hydra4
 zombie_hydra5
+zombie_hydra9_to_12 MONS_ZOMBIE_HYDRA_9_to_12
+zombie_hydra13_to_16 MONS_ZOMBIE_HYDRA_13_to_16
+zombie_hydra17_to_20 MONS_ZOMBIE_HYDRA_17_to_20
 zombie_dream_sheep MONS_ZOMBIE_DREAM_SHEEP
 zombie_skyshark MONS_ZOMBIE_SKYSHARK
 zombie_snail MONS_ZOMBIE_SNAIL

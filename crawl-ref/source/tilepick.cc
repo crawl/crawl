@@ -1801,7 +1801,16 @@ static tileidx_t _mon_to_zombie_tile(const monster_info &mon)
                                  4 + (mon.number - 1)/5);
     }
     if (mons_genus(subtype) == MONS_HYDRA)
-        return TILEP_MONS_ZOMBIE_HYDRA + min(mon.num_heads, 5) - 1;
+    {
+        if (mon.num_heads > 16)
+            return TILEP_MONS_ZOMBIE_HYDRA_17_to_20;
+        else if (mon.num_heads > 12)
+            return TILEP_MONS_ZOMBIE_HYDRA_13_to_16;
+        else if (mon.num_heads > 8)
+            return TILEP_MONS_ZOMBIE_HYDRA_9_to_12;
+        else
+            return TILEP_MONS_ZOMBIE_HYDRA + min(mon.num_heads, 5) - 1;
+    }
     if (subtype == MONS_THORN_HUNTER)
         return TILEP_MONS_ZOMBIE_PLANT;
 
@@ -2269,8 +2278,18 @@ tileidx_t tileidx_monster_base(int type, int mon_id, bool in_water, int colour,
     }
 
     case MONS_HYDRA:
+    {
         // Number of heads
-        return tileidx_mon_clamp(TILEP_MONS_HYDRA, number - 1);
+        if (number > 16)
+            return TILEP_MONS_HYDRA_17_to_20;
+        else if  (number > 12)
+            return TILEP_MONS_HYDRA_13_to_16;
+        else if  (number > 8)
+            return TILEP_MONS_HYDRA_9_to_12;
+        else
+            return tileidx_mon_clamp(TILEP_MONS_HYDRA, number - 1);
+    }
+
     case MONS_SLYMDRA:
         return tileidx_mon_clamp(TILEP_MONS_SLYMDRA, number - 1);
     case MONS_SLIME_CREATURE:

@@ -884,6 +884,9 @@ hydra4
 hydra5
 hydra5
 hydra5
+hydra9_to_12 MONS_HYDRA_9_to_12
+hydra13_to_16 MONS_HYDRA_13_to_16
+hydra17_to_20 MONS_HYDRA_17_to_20
 ice_dragon MONS_ICE_DRAGON
 steam_dragon MONS_STEAM_DRAGON
 swamp_dragon MONS_SWAMP_DRAGON
