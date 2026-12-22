@@ -788,12 +788,16 @@ static int _randbook_spell_weight(spell_type spell, int agent)
             num_skills++;
         }
     }
-    // Sif cares somewhat less about the player's skills when weighting spellbooks
-    // (both to encourage diversifying and also because they can use them with Exegesis).
-    int skill_weight = agent == GOD_SIF_MUNA ? 10 : 1;
+    int skill_weight;
     if (num_skills > 0)
         skill_weight = (2 + (total_skill / num_skills)) / 3;
     skill_weight = max(1, skill_weight);
+
+    // Sif cares somewhat less about the player's skills when weighting spellbooks,
+    // treating the player as moderately skilled in all schools (both to encourage
+    // diversifying and also because they can use anything with Exegesis).
+    if (agent == GOD_SIF_MUNA)
+        skill_weight += 10;
 
     const int weight = seen_weight * skill_weight * difficult_weight;
     ASSERT(weight > 0);
