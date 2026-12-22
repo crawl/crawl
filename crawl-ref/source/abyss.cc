@@ -1269,7 +1269,7 @@ static void _update_abyss_terrain(const coord_def &p,
     const ProceduralSample sample = _abyss_grid(rp);
 
     // Enqueue the update, but don't morph.
-    if (_abyssal_rune_at(rp))
+    if (_abyssal_rune_at(rp) || is_temp_terrain(rp))
         return;
 
     dungeon_feature_type feat = sample.feat();
