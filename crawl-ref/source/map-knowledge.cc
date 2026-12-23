@@ -217,6 +217,12 @@ void map_cell::set_detected_item()
     _item->rnd       = 1;
 }
 
+void map_cell::set_detected_item(const item_def& ii)
+{
+    set_item(ii);
+    flags |= MAP_DETECTED_ITEM;
+}
+
 static bool _floor_mf(map_feature mf)
 {
     return mf == MF_FLOOR || mf == MF_WATER || mf == MF_DEEP_WATER
@@ -586,8 +592,8 @@ bool magic_mapping(int map_radius, int proportion, bool suppress_msg,
             if (full_info)
             {
                 set_terrain_seen(pos);
-                StashTrack.add_stash(pos);
                 show_update_at(pos);
+                update_item_knowledge(pos);
 #ifdef USE_TILE
                 tile_draw_map_cell(pos);
 #endif
@@ -654,6 +660,7 @@ void update_terrain_knowledge(coord_def pos,
                                                  feat_tile_idx);
     unsigned short door_connect = tile_door_connect(pos);
     env.map_knowledge(pos).set_door_connect(door_connect);
+    StashTrack.update_feature_stash(pos);
 }
 
 void update_grid_colour_knowledge(coord_def pos,
@@ -663,6 +670,16 @@ void update_grid_colour_knowledge(coord_def pos,
     if (partial_knowledge_only)
         colour = _feat_default_map_colour(env.map_knowledge(pos).feat());
     env.map_knowledge(pos).set_feat_colour(colour);
+}
+// Warning: requires the terrain knowledge to be up to date
+void update_item_knowledge(coord_def pos)
+{
+    if (!in_bounds(pos))
+        return;
+
+    StashTrack.update_item_stash(pos);
+    env.map_knowledge(pos).clear_item();
+    populate_map_cell_with_item(pos, env.map_knowledge(pos));
 }
 
 static void _clear_remembered_invis_mon(const coord_def& pos)

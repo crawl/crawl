@@ -342,7 +342,6 @@ bool wizard_create_feature(dist &target, dungeon_feature_type feat, bool mimic)
         if (you.see_cell(pos))
         {
             show_update_at(pos);
-            StashTrack.update_stash(pos);
             redraw_view_at(pos);
         }
         if (done)
@@ -436,8 +435,8 @@ void wizard_map_level()
 
     for (rectangle_iterator ri(BOUNDARY_BORDER - 1); ri; ++ri)
     {
-        update_item_at(*ri, true);
         show_update_at(*ri, Layer::ITEMS);
+        update_item_knowledge(*ri);
 
 #ifdef USE_TILE
         tiles.update_minimap(*ri);

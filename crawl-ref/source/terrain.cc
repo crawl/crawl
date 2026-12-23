@@ -2747,7 +2747,7 @@ static void _descent_reveal_around(coord_def p)
                 view_monster_equipment(mons);
 
             force_show_update_at(*ri);
-            update_item_at(*ri, true);
+            update_item_knowledge(*ri);
             set_terrain_visible(*ri);
             view_update_at(*ri);
         }

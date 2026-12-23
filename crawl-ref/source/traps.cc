@@ -669,10 +669,7 @@ void destroy_trap(const coord_def& pos)
     if (!revert_terrain_change(pos, TERRAIN_CHANGE_GOLUBRIA, false))
         dungeon_terrain_changed(pos, DNGN_FLOOR);
     if (you.see_cell(pos))
-    {
         update_terrain_knowledge(pos);
-        StashTrack.update_stash(pos);
-    }
 }
 
 /***

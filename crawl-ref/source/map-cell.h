@@ -214,6 +214,7 @@ struct map_cell
     }
 
     void set_detected_item();
+    void set_detected_item(const item_def& ii);
 
     void clear_item()
     {

@@ -100,12 +100,6 @@ string stash_annotate_item(const char *s, const item_def *item)
     return text;
 }
 
-void maybe_update_stashes()
-{
-    if (!crawl_state.game_is_arena())
-        StashTrack.update_visible_stashes();
-}
-
 bool is_stash(const coord_def& c)
 {
     LevelStashes *ls = StashTrack.find_current_level();
@@ -216,9 +210,6 @@ static void _fully_identify_item(item_def *item)
 Stash::Stash(coord_def pos_) : items()
 {
     pos = pos_;
-
-    if (in_bounds(pos))
-        update();
 }
 
 bool Stash::are_items_same(const item_def &a, const item_def &b, bool exact)
@@ -325,7 +316,7 @@ static int _item_sort_score(const item_def& item)
     return score;
 }
 
-void Stash::update()
+void Stash::update_features()
 {
     feat = DNGN_FLOOR;
     feat_desc = "";
@@ -334,7 +325,10 @@ void Stash::update()
         feat = env.grid(pos);
         feat_desc = feature_description_at(pos, false, DESC_A);
     }
+}
 
+void Stash::update_items()
+{
     int previous_size = items.size();
 
     // Zap existing items
@@ -865,18 +859,44 @@ ShopInfo &LevelStashes::get_shop(const coord_def& c)
     return m_shops.back();
 }
 
-// Updates the stash at p. Returns true if there was a stash at p, false
-// otherwise.
-bool LevelStashes::update_stash(const coord_def& c)
+void LevelStashes::update_feature_stash(coord_def pos)
 {
-    Stash *s = find_stash(c);
-    if (!s)
-        return false;
+    const dungeon_feature_type feat = env.grid(pos);
+    if (feat == DNGN_ENTER_SHOP)
+        get_shop(pos);
 
-    s->update();
-    if (s->empty())
-        kill_stash(*s);
-    return true;
+    Stash* s = find_stash(pos);
+    if (s)
+    {
+        s->update_features();
+        if (s->empty())
+            kill_stash(*s);
+        return;
+    }
+    if (_grid_is_interesting(pos))
+    {
+        s = &m_stashes[pos];
+        s->pos = pos;
+        s->update_features();
+    }
+}
+
+void LevelStashes::update_item_stash(coord_def pos)
+{
+    Stash* s = find_stash(pos);
+    if (s)
+    {
+        s->update_items();
+        if (s->empty())
+            kill_stash(*s);
+        return;
+    }
+    if (_grid_has_perceived_item(pos))
+    {
+        s = &m_stashes[pos];
+        s->pos = pos;
+        s->update_items();
+    }
 }
 
 void LevelStashes::move_stash(const coord_def& from, const coord_def& to)
@@ -897,23 +917,6 @@ void LevelStashes::move_stash(const coord_def& from, const coord_def& to)
 void LevelStashes::kill_stash(const Stash &s)
 {
     m_stashes.erase(s.pos);
-}
-
-void LevelStashes::add_stash(coord_def p)
-{
-    Stash *s = find_stash(p);
-    if (s)
-    {
-        s->update();
-        if (s->empty())
-            kill_stash(*s);
-    }
-    else
-    {
-        Stash new_stash(p);
-        if (!new_stash.empty())
-            m_stashes[new_stash.pos] = new_stash;
-    }
 }
 
 bool LevelStashes::is_current() const
@@ -1078,7 +1081,14 @@ void LevelStashes::remove_shop(const coord_def& c)
 
 LevelStashes &StashTracker::get_current_level()
 {
-    return levels[level_id::current()];
+    if (!cached_current_level
+        || cached_current_level->where() != level_id::current())
+    {
+        if (cached_current_level && !cached_current_level->has_stashes())
+            levels.erase(cached_current_level->where());
+        cached_current_level = &levels[level_id::current()];
+    }
+    return *cached_current_level;
 }
 
 LevelStashes *StashTracker::find_level(const level_id &id)
@@ -1091,17 +1101,16 @@ LevelStashes *StashTracker::find_current_level()
     return find_level(level_id::current());
 }
 
-bool StashTracker::update_stash(const coord_def& c)
+void StashTracker::update_feature_stash(coord_def pos)
 {
-    LevelStashes *lev = find_current_level();
-    if (lev)
-    {
-        bool res = lev->update_stash(c);
-        if (!lev->has_stashes())
-            remove_level();
-        return res;
-    }
-    return false;
+    LevelStashes& lev = get_current_level();
+    lev.update_feature_stash(pos);
+}
+
+void StashTracker::update_item_stash(coord_def pos)
+{
+    LevelStashes& lev = get_current_level();
+    lev.update_item_stash(pos);
 }
 
 void StashTracker::move_stash(const coord_def& from, const coord_def& to)
@@ -1118,16 +1127,9 @@ void StashTracker::kill_stash(coord_def pos)
 
 void StashTracker::remove_level(const level_id &place)
 {
+    if (cached_current_level && cached_current_level->where() == place)
+        cached_current_level = nullptr;
     levels.erase(place);
-}
-
-void StashTracker::add_stash(coord_def p)
-{
-    LevelStashes &current = get_current_level();
-    current.add_stash(p);
-
-    if (!current.has_stashes())
-        remove_level();
 }
 
 void StashTracker::dump(const char *filename, bool identify) const
@@ -1142,27 +1144,47 @@ void StashTracker::dump(const char *filename, bool identify) const
 
 void StashTracker::write(FILE *f, bool identify) const
 {
+    size_t level_count = 0;
+    for (const auto& entry : levels)
+    {
+        if (entry.second.has_stashes())
+            ++level_count;
+    }
+
     fprintf(f, "%s\n\n", OUTS(you.your_name));
-    if (!levels.size())
+    if (!level_count)
         fprintf(f, "  You have no stashes.\n");
     else
     {
-        for (const auto &entry : levels)
-            entry.second.write(f, identify);
+        for (const auto& entry : levels)
+        {
+            if (entry.second.has_stashes())
+                entry.second.write(f, identify);
+        }
     }
 }
 
 void StashTracker::save(writer& outf) const
 {
+    size_t level_count = 0;
+    for (const auto& entry : levels)
+    {
+        if (entry.second.has_stashes())
+            ++level_count;
+    }
+
     // Time of last corpse update.
     marshallInt(outf, last_corpse_update);
 
     // How many levels have we?
-    marshallShort(outf, (short) levels.size());
+    marshallShort(outf, (short)level_count);
 
     // And ask each level to write itself to the tag
-    for (const auto &entry : levels)
-        entry.second.save(outf);
+    for (const auto& entry : levels)
+    {
+        if (entry.second.has_stashes())
+            entry.second.save(outf);
+    }
 }
 
 void StashTracker::load(reader& inf)
@@ -1180,30 +1202,6 @@ void StashTracker::load(reader& inf)
         if (st.has_stashes())
             levels[st.where()] = st;
     }
-}
-
-void StashTracker::update_visible_stashes()
-{
-    LevelStashes *lev = find_current_level();
-    for (vision_iterator ri(you); ri; ++ri)
-    {
-        const dungeon_feature_type feat = env.grid(*ri);
-
-        if ((!lev || !lev->update_stash(*ri))
-            && (_grid_has_perceived_item(*ri)
-                || _grid_is_interesting(*ri)))
-        {
-            if (!lev)
-                lev = &get_current_level();
-            lev->add_stash(*ri);
-        }
-
-        if (feat == DNGN_ENTER_SHOP)
-            get_shop(*ri);
-    }
-
-    if (lev && !lev->has_stashes())
-        remove_level();
 }
 
 #define SEARCH_SPAM_THRESHOLD 400

@@ -247,24 +247,10 @@ static show_item_type _item_to_show_code(const item_def &item)
     }
 }
 
-void update_item_at(const coord_def &gp, bool wizard)
+static void _update_item_at(coord_def gp)
 {
-    if (!in_bounds(gp))
-        return;
-
-    item_def eitem;
-
-    if (you.see_cell(gp) || wizard)
-    {
-        const int item_grid = wizard ? env.igrid(gp) : you.visible_igrd(gp);
-        if (item_grid == NON_ITEM)
-            return;
-
-        if (wizard)
-            StashTrack.add_stash(gp);
-    }
-
-    populate_map_cell_with_item(gp, env.map_knowledge(gp));
+    if (you.see_cell(gp))
+        update_item_knowledge(gp);
 }
 
 static int _get_cloud_variety(cloud_struct& cloud)
@@ -400,7 +386,7 @@ void force_show_update_at(const coord_def &gp, layers_type layers)
             _update_cloud(*cloud);
 
     if (layers & Layer::ITEMS)
-        update_item_at(gp);
+        _update_item_at(gp);
 }
 
 void show_init(layers_type layers)

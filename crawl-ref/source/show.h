@@ -91,7 +91,6 @@ constexpr layers_type LAYERS_ALL = Layer::MONSTERS | Layer::PLAYER
                                  | Layer::ITEMS | Layer::CLOUDS;
 
 void show_init(layers_type layers = LAYERS_ALL);
-void update_item_at(const coord_def &gp, bool wizard = false);
 void show_update_at(const coord_def &gp, layers_type layers = LAYERS_ALL);
 void force_show_update_at(const coord_def &gp, layers_type layers = LAYERS_ALL);
 void show_update_emphasis();
