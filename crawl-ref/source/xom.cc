@@ -3905,6 +3905,10 @@ static void _xom_cloud_trail(int)
 
     if (suppressed)
         ctype = CLOUD_SALT;
+    // Most active cloud trails cause so many problems with this blessing that
+    // you're otherwise better off waiting in place until it goes away.
+    else if (you.attribute[ATTR_XOM_BLESSING] == XOM_BLESSING_MANNEQUINS)
+        ctype = CLOUD_MAGIC_TRAIL;
 
     you.props[XOM_CLOUD_TRAIL_TYPE_KEY] = ctype;
 
