@@ -103,7 +103,7 @@ animate_dead ANIMATE_DEAD
 bolt_of_draining BOLT_OF_DRAINING
 borgnjors_revivification BORGNJORS_REVIVIFICATION
 borgnjors_vile_clutch BORGNJORS_VILE_CLUTCH
-corpse_rot CORPSE_ROT
+cigotuvis_putrefaction CIGOTUVIS_PUTREFACTION
 death_channel DEATH_CHANNEL
 deaths_door DEATHS_DOOR
 dispel_undead DISPEL_UNDEAD
@@ -115,9 +115,9 @@ infestation INFESTATION
 kiss_of_death KISS_OF_DEATH
 martyrs_knell MARTYRS_KNELL
 necromutation NECROMUTATION
-necrotise NECROTISE
 pain PAIN
 simulacrum SIMULACRUM
+soul_splinter SOUL_SPLINTER
 sublimation_of_blood SUBLIMATION_OF_BLOOD
 symbol_of_torment SYMBOL_OF_TORMENT
 vampiric_draining VAMPIRIC_DRAINING

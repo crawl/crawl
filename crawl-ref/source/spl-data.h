@@ -628,7 +628,7 @@ static const struct spell_desc spelldata[] =
     25,
     5, 5,
     0,
-    TILEG_NECROTISE,
+    TILEG_SOUL_SPLINTER,
 },
 
 {
@@ -864,7 +864,7 @@ static const struct spell_desc spelldata[] =
     100,
     5, 5,
     0,
-    TILEG_CORPSE_ROT,
+    TILEG_CIGOTUVIS_PUTREFACTION,
 },
 
 {
