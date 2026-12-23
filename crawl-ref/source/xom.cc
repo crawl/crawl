@@ -4519,7 +4519,8 @@ static void _xom_random_knowledge(int)
 
     // If these criteria have eliminated too many things to even have 3 skills
     // left, instead pick skills at random from anything that isn't fully trained.
-    int num_wanted = 3;
+    // (Felids get given fewer skills at once since far fewer of them are complete duds.)
+    int num_wanted = you.has_mutation(MUT_NO_GRASPING) ? 2 : 3;
     if (low_skill_list.size() < 3)
     {
         shuffle_array(skill_list);
