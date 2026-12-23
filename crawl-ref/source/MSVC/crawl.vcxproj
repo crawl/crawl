@@ -458,9 +458,7 @@ python.exe util/gen-all.py</Command>
     <ClCompile Include="..\prompt.cc" />
     <ClCompile Include="..\libgui.cc" />
     <ClCompile Include="..\libutil.cc" />
-    <ClCompile Include="..\libw32c.cc">
-      <PrecompiledHeader>Use</PrecompiledHeader>
-    </ClCompile>
+    <ClCompile Include="..\libw32c.cc" />
     <ClCompile Include="..\loading-screen.cc" />
     <ClCompile Include="..\los.cc" />
     <ClCompile Include="..\los-def.cc" />
