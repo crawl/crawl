@@ -398,7 +398,8 @@ void melee_attack::handle_phase_dodged()
         && !attacker->neutral()) // don't anger neutrals, even if they hit you
     {
         // Active retaliations on the player's part require you to be able to act.
-        if (you.can_see(*attacker) && !you.cannot_act() && !you.confused())
+        if (you.can_see(*attacker) && !you.cannot_act() && !you.confused()
+            && !you.duration[DUR_DISGUISED])
         {
             if (grid_distance(defender->pos(), attack_position)
                 <= you.reach_range_bonus() + 1)
@@ -450,6 +451,7 @@ void melee_attack::maybe_riposte()
                     && (!defender->weapon()
                         || is_melee_weapon(*defender->weapon()));
     if (using_fencers
+        && !you.duration[DUR_DISGUISED]
         && !you.did_reprisal(REPRISAL_FENCER, attacker->mid)
         && one_chance_in(3)
         && you.reach_range() >= grid_distance(you.pos(), attack_position))
