@@ -2651,7 +2651,7 @@ void forget_map(bool rot)
         if (env.map_forgotten)
             (*env.map_forgotten)(p).clear();
         tile_env.remembered_flavour.clear_at(p);
-        StashTrack.update_stash(p);
+        StashTrack.kill_stash(p);
 #ifdef USE_TILE
         tile_forget_map(p);
 #endif

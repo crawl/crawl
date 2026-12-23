@@ -263,6 +263,7 @@ public:
     // updated.
     bool update_stash(const coord_def& c);
     void move_stash(const coord_def& from, const coord_def& to);
+    void kill_stash(coord_def pos);
 
     void add_stash(coord_def p);
 

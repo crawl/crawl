@@ -1110,6 +1110,12 @@ void StashTracker::move_stash(const coord_def& from, const coord_def& to)
         lev->move_stash(from, to);
 }
 
+void StashTracker::kill_stash(coord_def pos)
+{
+    if (LevelStashes* lev = find_current_level())
+        lev->kill_stash(pos);
+}
+
 void StashTracker::remove_level(const level_id &place)
 {
     levels.erase(place);
