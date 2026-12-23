@@ -5809,7 +5809,7 @@ static void _xom_chaos_reinforcements(int)
     mg.proximity = PROX_AWAY_FROM_PLAYER;
 
     if (you.experience_level <= 20)
-        mg.place = level_id(BRANCH_DUNGEON, you.experience_level);
+        mg.place = level_id(BRANCH_DUNGEON, max(1, you.experience_level - 2));
     else
         mg.place = level_id(BRANCH_DEPTHS, you.experience_level - 20);
 
