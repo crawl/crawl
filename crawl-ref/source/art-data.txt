@@ -1114,6 +1114,7 @@ NAME:    amulet of Cekugob
 OBJ:     OBJ_JEWELLERY/AMU_DISSIPATION
 COLOUR:  ETC_SILVER
 TILE:    urand_cekugob
+AC:      4
 EV:      4
 WILL:    -1
 BOOL:    rcorr, seeinv, enh_tloc
