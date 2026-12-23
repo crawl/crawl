@@ -6598,6 +6598,7 @@ spret okawaru_duel(const coord_def& target, bool fail)
     if (mons->is_peripheral()
         || !(mons_habitat(*mons) & HT_DRY_LAND)
         || mons->wont_attack()
+        || mons_is_tentacle(mons->type)
         || mons->type == MONS_BOUNDLESS_TESSERACT)
     {
         mpr("You cannot duel that!");
