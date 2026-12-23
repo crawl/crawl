@@ -788,10 +788,9 @@ static int _randbook_spell_weight(spell_type spell, int agent)
             num_skills++;
         }
     }
-    int skill_weight;
+    int skill_weight = 1;
     if (num_skills > 0)
-        skill_weight = (2 + (total_skill / num_skills)) / 3;
-    skill_weight = max(1, skill_weight);
+        skill_weight = max(1, (2 + (total_skill / num_skills)) / 3);
 
     // Sif cares somewhat less about the player's skills when weighting spellbooks,
     // treating the player as moderately skilled in all schools (both to encourage
