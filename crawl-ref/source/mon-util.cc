@@ -4016,7 +4016,7 @@ static bool _mons_can_pass_door(const monster* mon, const coord_def& pos)
 }
 
 bool mons_can_traverse(const monster& mon, const coord_def& p,
-                       bool only_in_sight, bool checktraps)
+                       bool only_in_sight, bool checktraps, bool no_doors)
 {
     // Friendly summons should avoid pathing out of the player's sight
     // (especially as attempting this may make them ignore valid, but longer
@@ -4028,8 +4028,12 @@ bool mons_can_traverse(const monster& mon, const coord_def& p,
         return false;
 
     // Includes sealed doors.
-    if (feat_is_closed_door(env.grid(p)) && _mons_can_pass_door(&mon, p))
+    if (!no_doors
+        && feat_is_closed_door(env.grid(p))
+        && _mons_can_pass_door(&mon, p))
+    {
         return true;
+    }
 
     if (!mon.is_habitable(p))
         return false;

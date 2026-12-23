@@ -133,7 +133,7 @@ bool monster_pathfind::init_pathfind(coord_def src, coord_def dest, bool doors,
 }
 
 void monster_pathfind::fill_traversability(const monster* mon, int _range,
-                                           bool no_actors)
+                                           bool no_actors, bool no_doors)
 {
     mons   = mon;
     start  = mon->pos();
@@ -146,6 +146,7 @@ void monster_pathfind::fill_traversability(const monster* mon, int _range,
                          && you.see_cell_no_trans(mon->pos()));
     fill_range = true;
     traverse_no_actors = no_actors;
+    traverse_doors = !no_doors;
     set_range(_range);
     start_pathfind();
 }
@@ -474,7 +475,7 @@ bool monster_pathfind::traversable(const coord_def& p)
 // its preferred habit and capability of flight or opening doors.
 bool monster_pathfind::mons_traversable(const coord_def& p)
 {
-    return mons_can_traverse(*mons, p, traverse_in_sight);
+    return mons_can_traverse(*mons, p, traverse_in_sight, true, !traverse_doors);
 }
 
 int monster_pathfind::travel_cost(coord_def npos)

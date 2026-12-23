@@ -29,7 +29,8 @@ public:
                        bool diag = true, bool no_actors = false,
                        bool msg = false);
     void fill_traversability(const monster* mon, int range,
-                             bool no_actors = false);
+                             bool no_actors = false,
+                             bool no_doors = false);
     bool start_pathfind(bool msg = false);
     bool find_fallback(int need_lof_range, int ignore_lof_range);
     vector<coord_def> backtrack();
