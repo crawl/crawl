@@ -70,8 +70,10 @@ bool mons_is_irrelevant(const monster* mon)
         return false;
     }
 
-    // Try to find a path from monster to player, using the map as it's
-    // known to the player and assuming unknown terrain to be traversable.
+    // Try to find a path from monster to player. This uses the true map, which
+    // is a minor information leak. This is deliberate - vault-savvy players
+    // can usually determine whether the monster is locked in a box, and we
+    // don't want to interrupt travel for these.
     monster_pathfind mp;
     const int range = mons_tracking_range(mon);
     // At the very least, we shouldn't consider a visible monster with a
@@ -80,7 +82,7 @@ bool mons_is_irrelevant(const monster* mon)
     // creatures as a safety margin.
     mp.set_range(max(LOS_RADIUS, range * 2));
 
-    if (mp.init_pathfind(mon, you.pos(), true, false, true))
+    if (mp.init_pathfind(mon, you.pos(), true, false))
         return false;
 
     // Now we know the monster cannot possibly reach the player.

@@ -62,7 +62,7 @@ int mons_tracking_range(const monster* mon)
 //#define DEBUG_PATHFIND
 monster_pathfind::monster_pathfind()
     : mons(nullptr), start(), target(), pos(), allow_diagonals(true),
-      traverse_unmapped(false), fill_range(false),
+      use_known_features(false), assume_flight(false), fill_range(false),
       range(0), min_length(0), max_length(0),
       dist(), prev(), hash(), traversable_cache()
 {
@@ -86,7 +86,7 @@ coord_def monster_pathfind::next_pos(const coord_def &c) const
 // The main method in the monster_pathfind class.
 // Returns true if a path was found, else false.
 bool monster_pathfind::init_pathfind(const monster* mon, coord_def dest,
-                                     bool diag, bool msg, bool pass_unmapped)
+                                     bool diag, bool msg)
 {
     mons   = mon;
 
@@ -94,7 +94,6 @@ bool monster_pathfind::init_pathfind(const monster* mon, coord_def dest,
     target = dest;
     pos    = start;
     allow_diagonals   = diag;
-    traverse_unmapped = pass_unmapped;
     traverse_in_sight = (!crawl_state.game_is_arena()
                          && mon->friendly() && mon->is_summoned()
                          && you.see_cell_no_trans(mon->pos()));
@@ -116,7 +115,8 @@ bool monster_pathfind::init_pathfind(const monster* mon, coord_def dest,
 }
 
 bool monster_pathfind::init_pathfind(coord_def src, coord_def dest, bool doors,
-                                     bool diag, bool no_actors, bool msg)
+                                     bool diag, bool no_actors, bool msg,
+                                     bool use_known, bool flying)
 {
     start  = src;
     target = dest;
@@ -124,6 +124,8 @@ bool monster_pathfind::init_pathfind(coord_def src, coord_def dest, bool doors,
     allow_diagonals = diag;
     traverse_doors = doors;
     traverse_no_actors = no_actors;
+    use_known_features = use_known;
+    assume_flight = flying;
 
     // Easy enough. :P
     if (start == target)
@@ -140,7 +142,6 @@ void monster_pathfind::fill_traversability(const monster* mon, int _range,
     target = coord_def();
     pos    = start;
     allow_diagonals = true;
-    traverse_unmapped = false;
     traverse_in_sight = (!crawl_state.game_is_arena()
                          && mon->friendly() && mon->is_summoned()
                          && you.see_cell_no_trans(mon->pos()));
@@ -440,9 +441,14 @@ bool monster_pathfind::is_reachable(const coord_def& p)
 
 bool monster_pathfind::traversable(const coord_def& p)
 {
-    const dungeon_feature_type feat = env.grid(p);
-    if (!traverse_unmapped && feat == DNGN_UNSEEN)
-        return false;
+    const dungeon_feature_type feat = use_known_features
+                                        ? env.map_knowledge(p).feat()
+                                        : env.grid(p);
+    if (feat == DNGN_UNSEEN)
+    {
+        ASSERT(use_known_features);
+        return true;
+    }
 
     if (traverse_no_actors && actor_at(p))
         return false;
@@ -468,7 +474,7 @@ bool monster_pathfind::traversable(const coord_def& p)
     if (feat_is_solid(feat))
         return false;
 
-    return feat_has_solid_floor(feat);
+    return assume_flight || feat_has_solid_floor(feat);
 }
 
 // Checks whether a given monster can pass over a certain position, respecting

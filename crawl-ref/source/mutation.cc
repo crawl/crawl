@@ -37,6 +37,7 @@
 #include "melee-attack.h" // mut_aux_attack_desc
 #include "menu.h"
 #include "message.h"
+#include "mon-pathfind.h"
 #include "mon-place.h"
 #include "notes.h"
 #include "output.h"
@@ -3401,14 +3402,18 @@ void check_monster_detect()
             continue;
         }
 
-        for (radius_iterator ri2(mon->pos(), 2, C_SQUARE); ri2; ++ri2)
+        // Only interrupt for a sensed monster if it has a way of reaching us
+        // according to our current knowledge of the map. The range we use is
+        // the maximum tracking range we use when deciding whether a visible
+        // monster is safe.
+        const int range = 22;
+        monster_pathfind mp;
+        mp.set_range(range);
+        if (mp.init_pathfind(mon->pos(), you.pos(), true, true, false, false,
+                             /*use_known=*/true, /*flying=*/true))
         {
-            if (you.see_cell(*ri2))
-            {
-                mon->flags |= MF_SENSED;
-                interrupt_activity(activity_interrupt::sense_monster);
-                break;
-            }
+            mon->flags |= MF_SENSED;
+            interrupt_activity(activity_interrupt::sense_monster);
         }
     }
 }

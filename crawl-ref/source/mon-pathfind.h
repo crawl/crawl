@@ -23,11 +23,11 @@ public:
     void set_range(int r);
     coord_def next_pos(const coord_def &p) const;
     bool init_pathfind(const monster* mon, coord_def dest,
-                       bool diag = true, bool msg = false,
-                       bool pass_unmapped = false);
+                       bool diag = true, bool msg = false);
     bool init_pathfind(coord_def src, coord_def dest, bool doors = true,
                        bool diag = true, bool no_actors = false,
-                       bool msg = false);
+                       bool msg = false, bool use_known = false,
+                       bool flying = false);
     void fill_traversability(const monster* mon, int range,
                              bool no_actors = false,
                              bool no_doors = false);
@@ -59,18 +59,21 @@ protected:
     // If false, do not move diagonally along the path.
     bool allow_diagonals;
 
-    // If true, unmapped terrain is treated as traversable no matter the
-    // monster involved.
-    // (Used for player estimates of whether a monster can travel somewhere.)
-    bool traverse_unmapped;
-
     // Only follow paths that do not leave the player's sight (used for
     // friendly summoned monster which are not already out of sight)
     bool traverse_in_sight;
 
+    // If true, use the player's map knowledge rather than the ground truth.
+    // In this mode we assume that unmapped terrain is passable.
+    bool use_known_features;
+
     // For pathfinding without a specific monster agent, should we be able to
     // traverse closed doors?
     bool traverse_doors;
+
+    // For pathfinding without a specific monster agent, should we be able to
+    // fly?
+    bool assume_flight;
 
     // If true, pathfinding will consider all spaces occupied by an actor to
     // be opaque.
