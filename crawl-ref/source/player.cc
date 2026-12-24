@@ -8054,7 +8054,8 @@ bool player::has_tail(bool allow_tran) const
 // purpose of punching.
 bool player::has_usable_offhand() const
 {
-    return !you.equipment.innate_slot_is_covered(SLOT_OFFHAND)
+    return !you.has_mutation(MUT_MISSING_HAND)
+            && !you.equipment.innate_slot_is_covered(SLOT_OFFHAND)
             && !you.equipment.innate_slot_is_covered(SLOT_WEAPON_OR_OFFHAND);
 }
 
