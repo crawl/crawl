@@ -1765,6 +1765,12 @@ bool generate_level(const level_id &l)
     tile_env.names.clear();
     _clear_env_map();
 
+#ifdef USE_TILE
+    // draw the blank map so that the screen is blank not garbled if we render
+    // before the new level is loaded.
+    tile_draw_entire_map();
+#endif
+
     // finally -- everything is set up, call the builder.
     dprf("Generating new level for '%s'.", level_name.c_str());
     if (!builder(true))
