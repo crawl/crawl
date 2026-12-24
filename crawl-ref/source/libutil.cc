@@ -763,10 +763,12 @@ void wait_for_hups(unsigned int timeout_ms)
         if (elapsed_time_ms >= timeout_ms || crawl_state.seen_hups)
             break;
 
+        unsigned int remaining_ms = timeout_ms - elapsed_time_ms;
+
         if (_hups_event != nullptr)
-            WaitForSingleObject(_hups_event, (DWORD)timeout_ms);
+            WaitForSingleObject(_hups_event, (DWORD)remaining_ms);
         else
-            Sleep((DWORD)timeout_ms);
+            Sleep((DWORD)remaining_ms);
 
         auto now = std::chrono::steady_clock::now();
         auto elapsed_time = now - start_time;
