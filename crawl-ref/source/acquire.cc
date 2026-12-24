@@ -1728,10 +1728,13 @@ void make_acquirement_items()
             acq_items.push_back(item);
     }
 
-    // Gold is guaranteed.
-    auto gold_item = _acquirement_item_def(OBJ_GOLD, AQ_SCROLL);
-    if (gold_item.defined())
-        acq_items.push_back(gold_item);
+    // Gold is guaranteed unless you sacrificed it to Ru.
+    if (!you.has_mutation(MUT_NO_GOLD))
+    {
+        auto gold_item = _acquirement_item_def(OBJ_GOLD, AQ_SCROLL);
+        if (gold_item.defined())
+            acq_items.push_back(gold_item);
+    }
 }
 
 /*

@@ -206,4 +206,14 @@ static const sacrifice_def sac_data[] =
   nullptr,
   nullptr,
 },
+
+{ ABIL_RU_SACRIFICE_WEALTH, MUT_NO_GOLD,
+  "sacrifice your ability to gain or use gold",
+  "sacrificed wealth",
+
+  25,
+  SK_NONE,
+  nullptr,
+  nullptr,
+},
 };
