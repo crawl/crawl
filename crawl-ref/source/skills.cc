@@ -565,6 +565,20 @@ void init_train()
                 (training_status) (gnoll_enable || !you.auto_training);
         }
     }
+
+    // We reassign skill points at the end of skill init in order to get
+    // training right, so need to turn these on manually.
+    if (you.has_mutation(MUT_INNATE_CASTER))
+    {
+        for (skill_type sk = SK_SPELLCASTING; sk <= SK_LAST_MAGIC; ++sk)
+        {
+            if (!is_useless_skill(sk) && you.skill_points[sk])
+            {
+                set_magic_training(TRAINING_ENABLED);
+                break;
+            }
+        }
+    }
 }
 
 static bool _cmp_rest(const pair<skill_type, int64_t>& a,
@@ -723,6 +737,20 @@ bool check_selected_skills()
     return true;
 }
 
+static bool _unmaxed_skill(skill_type sk)
+{
+    return !is_removed_skill(sk) && you.skills[sk] < MAX_SKILL_LEVEL;
+}
+
+static int _num_unmaxed_magic_skills()
+{
+    int n_skills = 0;
+    for (skill_type sk = SK_SPELLCASTING; sk <= SK_LAST_MAGIC; ++sk)
+        if (_unmaxed_skill(sk))
+            n_skills++;
+    return n_skills;
+}
+
 /// Set all magic skills to the same training value.
 static void _balance_magic_training()
 {
@@ -731,16 +759,15 @@ static void _balance_magic_training()
     for (int i = 0; i < NUM_SKILLS; ++i)
         you.training[i] *= 100;
 
-    int n_skills = 0;
+    const int n_skills = _num_unmaxed_magic_skills();
     int train_total = 0;
     for (skill_type sk = SK_SPELLCASTING; sk <= SK_LAST_MAGIC; ++sk)
     {
-        if (is_removed_skill(sk) || you.skills[sk] >= MAX_SKILL_LEVEL)
+        if (!_unmaxed_skill(sk))
         {
             you.training[sk] = 0;
             continue;
         }
-        n_skills++;
         train_total += you.training[sk];
     }
     if (!train_total)
@@ -749,9 +776,9 @@ static void _balance_magic_training()
     ASSERT(n_skills > 0);
     // Total training for all magic skills should be the base average,
     // divided between each skill.
-    const int to_train = max(train_total / n_skills, 1);
+    const int to_train = max(train_total / (n_skills * n_skills), 1);
     for (skill_type sk = SK_SPELLCASTING; sk <= SK_LAST_MAGIC; ++sk)
-        if (!is_removed_skill(sk) && you.skills[sk] < MAX_SKILL_LEVEL)
+        if (_unmaxed_skill(sk))
             you.training[sk] = to_train;
 }
 
@@ -812,6 +839,15 @@ void reset_training()
         // We keep the highest of the 2 numbers.
         for (int sk = 0; sk < NUM_SKILLS; ++sk)
             you.training[sk] = max(you.training[sk], exer_all[sk]);
+
+        // Adjust up training so that djinni train magic skills at roughly the
+        // same rate as normal casters.
+        if (you.has_mutation(MUT_INNATE_CASTER))
+        {
+            const int n_skills = _num_unmaxed_magic_skills();
+            for (skill_type sk = SK_SPELLCASTING; sk <= SK_LAST_MAGIC; ++sk)
+                you.training[sk] *= n_skills;
+        }
 
         // The selected skills have not been exercised recently. Give them all
         // a default weight of 1 (or 2 for focus skills).
