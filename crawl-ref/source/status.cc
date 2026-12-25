@@ -1584,8 +1584,8 @@ int duration_expire_point(duration_type dur)
  */
 msg_channel_type duration_expire_chan(duration_type dur)
 {
-    return _lookup_duration(dur)->decr.recovery ? MSGCH_RECOVERY
-                                                : MSGCH_DURATION;
+    return _lookup_duration(dur)->duration_has_flag(D_NEGATIVE | D_COOLDOWN)
+           ? MSGCH_RECOVERY : MSGCH_DURATION;
 }
 
 /**

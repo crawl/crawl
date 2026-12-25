@@ -147,7 +147,7 @@ void player::_removed_fearmonger(bool quiet)
     {
         duration[DUR_AFRAID] = 0;
         if (!quiet)
-            mprf(MSGCH_DURATION, "You are no longer terrified.");
+            mprf(MSGCH_RECOVERY, "You are no longer terrified.");
     }
 }
 
