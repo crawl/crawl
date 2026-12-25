@@ -62,8 +62,8 @@ int mons_tracking_range(const monster* mon)
 //#define DEBUG_PATHFIND
 monster_pathfind::monster_pathfind()
     : mons(nullptr), start(), target(), pos(), allow_diagonals(true),
-      use_known_features(false), assume_flight(false), fill_range(false),
-      range(0), min_length(0), max_length(0),
+      use_known_features(false), traverse_doors(true), assume_flight(false),
+      fill_range(false), range(0), min_length(0), max_length(0),
       dist(), prev(), hash(), traversable_cache()
 {
 }
