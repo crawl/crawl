@@ -71,6 +71,7 @@
 #include "message.h"
 #include "mon-behv.h"
 #include "mon-death.h"
+#include "mon-info.h"
 #include "mon-place.h"
 #include "nearby-danger.h"
 #include "notes.h"
@@ -3212,6 +3213,15 @@ static string _type_name_processed(game_type t)
     return name.size() ? name : "regular";
 }
 
+#if TAG_MAJOR_VERSION == 34
+// Fix saves in one version where we didn't record TRJ's death correctly.
+static void _fixup_royal_jelly_death()
+{
+    if (you.kills.num_kills(monster_info(MONS_ROYAL_JELLY)) > 0)
+        you.royal_jelly_dead = true;
+}
+#endif
+
 // returns false if a new game should start instead
 static bool _restore_game(const string& filename)
 {
@@ -3323,6 +3333,10 @@ static bool _restore_game(const string& filename)
     {
         reader inf(you.save, CHUNK("kil", "kills"), minorVersion);
         you.kills.load(inf);
+
+#if TAG_MAJOR_VERSION == 34
+        _fixup_royal_jelly_death();
+#endif
     }
 
     if (you.save->has_chunk(CHUNK("tc", "travel_cache")))
