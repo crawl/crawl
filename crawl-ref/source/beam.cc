@@ -1216,6 +1216,7 @@ static void _undo_tracer(bolt &orig, bolt &copy)
     orig.source           = copy.source;
     orig.aimed_at_spot    = copy.aimed_at_spot;
     orig.aimed_at_feet    = copy.aimed_at_feet;
+    orig.range            = copy.range;
     orig.extra_range_used = copy.extra_range_used;
     orig.ray              = copy.ray;
     orig.colour           = copy.colour;
