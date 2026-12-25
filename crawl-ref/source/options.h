@@ -737,14 +737,8 @@ public:
     // How much autoexplore favours visiting squares next to walls.
     int         explore_wall_bias;
 
-    // Wait for rest wait percent HP and MP before exploring.
+    // Rest before exploring.
     bool        explore_auto_rest;
-
-    // Which temporary statuses and cooldowns to wait for before exploring.
-    vector<string> explore_auto_rest_status_option;
-    // Processed into these automatically:
-    vector<duration_type> explore_auto_rest_status;
-    bool        explore_auto_rest_contam;
 
     bool        travel_key_stop;   // Travel stops on keypress.
 
@@ -824,14 +818,17 @@ public:
     // If the player prefers to merge kill records, this option can do that.
     int         kill_map[KC_NCATEGORIES];
 
-    bool        rest_wait_both; // Stop resting only when both HP and MP are
-                                // fully restored.
-
     bool        rest_wait_ancestor;// Stop resting only if the ancestor's HP
                                    // is fully restored.
 
     bool        rest_wait_ignore_mp; // Completely disregard depleted MP when
                                      // resting
+
+    // Which temporary statuses and cooldowns to wait for when resting.
+    vector<string> rest_wait_status_option;
+    // Processed into these automatically:
+    vector<duration_type> rest_wait_status;
+    bool        rest_wait_contam;
 
     int         rest_wait_percent; // Stop resting after restoring this
                                    // fraction of HP or MP
@@ -1014,7 +1011,7 @@ private:
 
     void update_explore_stop_conditions();
     void update_explore_greedy_visit_conditions();
-    void update_explore_auto_rest_status();
+    void update_rest_wait_status();
     void update_use_animations();
     void update_travel_terrain();
 

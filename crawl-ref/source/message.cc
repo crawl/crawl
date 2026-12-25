@@ -1787,8 +1787,10 @@ static void mpr_check_patterns(const string& message,
 
     if (channel != MSGCH_DIAGNOSTICS && channel != MSGCH_EQUIPMENT)
     {
-        interrupt_activity(activity_interrupt::message,
-                           channel_to_str(channel) + ":" + message);
+        activity_interrupt type = channel == MSGCH_RECOVERY
+                                    ? activity_interrupt::recovery
+                                    : activity_interrupt::message;
+        interrupt_activity(type, channel_to_str(channel) + ":" + message);
     }
 }
 

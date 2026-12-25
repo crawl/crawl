@@ -1122,53 +1122,21 @@ command_type travel()
         {
             mprf(MSGCH_ERROR,
                     "You appear to be waiting for the end of something which may "
-                    "never occur. Examine your explore_auto_rest_status option.");
+                    "never occur. Examine your rest_wait_status option.");
             stop_running();
             return CMD_NO_CMD;
         }
 
-        if (you.duration[DUR_NO_MOMENTUM]
-            || (Options.explore_auto_rest && !you.running.skip_autorest
-                && !you.is_sufficiently_rested())
-            )
-        {
+        if (you.duration[DUR_NO_MOMENTUM])
             return CMD_WAIT;
-        }
 
-        for (unsigned int i = 0; i < Options.explore_auto_rest_status.size(); ++i)
+        if (Options.explore_auto_rest && !you.running.skip_autorest
+            && !finished_resting())
         {
-            if (you.running.skip_autorest)
-                break;
-
-            duration_type type = Options.explore_auto_rest_status[i];
-
-            if (you.duration[type] == 0)
-                continue;
-
-            // Only try to rest off transformations when this is both possible
-            // and the form is negative.
-            if (type == DUR_TRANSFORMATION
-                && (!you.transform_uncancellable || !form_is_bad()))
-            {
-                continue;
-            }
-
-            // Don't wait for icemail if it will never come back.
-            if (type == DUR_ICEMAIL_DEPLETED
-                && you.unrand_equipped(UNRAND_SALAMANDER))
-            {
-                continue;
-            }
-
             // Save the player's position, so we can catch the degenerate case
             // where this results in us waiting indefinitely.
-            you.props[AUTO_REST_STATUS_POS] = you.pos();
-            return CMD_WAIT;
-        }
-
-        if (Options.explore_auto_rest_contam && you.magic_contamination
-            && !you.running.skip_autorest)
-        {
+            if (you.is_sufficiently_rested())
+                you.props[AUTO_REST_STATUS_POS] = you.pos();
             return CMD_WAIT;
         }
 
@@ -4670,6 +4638,7 @@ void runrest::initialise(int dir, int mode)
     notified_hp_full = false;
     notified_mp_full = false;
     notified_ancestor_hp_full = false;
+    need_recovery = !finished_resting();
     // This is true only for a visible injured ancestor.
     ancestor_was_injured = !ancestor_full_hp();
     turns_passed = 0;
@@ -4917,6 +4886,7 @@ void runrest::clear()
     notified_hp_full = false;
     notified_mp_full = false;
     notified_ancestor_hp_full = false;
+    need_recovery = false;
     ancestor_was_injured = false;
     skip_autorest = false;
 }

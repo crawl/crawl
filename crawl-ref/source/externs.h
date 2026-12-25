@@ -171,6 +171,9 @@ public:
     bool notified_hp_full;
     bool notified_ancestor_hp_full;
     bool ancestor_was_injured;
+    // Do we have something to wait off? If so, we stop the rests when that's
+    // no longer true.
+    bool need_recovery;
     coord_def pos;
     int direction;
     int turns_passed;
