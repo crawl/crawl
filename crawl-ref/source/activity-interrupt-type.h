@@ -11,6 +11,7 @@ enum class activity_interrupt
     full_hp,            // Player is fully healed
     full_mp,            // Player has recovered all mp
     ancestor_hp,        // Player's ancestor is fully healed
+    recovery,           // Player has recovered from a status effect
     message,            // Message was displayed
     hp_loss,
     see_monster,

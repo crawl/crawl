@@ -558,9 +558,6 @@ const vector<GameOption*> game_options::build_options_list()
         new BoolGameOption(SIMPLE_NAME(dos_use_background_intensity), true),
         new BoolGameOption(SIMPLE_NAME(explore_greedy), true),
         new BoolGameOption(SIMPLE_NAME(explore_auto_rest), true),
-        new ListGameOption<string>(ON_SET_NAME(explore_auto_rest_status),
-            {"all_negative", "all_cooldown", "contam"}, false,
-            [this]() { update_explore_auto_rest_status(); }),
         new BoolGameOption(SIMPLE_NAME(travel_key_stop), true),
         new ListGameOption<string>(ON_SET_NAME(explore_stop),
             {"item", "stair", "portal", "branch", "shop", "altar",
@@ -576,9 +573,12 @@ const vector<GameOption*> game_options::build_options_list()
             [this]() { update_travel_terrain(); }),
         new BoolGameOption(SIMPLE_NAME(travel_one_unsafe_move), false),
         new BoolGameOption(SIMPLE_NAME(dump_on_save), true),
-        new BoolGameOption(SIMPLE_NAME(rest_wait_both), false),
         new BoolGameOption(SIMPLE_NAME(rest_wait_ancestor), false),
         new BoolGameOption(SIMPLE_NAME(rest_wait_ignore_mp), false),
+        new ListGameOption<string>(rest_wait_status_option,
+            {"rest_wait_status", "explore_auto_rest_status"},
+            {"all_negative", "all_cooldown", "contam"}, false,
+            [this]() { update_rest_wait_status(); }),
         new BoolGameOption(SIMPLE_NAME(cloud_status), !is_tiles()),
         new BoolGameOption(SIMPLE_NAME(always_show_zot), false),
         new BoolGameOption(SIMPLE_NAME(always_show_gems), false),
@@ -1418,7 +1418,7 @@ void game_options::set_default_activity_interrupts()
         "interrupt_multidrop = hp_loss, monster_attack",
         "interrupt_macro = interrupt_multidrop",
         "interrupt_travel = interrupt_equip_on, hit_monster, sense_monster, ally_attacked, abyss_exit_spawned",
-        "interrupt_run = interrupt_travel, message",
+        "interrupt_run = interrupt_travel, message, recovery",
         "interrupt_rest = interrupt_run, full_hp, full_mp, ancestor_hp",
     };
 
@@ -3340,12 +3340,12 @@ void game_options::update_explore_greedy_visit_conditions()
     explore_greedy_visit = conditions;
 }
 
-void game_options::update_explore_auto_rest_status()
+void game_options::update_rest_wait_status()
 {
     set<duration_type> durs;
-    explore_auto_rest_contam = false;
+    rest_wait_contam = false;
 
-    for (const auto& str : explore_auto_rest_status_option)
+    for (const auto& str : rest_wait_status_option)
     {
         if (str == "all_negative")
         {
@@ -3358,7 +3358,7 @@ void game_options::update_explore_auto_rest_status()
             durs.insert(cooldown.begin(), cooldown.end());
         }
         else if (str == "contam")
-            explore_auto_rest_contam = true;
+            rest_wait_contam = true;
         else
         {
             string str_nospace = lowercase_string(str);
@@ -3388,7 +3388,7 @@ void game_options::update_explore_auto_rest_status()
     durs.erase(DUR_MESMERISED);
     durs.erase(DUR_AFRAID);
 
-    explore_auto_rest_status.assign(durs.begin(), durs.end());
+    rest_wait_status.assign(durs.begin(), durs.end());
 }
 
 message_filter::message_filter(const string &filter)

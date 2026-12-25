@@ -1841,7 +1841,7 @@ static void _do_rest()
 
     if (i_feel_safe() && can_rest_here())
     {
-        if (you.is_sufficiently_rested(true) && ancestor_full_hp())
+        if (finished_resting(true))
         {
             mpr("You start waiting.");
             _start_running(RDIR_REST, RMODE_WAIT_DURATION);

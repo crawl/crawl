@@ -67,6 +67,7 @@
 #include "spl-util.h"
 #include "stairs.h"
 #include "state.h"
+#include "status.h"
 #include "stringutil.h"
 #include "teleport.h"
 #include "terrain.h"
@@ -403,6 +404,40 @@ bool already_learning_spell(int spell)
     return false;
 }
 
+static bool _has_status_to_rest_off()
+{
+    if (Options.rest_wait_contam && you.magic_contamination)
+        return true;
+
+    for (duration_type dur : Options.rest_wait_status)
+    {
+        if (!you.duration[dur])
+            continue;
+
+        // Only try to rest off transformations when this is both possible
+        // and the form is negative.
+        if (dur == DUR_TRANSFORMATION
+            && (!you.transform_uncancellable || !form_is_bad()))
+        {
+            continue;
+        }
+
+        // Don't wait for icemail if it will never come back.
+        if (dur == DUR_ICEMAIL_DEPLETED && you.unrand_equipped(UNRAND_SALAMANDER))
+            continue;
+
+        return true;
+    }
+
+    return false;
+}
+
+bool finished_resting(bool starting)
+{
+    return you.is_sufficiently_rested(starting) && !_has_status_to_rest_off()
+           && (!Options.rest_wait_ancestor || ancestor_full_hp());
+}
+
 static command_type _get_running_command()
 {
     if (Options.travel_key_stop && kbhit()
@@ -414,6 +449,22 @@ static command_type _get_running_command()
 
     if (is_resting())
     {
+        if (you.running.need_recovery && finished_resting())
+        {
+            stop_running();
+            return CMD_NO_CMD;
+        }
+
+        // This is very hard to hit, but can happen in at least one case,
+        // where runrest_ignore_monster ignores a monster who keeps inflicting
+        // a duration on you.
+        if (you.running.turns_passed >= 500 && you.is_sufficiently_rested())
+        {
+            mprf(MSGCH_ERROR, "You appear to be waiting for something which "
+                "will never occur. This is probably a bug.");
+            stop_running();
+            return CMD_NO_CMD;
+        }
         you.running.rest();
 
 #ifdef USE_TILE
@@ -1001,16 +1052,16 @@ static bool _should_stop_activity(Delay* delay,
         return false;
     }
 
-    if (ai == activity_interrupt::full_hp || ai == activity_interrupt::full_mp
-        || ai == activity_interrupt::ancestor_hp)
+    // Only interrupt resting on recovery-type interrupts if we have nothing
+    // left to recover from.
+    if (curr->is_resting()
+        && (ai == activity_interrupt::full_hp
+            || ai == activity_interrupt::full_mp
+            || ai == activity_interrupt::ancestor_hp
+            || ai == activity_interrupt::recovery)
+        && !finished_resting())
     {
-        if ((Options.rest_wait_both && curr->is_resting()
-             && !you.is_sufficiently_rested())
-            || (Options.rest_wait_ancestor && curr->is_resting()
-                && !ancestor_full_hp()))
-        {
-            return false;
-        }
+        return false;
     }
 
     return ai == activity_interrupt::force
@@ -1135,8 +1186,8 @@ bool interrupt_activity(activity_interrupt ai, const activity_interrupt_data &at
 // as well.
 static const char *activity_interrupt_names[] =
 {
-    "force", "keypress", "full_hp", "full_mp", "ancestor_hp", "message",
-    "hp_loss", "monster", "monster_attack", "hit_monster",
+    "force", "keypress", "full_hp", "full_mp", "ancestor_hp", "recovery",
+    "message", "hp_loss", "monster", "monster_attack", "hit_monster",
     "sense_monster", MIMIC_KEY, "ally_attacked", "abyss_exit_spawned"
 };
 

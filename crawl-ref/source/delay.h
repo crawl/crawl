@@ -758,4 +758,5 @@ bool interrupt_activity(activity_interrupt ai,
                         const activity_interrupt_data &a
                             = activity_interrupt_data());
 
+bool finished_resting(bool starting = false);
 void monster_interrupt_message(activity_interrupt ai, const activity_interrupt_data &at);

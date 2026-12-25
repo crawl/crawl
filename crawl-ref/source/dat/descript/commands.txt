@@ -28,8 +28,7 @@ CMD_EXPLORE_NO_REST verbose
 Automatically explores the current level, collecting items on the way.
 Exploration stops as soon as a hostile monster comes into view, or when you
 encounter new items or features. Unlike CMD_EXPLORE, will treat
-explore_auto_rest as if it were false and explore_auto_rest_status as if it were
-empty.
+explore_auto_rest as if it were false.
 %%%%
 CMD_IGNORE_INVISIBLE
 

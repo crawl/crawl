@@ -27,7 +27,7 @@ end
 g_rr_ignored = { }
 
 chk_interrupt_activity.run = function (iname, cause, extra)
-    if iname == 'message' then
+    if iname == 'message' or iname == 'recovery' then
         return rr_handle_message(cause, extra)
     end
 
