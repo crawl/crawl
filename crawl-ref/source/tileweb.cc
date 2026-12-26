@@ -237,7 +237,14 @@ void TilesFramework::finish_message()
                     const char *errmsg = retval == 0 ? "No bytes sent"
                                                      : strerror(errno);
                     if (--retries <= 0)
-                        die("Socket write error: %s", errmsg);
+                    {
+#ifdef DEBUG_WEBSOCKETS
+                        fprintf(stderr, "Sending to the client timed out.\n");
+#endif
+                        m_dest_addrs.erase(m_dest_addrs.begin() + i);
+                        i--;
+                        break;
+                    }
 
                     if (retval == 0 || errno == ENOBUFS || errno == EWOULDBLOCK
                         || errno == EINTR || errno == EAGAIN)
@@ -281,11 +288,15 @@ void TilesFramework::finish_message()
     }
     m_msg_buf.clear();
     m_need_flush = true;
-#ifdef DEBUG_WEBSOCKETS
-    // should the game actually crash in this case?
     if (m_controlled_from_web && m_dest_addrs.size() == 0)
+    {
+        // We aren't connected to the client anymore, so save and quit the game
+        crawl_state.seen_hups++;
+#ifdef DEBUG_WEBSOCKETS
         fprintf(stderr, "No open websockets after finish_message!!\n");
-
+#endif
+    }
+#ifdef DEBUG_WEBSOCKETS
     fprintf(stderr, "websocket: Sent %d bytes in %d fragments.\n",
                                                 initial_buf_size, fragments);
 #endif
