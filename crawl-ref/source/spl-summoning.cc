@@ -4450,7 +4450,7 @@ static bool _do_monster_potion(monster& mons, monster& alembic)
         weights.push_back({POT_MIGHT, 75});
     if (mons_benefits_from_potion(mons, POT_BRILLIANCE))
         weights.push_back({POT_BRILLIANCE, 75});
-    if (mons.hit_points * 2 / 3 < mons.max_hit_points)
+    if (mons.hit_points < mons.max_hit_points * 2 / 3)
         weights.push_back({POT_HEAL_WOUNDS, 35});
 
     if (weights.empty())
