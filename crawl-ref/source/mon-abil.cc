@@ -1624,10 +1624,8 @@ void activate_tesseracts()
         behaviour_event(*mi, ME_ALERT);
         record_monster_seen_at(mi->pos(), **mi);
         set_terrain_seen(mi->pos());
-        view_update_at(mi->pos());
-#ifdef USE_TILE
-        tiles.update_minimap(mi->pos());
-#endif
+        show_update_at(mi->pos());
+        redraw_view_at(mi->pos());
     }
 }
 
