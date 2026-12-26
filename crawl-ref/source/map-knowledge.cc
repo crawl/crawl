@@ -569,8 +569,8 @@ bool magic_mapping(int map_radius, int proportion, bool suppress_msg,
                 if (respect_no_automap && (env.pgrid(*ai) & FPROP_NO_AUTOMAP))
                     break;
 
-                if (map_bounds(*ai) && (!feat_is_opaque(env.grid(*ai))
-                                        || feat_is_closed_door(env.grid(*ai))))
+                if (!feat_is_opaque(env.grid(*ai))
+                    || feat_is_closed_door(env.grid(*ai)))
                 {
                     open = true;
                     break;
