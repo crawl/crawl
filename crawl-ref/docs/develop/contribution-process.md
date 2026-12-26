@@ -17,6 +17,16 @@ to be approved than not, but a new species or new god will undergo a thorough
 review process by many members of the dev team if it seems if it will be merged
 into the game.
 
+### AI Policy
+AI-generated contributions – whether art, code, or other content – are
+not welcome.
+
+DCSS is the culmination of decades of ongoing human effort. The use of
+generative AI undermines the spirit of that effort as well as presenting
+numerous ethical and technical issues, including (but not limited to)
+ambiguating code ownership and increasing future maintenance burden. As
+such, LLM-assisted PRs will be summarily closed.
+
 ## Talking about game development
 
 Most discussion happens nowadays via IRC at the `#crawl-dev` channel on Libera.

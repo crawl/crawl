@@ -91,6 +91,16 @@ For large changes, it's always a good idea to [talk with the dev team](#communit
 
 Please be sure to read [docs/develop/coding_conventions.md](crawl-ref/docs/develop/coding_conventions.md) too.
 
+### AI Policy
+AI-generated contributions – whether art, code, or other content – are
+not welcome.
+
+DCSS is the culmination of decades of ongoing human effort. The use of
+generative AI undermines the spirit of that effort as well as presenting
+numerous ethical and technical issues, including (but not limited to)
+ambiguating code ownership and increasing future maintenance burden. As
+such, LLM-assisted PRs will be summarily closed.
+
 ## License and history information
 
 Crawl is licensed as GPLv2+. See [LICENSE](LICENSE) for the full text.
