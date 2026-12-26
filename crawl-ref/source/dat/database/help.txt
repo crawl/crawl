@@ -387,7 +387,7 @@ name with <w>generate_awake</w>.
 
 <w>generate_awake boulder beetle</w>
 
-A prefix of <w>patrolling</w> prevents it from walking out of sight of the the place
+A prefix of <w>patrolling</w> prevents it from walking out of sight of the place
 where it was created.
 
 You can set the monster's god using the <w>god</w>: specifier as follows:

@@ -376,6 +376,7 @@ unsigned int item_value(item_def item, bool ident)
             case SPARM_AIR:
             case SPARM_EARTH:
                 valued += 100;
+                break;
 
             case SPARM_COLD_RESISTANCE:
             case SPARM_DEXTERITY:
