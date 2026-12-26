@@ -197,7 +197,10 @@ int count = 0;
         if (you.form == transformation::sphinx && !you.has_mutation(MUT_NO_ARMOUR))
             return 1;
 
-        NO_SLOT("You can't fit into that!")
+        if (you.has_mutation(MUT_FORMLESS))
+            NO_SLOT("You can't haunt something so large.")
+        else
+            NO_SLOT("You can't fit into that!")
 
     case SLOT_CLOAK:
         // If octopodes are allowed to wear bardings, then surely they can also
