@@ -2802,6 +2802,8 @@ unique_ptr<targeter> find_ability_targeter(ability_type ability)
     case ABIL_TROG_BROTHERS_IN_ARMS:
     case ABIL_KIKU_UNEARTH_WRETCHES:
         return make_unique<targeter_maybe_radius>(&you, LOS_NO_TRANS, 2, 0, 1);
+    case ABIL_CACOPHONY:
+        return make_unique<targeter_maybe_radius>(&you, LOS_NO_TRANS, 3, 0, 1);
     case ABIL_IGNIS_FOXFIRE:
         return make_unique<targeter_radius>(&you, LOS_NO_TRANS, 2, 0, 1);
     case ABIL_MAKHLEB_INFERNAL_SERVANT:
