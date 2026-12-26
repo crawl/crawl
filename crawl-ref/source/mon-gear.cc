@@ -2449,6 +2449,7 @@ static void _give_extra_equipment(monster* mon, int level)
             }
         }
     }
+    break;
 
     case MONS_ROBIN:
         make_item_for_monster(mon, OBJ_ARMOUR, ARM_HELMET, level * 2 + 1, 1);
