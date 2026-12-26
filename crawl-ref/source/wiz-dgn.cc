@@ -435,16 +435,10 @@ void wizard_map_level()
 
     for (rectangle_iterator ri(BOUNDARY_BORDER - 1); ri; ++ri)
     {
-        show_update_at(*ri, Layer::ITEMS);
-        update_item_knowledge(*ri);
-
-#ifdef USE_TILE
-        tiles.update_minimap(*ri);
-        tile_draw_map_cell(*ri, true);
-#endif
-#ifdef USE_TILE_WEB
-        tiles.mark_for_redraw(*ri);
-#endif
+        if (you.see_cell(*ri))
+            continue;
+        env.map_knowledge(*ri).clear_monster();
+        redraw_view_at(*ri);
     }
 }
 

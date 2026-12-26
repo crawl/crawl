@@ -2100,7 +2100,11 @@ static void _learn_transporters()
 {
     auto li = travel_cache.find_level_info(level_id::current());
     for (auto &tp : li->get_transporters())
+    {
         li->update_transporter(tp.position, get_transporter_dest(tp.position));
+        env.map_knowledge(tp.position).flags &= ~MAP_EMPHASIZE;
+        redraw_view_at(tp.position);
+    }
 }
 
 /**
@@ -2455,19 +2459,6 @@ bool load_level(dungeon_feature_type stair_taken, load_mode_type load_mode,
 
             if (player_in_branch(BRANCH_TEMPLE))
                 _learn_transporters();
-            for (rectangle_iterator ri(BOUNDARY_BORDER - 1); ri; ++ri)
-            {
-                if (env.map_knowledge(*ri).seen())
-                {
-                    force_show_update_at(*ri);
-#ifdef USE_TILE
-                    tiles.update_minimap(*ri);
-                    tile_draw_map_cell(*ri, true);
-#elif defined(USE_TILE_WEB)
-                    tiles.mark_for_redraw(*ri);
-#endif
-                }
-            }
         }
     }
 

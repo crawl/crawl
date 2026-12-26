@@ -594,9 +594,7 @@ bool magic_mapping(int map_radius, int proportion, bool suppress_msg,
                 set_terrain_seen(pos);
                 show_update_at(pos);
                 update_item_knowledge(pos);
-#ifdef USE_TILE
-                tile_draw_map_cell(pos);
-#endif
+                redraw_view_at(pos);
             }
             else
             {
