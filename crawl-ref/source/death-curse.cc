@@ -248,7 +248,7 @@ void death_curse(actor& target, actor* source, string cause, int severity)
     {
         const int w = ((15 - severity) * curse.trivial_weight
                        + severity * curse.severe_weight) / 15;
-        weights.push_back({curse, w});
+        weights.push_back({curse, max(0, w)});
     }
 
     random_choose_weighted(weights)->effect(target, source, cause, severity);
