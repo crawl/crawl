@@ -2648,12 +2648,12 @@ string scorefile_entry::death_description(death_desc_verbosity verbosity) const
         {
 
             desc += death_source_name.empty() ? "a death curse"
-                    : death_source_name + " death curse";
+                    : apostrophise(death_source_name) + " death curse";
         }
         else
         {
             desc += "Slain by " + apostrophise(death_source_desc())
-                                + "'s death curse";
+                                + " death curse";
         }
         needs_damage = true;
         break;
