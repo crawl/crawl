@@ -364,6 +364,9 @@ static void _list_equipment(equipment_slot first_slot, equipment_slot last_slot)
 void list_armour()
 {
     _list_equipment(SLOT_MIN_ARMOUR, SLOT_MAX_ARMOUR);
+    // Show haunted slots plus normal offhand slot for poltergeists.
+    if (you.has_mutation(MUT_FORMLESS))
+        _list_equipment(SLOT_HAUNTED_AUX, SLOT_HAUNTED_AUX);
 }
 
 void list_jewellery()
