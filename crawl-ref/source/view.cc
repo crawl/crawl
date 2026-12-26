@@ -313,28 +313,29 @@ static update_flags player_view_update_at(const coord_def &gc)
 
     set_terrain_visible(gc);
 
-    if (!(env.pgrid(gc) & FPROP_SEEN_OR_NOEXP))
-    {
-        if (!crawl_state.game_is_arena()
-            && !(branches[you.where_are_you].branch_flags & brflag::fully_map)
-            && you.has_mutation(MUT_EXPLORE_REGEN))
-        {
-            _do_explore_healing();
-        }
-        if (!crawl_state.game_is_arena()
-            && cell_triggers_conduct(gc)
-            && !(branches[you.where_are_you].branch_flags & brflag::fully_map)
-            && !(player_in_branch(BRANCH_SLIME) && you_worship(GOD_JIYVA)))
-        {
-            you.newly_revealed_cells++;
-            const int density = env.density ? env.density : 2000;
-            you.exploration += div_rand_round(1<<16, density);
-            roll_trap_effects();
-        }
-        env.pgrid(gc) |= FPROP_SEEN_OR_NOEXP;
-    }
-
     return ret;
+}
+
+static void _do_explore_effects_at(coord_def gc)
+{
+    if (env.pgrid(gc) & FPROP_SEEN_OR_NOEXP)
+        return;
+
+    if (!(branches[you.where_are_you].branch_flags & brflag::fully_map)
+        && you.has_mutation(MUT_EXPLORE_REGEN))
+    {
+        _do_explore_healing();
+    }
+    if (cell_triggers_conduct(gc)
+        && !(branches[you.where_are_you].branch_flags & brflag::fully_map)
+        && !(player_in_branch(BRANCH_SLIME) && you_worship(GOD_JIYVA)))
+    {
+        you.newly_revealed_cells++;
+        const int density = env.density ? env.density : 2000;
+        you.exploration += div_rand_round(1<<16, density);
+        roll_trap_effects();
+    }
+    env.pgrid(gc) |= FPROP_SEEN_OR_NOEXP;
 }
 
 static void player_view_update()
@@ -363,6 +364,15 @@ static void player_view_update()
     // Catch up on deferred updates for cloud excludes.
     if (need_update)
         deferred_exclude_update();
+}
+
+static void _do_explore_effects()
+{
+    if (crawl_state.game_is_arena())
+        return;
+
+    for (vision_iterator ri(you); ri; ++ri)
+        _do_explore_effects_at(*ri);
 }
 
 static void _draw_out_of_bounds(screen_cell_t *cell)
@@ -683,6 +693,9 @@ void viewwindow(bool show_updates, bool tiles_only, animation *a, view_renderer 
 #endif
             view_clear_overlays();
         }
+
+        if (show_updates)
+            _do_explore_effects();
 
         if (_viewwindow_should_render())
         {
