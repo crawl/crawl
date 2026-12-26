@@ -3576,6 +3576,9 @@ bool is_useless_item(const item_def &item, bool temp, bool ident)
     case OBJ_TALISMANS:
         return !cannot_put_on_talisman_reason(item, temp).empty();
 
+    case OBJ_GOLD:
+        return you.has_mutation(MUT_NO_GOLD);
+
     default:
         return false;
     }

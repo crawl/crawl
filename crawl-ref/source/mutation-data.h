@@ -2135,6 +2135,14 @@ static const mutation_def mut_data[] =
   TILEG_MUT_NO_FORMS,
 },
 
+{ MUT_NO_GOLD, 0, 1, mutflag::bad,
+  "no wealth",
+
+  {"You cannot gain or possess gold.", "", ""},
+  {"You can no longer gain gold.", "", ""},
+  {"You can once more gain gold.", "", ""},
+},
+
 #if TAG_MAJOR_VERSION == 34
 { MUT_NO_REGENERATION, 0, 1, mutflag::bad,
   "no regeneration",
