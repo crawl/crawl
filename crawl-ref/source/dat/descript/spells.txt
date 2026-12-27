@@ -542,7 +542,7 @@ Irresistibly weakens the power of an enemy's spells for a period of time.
 %%%%
 Discord spell
 
-Drives nearby creatures into an wild frenzy, causing them to mercilessly
+Drives nearby creatures into a wild frenzy, causing them to mercilessly
 attack anything and everything nearby with great strength and speed.
 %%%%
 Disjunction spell
