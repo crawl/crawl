@@ -3279,12 +3279,12 @@ spret cast_broms_barrelling_boulder(actor& agent, coord_def targ, int pow, bool 
     return spret::success;
 }
 
-string mons_simulacrum_immune_reason(const monster *mons)
+string mons_simulacrum_immune_reason(const monster *mons, bool only_known)
 {
     if (!mons || !you.can_see(*mons))
         return "You can't see anything there.";
 
-    if (!mons_can_be_spectralised(*mons))
+    if (!mons_can_be_spectralised(*mons, false, only_known))
         return "You can't make a simulacrum of that!";
 
     if (mons->friendly() || mons->neutral())
@@ -3298,6 +3298,15 @@ spret cast_simulacrum(coord_def target, int pow, bool fail)
     fail_check();
 
     monster* mons = monster_at(target);
+
+    // Mostly checked in targetting, but properties the player doesn't know
+    // need checking.
+    string reason = mons_simulacrum_immune_reason(mons, false);
+    if (!reason.empty())
+    {
+        mpr(reason);
+        return spret::success;
+    }
 
     mprf("You sublimate a sliver of %s essence and reconstitute it in ice.",
          apostrophise(mons->name(DESC_THE)).c_str());

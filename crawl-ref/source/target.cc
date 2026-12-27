@@ -795,8 +795,9 @@ bool targeter_simulacrum::valid_aim(coord_def a)
     if (!targeter_smite::valid_aim(a))
         return false;
 
-    if (!mons_simulacrum_immune_reason(monster_at(a)).empty())
-        return notify_fail(mons_simulacrum_immune_reason(monster_at(a)));
+    string reason = mons_simulacrum_immune_reason(monster_at(a), true);
+    if (!reason.empty())
+        return notify_fail(reason);
 
     return true;
 }

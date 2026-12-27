@@ -155,7 +155,7 @@ spret summon_frog();
 int barrelling_boulder_hp(int pow);
 spret cast_broms_barrelling_boulder(actor& agent, coord_def pos, int pow, bool fail);
 
-string mons_simulacrum_immune_reason(const monster *mons);
+string mons_simulacrum_immune_reason(const monster *mons, bool only_known);
 spret cast_simulacrum(coord_def target, int pow, bool fail);
 
 dice_def hoarfrost_cannonade_damage(int pow, bool finale);
