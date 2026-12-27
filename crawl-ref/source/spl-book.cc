@@ -1107,7 +1107,7 @@ bool learn_spell(spell_type specspell, bool wizard, bool interactive)
     if (interactive)
     {
         const string prompt = make_stringf(
-                 "Memorise %s, consuming %d spell level%s and leaving %d?%s%s",
+                 "Memorise %s, consuming %d spell slot%s and leaving %d?%s%s",
                  spell_title(specspell), spell_levels_required(specspell),
                  spell_levels_required(specspell) != 1 ? "s" : "",
                  player_spell_levels() - spell_levels_required(specspell),
