@@ -139,7 +139,13 @@ string Form::melding_description(bool itemized) const
         {
             equipment_slot slot = static_cast<equipment_slot>(i);
             if (testbits(blocked_slots, SLOTF(slot)))
-                tags.emplace_back(equip_slot_name(slot));
+            {
+                const int num_slots = you.equipment.num_slots[slot];
+                const string name = equip_slot_name(slot);
+                tags.emplace_back(num_slots > 1
+                                  ? make_stringf("%s x%d", name.c_str(), num_slots)
+                                  : name);
+            }
         }
     }
 
