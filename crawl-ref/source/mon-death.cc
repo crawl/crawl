@@ -3410,12 +3410,9 @@ item_def* monster_die(monster& mons, killer_type killer,
         {
             if (mi->type == MONS_BOUNDLESS_TESSERACT && mi->mid != mons.mid)
             {
-                env.map_knowledge(mi->pos()).clear();
-                view_update_at(mi->pos());
-#ifdef USE_TILE
-                tiles.update_minimap(mi->pos());
-#endif
                 monster_die(**mi, KILL_RESET, NON_MONSTER);
+                update_monster_knowledge(mi->pos());
+                redraw_monster_at(mi->pos());
             }
             else if ((mi->flags & MF_TESSERACT_SPAWN))
             {
