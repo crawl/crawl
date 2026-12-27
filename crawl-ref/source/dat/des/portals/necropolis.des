@@ -4628,7 +4628,7 @@ FTILE:   =-def%*|1234567O = floor_crystal
 : else
 FTILE:   =-def%*|1234567O = floor_hall
 : end
-KPROP:   +def%*|1234567O = no_tele_into
+KPROP:   +-def%*|1234567O = no_tele_into
 : necropolis_ghost_setup(_G)
 MAP
 ....................
