@@ -5467,7 +5467,7 @@ void monster::check_redraw(const coord_def &old) const
         if (see_old || (pos() - old).rdist() <= 1)
         {
             update_monster_knowledge(old);
-            redraw_monster_at(pos());
+            redraw_monster_at(old);
         }
 
         update_screen();
