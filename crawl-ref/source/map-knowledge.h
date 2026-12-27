@@ -17,7 +17,7 @@ void clear_terrain_visibility();
 
 int count_detected_mons();
 
-void update_cloud_knowledge();
+void remove_known_gone_clouds_from_knowledge();
 
 bool magic_mapping(int map_radius, int proportion, bool suppress_msg,
                    bool force = false, bool deterministic = false,
@@ -72,6 +72,7 @@ void update_grid_colour_knowledge(coord_def pos,
                              bool partial_knowledge_only = false);
 void update_item_knowledge(coord_def pos);
 void update_monster_knowledge(coord_def pos);
+void update_cloud_knowledge(coord_def pos);
 
 struct invis_mon_data
 {

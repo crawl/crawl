@@ -795,6 +795,7 @@ spret cast_tomb(int pow, actor* victim, int source, bool fail)
                     update_terrain_knowledge(*ai);
                     update_grid_colour_knowledge(*ai);
                     update_item_knowledge(*ai);
+                    update_cloud_knowledge(*ai);
 #ifdef USE_TILE
                     tile_env.bk_bg(*ai) = TILE_DNGN_SILVER_WALL;
                     tile_env.bk_fg(*ai) = 0;

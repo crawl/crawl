@@ -328,7 +328,7 @@ map_feature get_cell_map_feature(const map_cell& cell)
 }
 
 /// Iter over all known-but-unseen clouds & remove known-gone clouds.
-void update_cloud_knowledge()
+void remove_known_gone_clouds_from_knowledge()
 {
     for (int x = X_BOUND_1; x <= X_BOUND_2; ++x)
     {
@@ -763,6 +763,48 @@ void update_monster_knowledge(coord_def pos)
 
     if (!did_monster)
         env.map_knowledge(pos).clear_monster();
+}
+
+static int _get_cloud_variety(const cloud_struct& cloud)
+{
+    const cloud_tile_info& tile_info = cloud_type_tile_info(cloud.type);
+    switch (tile_info.variation)
+    {
+    case CTVARY_VORTEX:
+        return get_vortex_phase(cloud.pos);
+
+    case CTVARY_DUR:
+    case CTVARY_MUTAGENIC:
+    default:
+        int dur = cloud.decay / 20;
+        if (dur < 0)
+            dur = 0;
+        else if (dur > 3)
+            dur = 3;
+        return dur;
+    }
+    return 0;
+}
+
+void update_cloud_knowledge(coord_def pos)
+{
+    if (!in_bounds(pos))
+        return;
+
+    const cloud_struct* cloud_ptr = cloud_at(pos);
+    if (!cloud_ptr)
+    {
+        env.map_knowledge(pos).clear_cloud();
+        return;
+    }
+    const cloud_struct& cloud = *cloud_ptr;
+    ASSERT(cloud.pos == pos);
+
+    const int variety = _get_cloud_variety(cloud);
+
+    cloud_info ci(cloud.type, get_cloud_colour(cloud), variety, 0, pos,
+                  cloud.killer);
+    env.map_knowledge(pos).set_cloud(ci);
 }
 
 static void _clear_remembered_invis_mon(const coord_def& pos)

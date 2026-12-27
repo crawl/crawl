@@ -253,37 +253,6 @@ static void _update_item_at(coord_def gp)
         update_item_knowledge(gp);
 }
 
-static int _get_cloud_variety(cloud_struct& cloud)
-{
-    const cloud_tile_info& tile_info = cloud_type_tile_info(cloud.type);
-    switch (tile_info.variation)
-    {
-    case CTVARY_VORTEX:
-        return get_vortex_phase(cloud.pos);
-
-    case CTVARY_DUR:
-    case CTVARY_MUTAGENIC:
-    default:
-        int dur = cloud.decay / 20;
-        if (dur < 0)
-            dur = 0;
-        else if (dur > 3)
-            dur = 3;
-        return dur;
-    }
-    return 0;
-}
-
-static void _update_cloud(cloud_struct& cloud)
-{
-    const coord_def gp = cloud.pos;
-    const int variety = _get_cloud_variety(cloud);
-
-    cloud_info ci(cloud.type, get_cloud_colour(cloud), variety, 0, gp,
-                  cloud.killer);
-    env.map_knowledge(gp).set_cloud(ci);
-}
-
 /**
  * Updates the map knowledge at a location.
  * @param gp      The location to update.
@@ -304,15 +273,12 @@ void force_show_update_at(const coord_def &gp, layers_type layers)
     // The sequence is grid, items, clouds, monsters.
     // XX it actually seems to be grid monsters clouds items??
     _update_feat_at(gp);
-    if (!in_bounds(gp))
-        return;
 
     if (layers & Layer::MONSTERS)
         update_monster_knowledge(gp);
 
     if (layers & Layer::CLOUDS)
-        if (cloud_struct* cloud = cloud_at(gp))
-            _update_cloud(*cloud);
+        update_cloud_knowledge(gp);
 
     if (layers & Layer::ITEMS)
         _update_item_at(gp);
