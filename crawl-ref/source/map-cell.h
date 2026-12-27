@@ -276,6 +276,7 @@ struct map_cell
 
     void set_old_invisible_monster(const monster* mon, const coord_def &p)
     {
+        clear_monster();
         _mons = make_unique<monster_info>(mon->type, mon->base_monster);
         // Don't use the monster's true position, since it may be different
         // from that of this remembered invis monster indicator.

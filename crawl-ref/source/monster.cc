@@ -5457,12 +5457,18 @@ void monster::check_redraw(const coord_def &old) const
     if ((see_new || see_old) && !view_update())
     {
         // Mark where the monster moved, if the player saw them stop out of sight.
-        if (see_new  || (see_old && (pos() - old).rdist() <= 1))
-            view_update_at(pos());
+        if (see_new || (see_old && (pos() - old).rdist() <= 1))
+        {
+            update_monster_knowledge(pos());
+            redraw_monster_at(pos());
+        }
 
         // Don't leave a trail if we can see the monster move in.
         if (see_old || (pos() - old).rdist() <= 1)
-            view_update_at(old);
+        {
+            update_monster_knowledge(old);
+            redraw_monster_at(pos());
+        }
 
         update_screen();
     }

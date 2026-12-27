@@ -438,7 +438,7 @@ void wizard_map_level()
         if (you.see_cell(*ri))
             continue;
         env.map_knowledge(*ri).clear_monster();
-        redraw_view_at(*ri);
+        redraw_monster_at(*ri);
     }
 }
 

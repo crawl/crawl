@@ -199,6 +199,22 @@ void redraw_view_at(coord_def pos)
 #endif
 }
 
+void redraw_monster_at(coord_def pos)
+{
+#ifdef USE_TILE
+    // Invisible monsters above shallow water change how it is drawn
+    const dungeon_feature_type feat = env.map_knowledge(pos).feat();
+    const bool terrain_needs_redraw = feat == DNGN_SHALLOW_WATER;
+    tile_draw_map_cell(pos, !terrain_needs_redraw);
+#endif
+#ifdef USE_TILE_WEB
+    tiles.mark_for_redraw(pos);
+#endif
+#ifndef USE_TILE_LOCAL
+    _redraw_console_at(pos);
+#endif
+}
+
 bool view_update()
 {
     if (you.num_turns > you.last_view_update)

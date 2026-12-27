@@ -71,6 +71,7 @@ void update_terrain_knowledge(coord_def pos,
 void update_grid_colour_knowledge(coord_def pos,
                              bool partial_knowledge_only = false);
 void update_item_knowledge(coord_def pos);
+void update_monster_knowledge(coord_def pos);
 
 struct invis_mon_data
 {
