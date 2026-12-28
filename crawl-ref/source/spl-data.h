@@ -599,7 +599,7 @@ static const struct spell_desc spelldata[] =
 {
     SPELL_ANIMATE_DEAD, "Animate Dead",
     spschool::necromancy,
-    spflag::helpful | spflag::no_ghost,
+    spflag::helpful | spflag::no_ghost | spflag::selfench,
     4,
     100,
     -1, -1,
