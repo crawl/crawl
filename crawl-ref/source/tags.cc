@@ -3394,7 +3394,7 @@ static void _tag_read_you(reader &th)
 #endif
 
 #if TAG_MAJOR_VERSION == 34
-    if (th.getMinorVersion() < TAG_MINOR_FIX_BAD_SKILL_XP
+    if (th.getMinorVersion() < TAG_MINOR_FIX_BAD_SKILL_XP_2
         && you.skill_exp_spent < 0)
     {
         you.skill_exp_spent = 0;

@@ -1298,6 +1298,12 @@ void check_skill_cost_change(bool quiet)
 
 void gain_skill_experience(int amount)
 {
+    // Stop gaining skill experience when we have gained ridiculous amounts
+    // to prevent you.skill_exp_spent from overflowing
+    constexpr int max_skill_experience = 2000000000;
+    int max_gain = max(max_skill_experience - you.skill_exp_spent, 0);
+    amount = min(amount, max_gain);
+
     you.skill_exp_available += amount;
 #ifdef DEBUG_TRAINING_COST
     int total_sp_gained = 0;
