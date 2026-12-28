@@ -297,7 +297,7 @@ static feature_def feat_defs[] =
 {
     DNGN_DRAGON_VEIN_ICE, "an icy dragon vein", "dragon_vein_ice",
     DCHAR_TRAP, NUM_DCHAR_TYPES,
-    COLOUR_IS(BROWN),
+    COLOUR_IS(BLUE),
     FFT_NONE, MF_FLOOR,
 },
 
