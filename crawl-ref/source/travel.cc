@@ -713,6 +713,10 @@ static void _explore_find_target_square()
     travel_pathfind tp;
     tp.set_floodseed(you.pos(), true);
 
+    // Don't use transporters in exploration, as it can lead to surprising
+    // visits to dangerous transporter vaults.
+    tp.set_use_transporters(false);
+
     coord_def whereto =
         tp.pathfind(static_cast<run_mode_type>(you.running.runmode));
 
@@ -723,6 +727,7 @@ static void _explore_find_target_square()
     {
         travel_pathfind fallback_tp;
         fallback_tp.set_floodseed(you.pos(), true);
+        fallback_tp.set_use_transporters(false);
         whereto = fallback_tp.pathfind(static_cast<run_mode_type>(you.running.runmode), true);
 
         if (whereto.distance_from(you.pos()) == 1)
@@ -764,8 +769,16 @@ static void _explore_find_target_square()
     else
     {
         // No place to go? Report to the player.
-        const int estatus = tp.explore_status();
         const bool unknown_trans = _level_has_unknown_transporters();
+
+        // Do a pathfind with transporters to see if that helps.
+        travel_pathfind trans_tp;
+        trans_tp.set_floodseed(you.pos(), true);
+        whereto = trans_tp.pathfind(static_cast<run_mode_type>(
+            you.running.runmode));
+        bool trans_found_place = travel_point_distance[whereto.x][whereto.y] > 0;
+        // Look for items/places in either search.
+        const int estatus = trans_tp.explore_status() | tp.explore_status();
         if (!estatus && !unknown_trans)
         {
             mpr("Done exploring.");
@@ -797,9 +810,11 @@ static void _explore_find_target_square()
 
             if (!inacc.empty())
             {
-                inacc_desc = make_stringf("can't reach some %s",
+                string suffix = trans_found_place ? " without using a transporter" : "";
+                inacc_desc = make_stringf("can't reach some %s%s",
                                  comma_separated_line(inacc.begin(),
-                                                      inacc.end()).c_str());
+                                                      inacc.end()).c_str(),
+                                 suffix.c_str());
                 reasons.push_back(inacc_desc.c_str());
             }
             mprf("Partly explored, %s.",
@@ -935,6 +950,8 @@ static void _find_travel_pos(const coord_def& youpos, int *move_x, int *move_y,
     travel_pathfind tp;
 
     tp.set_src_dst(youpos, you.running.pos);
+    if (you.running.is_explore())
+        tp.set_use_transporters(false);
 
     coord_def dest = tp.pathfind(RMODE_TRAVEL, false);
     if (dest.origin())
@@ -1310,10 +1327,11 @@ FixedVector<coord_def, GXM * GYM> travel_pathfind::circumference[2];
 travel_pathfind::travel_pathfind()
     : runmode(RMODE_NOT_RUNNING), start(), dest(), next_travel_move(),
       floodout(false), double_flood(false), ignore_hostile(false),
-      ignore_danger(false), level(level_id::current()), annotate_map(false),
-      ls(nullptr), need_for_greed(false), autopickup(false),
-      unexplored_place(), greedy_place(), unexplored_dist(0), greedy_dist(0),
-      refdist(nullptr), reseed_points(), features(nullptr), unreachables(),
+      ignore_danger(false), use_transporters(true),
+      level(level_id::current()), annotate_map(false), ls(nullptr),
+      need_for_greed(false), autopickup(false), unexplored_place(),
+      greedy_place(), unexplored_dist(0), greedy_dist(0), refdist(nullptr),
+      reseed_points(), features(nullptr), unreachables(),
       point_distance(travel_point_distance), next_iter_points(0),
       traveled_distance(0), circ_index(0)
 {
@@ -1922,44 +1940,47 @@ bool travel_pathfind::path_examine_point(const coord_def &c)
         if (path_flood(c, c + Compass[dir]))
             found_target = true;
 
-    // Pathfind through transporters. Floodout mode proceeds from source, so we
-    // take transporters, but for determining moves we work in reverse from
-    // destination back to source, so we pathfind through the landing sites.
-    if (floodout && env.grid(c) == DNGN_TRANSPORTER)
+    if (use_transporters)
     {
-        coord_def tdest;
-
-        // For connectivity checks, we have to use the map markers directly,
-        // since the travel cache info will not be set up yet. (These are only
-        // done in floodout mode, so it isn't necessary to do this for
-        // transporter landings.)
-        if (runmode == RMODE_CONNECTIVITY)
+        // Pathfind through transporters. Floodout mode proceeds from source, so we
+        // take transporters, but for determining moves we work in reverse from
+        // destination back to source, so we pathfind through the landing sites.
+        if (floodout && env.grid(c) == DNGN_TRANSPORTER)
         {
-            map_position_marker* mark = get_position_marker_at(c, DNGN_TRANSPORTER);
-            if (mark)
-                tdest = mark->dest;
+            coord_def tdest;
+
+            // For connectivity checks, we have to use the map markers directly,
+            // since the travel cache info will not be set up yet. (These are only
+            // done in floodout mode, so it isn't necessary to do this for
+            // transporter landings.)
+            if (runmode == RMODE_CONNECTIVITY)
+            {
+                map_position_marker* mark = get_position_marker_at(c, DNGN_TRANSPORTER);
+                if (mark)
+                    tdest = mark->dest;
+            }
+            // But for travel checks, rely only on the player's knowledge instead.
+            else
+            {
+                LevelInfo &li = travel_cache.get_level_info(level);
+                transporter_info *ti = li.get_transporter(c);
+                if (ti && ti->destination != INVALID_COORD)
+                    tdest = ti->destination;
+            }
+
+            if (!tdest.origin() && path_flood(c, tdest))
+                found_target = true;
         }
-        // But for travel checks, rely only on the player's knowledge instead.
-        else
+        else if (!floodout && env.grid(c) == DNGN_TRANSPORTER_LANDING)
         {
             LevelInfo &li = travel_cache.get_level_info(level);
-            transporter_info *ti = li.get_transporter(c);
-            if (ti && ti->destination != INVALID_COORD)
-                tdest = ti->destination;
-        }
-
-        if (!tdest.origin() && path_flood(c, tdest))
-            found_target = true;
-    }
-    else if (!floodout && env.grid(c) == DNGN_TRANSPORTER_LANDING)
-    {
-        LevelInfo &li = travel_cache.get_level_info(level);
-        vector<transporter_info> transporters = li.get_transporters();
-        for (auto ti : transporters)
-        {
-            if (ti.destination == c)
-                if (path_flood(c, ti.position))
-                     found_target = true;
+            vector<transporter_info> transporters = li.get_transporters();
+            for (auto ti : transporters)
+            {
+                if (ti.destination == c)
+                    if (path_flood(c, ti.position))
+                        found_target = true;
+            }
         }
     }
 

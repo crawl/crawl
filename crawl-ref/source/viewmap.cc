@@ -1493,6 +1493,7 @@ map_control_state process_map_command(command_type cmd, const map_control_state&
         {
             travel_pathfind tp;
             tp.set_floodseed(you.pos(), true);
+            tp.set_use_transporters(false);
 
             coord_def whereto = tp.pathfind(Options.explore_greedy
                                             ? RMODE_EXPLORE_GREEDY

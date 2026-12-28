@@ -486,6 +486,11 @@ public:
         ignore_danger = true;
     }
 
+    inline void set_use_transporters(bool use_trans)
+    {
+        use_transporters = use_trans;
+    }
+
     // Which level this pathfinding is being done on. The caller must ensure
     // that this matches the loaded env.
     inline void set_level(const level_id &lev)
@@ -531,6 +536,9 @@ protected:
     // Set to true for Tiles mode clicking, so you can move one step
     // at a time through excluded areas and around stationary monsters.
     bool ignore_danger;
+
+    // Whether to use transporters
+    bool use_transporters;
 
     // The level we are pathfinding on, used to look up transporter locations.
     // Defaults to the player's current level.
