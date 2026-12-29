@@ -995,10 +995,13 @@ void timeout_terrain_changes(int duration, bool force, bool update_map_knowledge
         // obscure otherwise-unambiguous information about terrain behind them,
         // so forcibly redraw anything the player could see at the start of them.
         if (m_pos.was_in_los
-            || update_map_knowledge && env.map_knowledge(m_pos.pos).known())
+            || update_map_knowledge
+               && env.map_knowledge(m_pos.pos).feat_known())
         {
-            update_terrain_knowledge(m_pos.pos);
-            update_grid_colour_knowledge(m_pos.pos);
+            const bool seen = m_pos.was_in_los
+                              || env.map_knowledge(m_pos.pos).seen();
+            update_terrain_knowledge(m_pos.pos, !seen);
+            update_grid_colour_knowledge(m_pos.pos, !seen);
             redraw_view_at(m_pos.pos);
         }
     }
