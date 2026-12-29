@@ -834,7 +834,9 @@ static void _find_connected_identical(const coord_def &d,
                                       set<coord_def>& out,
                                       bool known_only)
 {
-    if (env.grid(d) != ft || (known_only && !env.map_knowledge(d).known()))
+    dungeon_feature_type feat = known_only ? env.map_knowledge(d).feat()
+                                           : env.grid(d);
+    if (feat != ft)
         return;
 
     string prop = env.markers.property_at(d, MAT_ANY, "connected_exclude");
@@ -863,7 +865,12 @@ void find_connected_identical(const coord_def &d, set<coord_def>& out, bool know
     if (!prop.empty())
         out.insert(d);
     else
-        _find_connected_identical(d, env.grid(d), out, known_only);
+    {
+        dungeon_feature_type feat = known_only ? env.map_knowledge(d).feat()
+                                               : env.grid(d);
+        _find_connected_identical(d, feat, out, known_only);
+    }
+
 }
 
 void get_door_description(int door_size, const char** adjective, const char** noun)
