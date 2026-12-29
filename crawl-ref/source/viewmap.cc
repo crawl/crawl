@@ -162,22 +162,14 @@ bool is_feature(char32_t feature, const coord_def& where)
 
 static bool _is_feature_fudged(char32_t glyph, const coord_def& where)
 {
-    if (!env.map_knowledge(where).known() && !_is_player_defined_feature(glyph))
-        return false;
-
     if (is_feature(glyph, where))
         return true;
 
+    const dungeon_feature_type feat = env.map_knowledge(where).feat();
     if (glyph == '<')
-    {
-        return env.grid(where) == DNGN_EXIT_ABYSS
-               || env.grid(where) == DNGN_EXIT_PANDEMONIUM;
-    }
+        return feat == DNGN_EXIT_ABYSS || feat == DNGN_EXIT_PANDEMONIUM;
     else if (glyph == '>')
-    {
-        return env.grid(where) == DNGN_TRANSIT_PANDEMONIUM
-               || env.grid(where) == DNGN_TRANSPORTER;
-    }
+        return feat == DNGN_TRANSIT_PANDEMONIUM || feat == DNGN_TRANSPORTER;
 
     return false;
 }
