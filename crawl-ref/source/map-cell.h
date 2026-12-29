@@ -330,7 +330,7 @@ struct map_cell
                                            | MAP_DETECTED_ITEM
                                            | MAP_VISIBLE_FLAG
                                            | MAP_OLD_INVIS_MONSTER;
-        return !!(flags & known_flags);
+        return !!(flags & known_flags) || _mons != nullptr;
     }
 
     bool seen() const
