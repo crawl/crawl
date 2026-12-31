@@ -250,12 +250,14 @@ unsigned int item_value(item_def item, bool ident)
                 break;
 
             case SPWPN_SPEED:
-            case SPWPN_VAMPIRISM:
-            case SPWPN_ANTIMAGIC:
                 valued *= 30;
                 break;
 
             case SPWPN_DISTORTION:
+            case SPWPN_VAMPIRISM:
+            case SPWPN_ANTIMAGIC:
+                valued *= 27;
+
             case SPWPN_ELECTROCUTION:
             case SPWPN_PAIN:
             case SPWPN_ACID: // Unrand-only.
@@ -265,17 +267,30 @@ unsigned int item_value(item_def item, bool ident)
                 valued *= 25;
                 break;
 
+            case SPWPN_REBUKE:
+            case SPWPN_VALOUR:
+            case SPWPN_ENTANGLING:
+            case SPWPN_SUNDERING:
+            case SPWPN_DEVIOUS:
             case SPWPN_CHAOS:
             case SPWPN_DRAINING:
+                valued *= 21;
+                break;
+
             case SPWPN_FLAMING:
             case SPWPN_FREEZING:
             case SPWPN_HEAVY:
             case SPWPN_HOLY_WRATH:
+            case SPWPN_REAPING:
                 valued *= 18;
                 break;
 
-            case SPWPN_PROTECTION:
             case SPWPN_VENOM:
+            case SPWPN_CONCUSSION:
+                valued *= 15;
+                break;
+
+            case SPWPN_PROTECTION:
                 valued *= 12;
                 break;
             }
@@ -375,7 +390,9 @@ unsigned int item_value(item_def item, bool ident)
             case SPARM_FIRE:
             case SPARM_AIR:
             case SPARM_EARTH:
+            case SPARM_REPULSION:
                 valued += 100;
+                break;
 
             case SPARM_COLD_RESISTANCE:
             case SPARM_DEXTERITY:
@@ -390,7 +407,6 @@ unsigned int item_value(item_def item, bool ident)
             case SPARM_WILLPOWER:
             case SPARM_PROTECTION:
             case SPARM_HURLING:
-            case SPARM_REPULSION:
             case SPARM_CORROSION_RESISTANCE:
             case SPARM_SHADOWS:
             case SPARM_RAMPAGING:
@@ -768,7 +784,7 @@ unsigned int item_value(item_def item, bool ident)
 
         break;
 
-    // There's only one bauble type, for now...
+    // All baubles are valued the same, for now...
     case OBJ_BAUBLES:
         valued += 25;
         break;
