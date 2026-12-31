@@ -141,6 +141,9 @@ public abstract class DCSSKeyboardBase extends RelativeLayout implements View.On
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         Log.v("KEY", "KeyEvent: " + event.toString());
+        if (inputConnection == null) {
+            return false;
+        }
         if (isActionEvent(event)) {
             inputConnection.sendKeyEvent(event);
         } else if (event.getAction() == KeyEvent.ACTION_DOWN) {
