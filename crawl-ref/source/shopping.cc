@@ -257,6 +257,7 @@ unsigned int item_value(item_def item, bool ident)
             case SPWPN_VAMPIRISM:
             case SPWPN_ANTIMAGIC:
                 valued *= 27;
+                break;
 
             case SPWPN_ELECTROCUTION:
             case SPWPN_PAIN:
