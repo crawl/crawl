@@ -4090,6 +4090,237 @@ PP.xx....xx....xx....xx.PP
       PPcPP    PPcPP
 ENDMAP
 
+# Some natural visitors from the excluded Lair branches
+# I guess this spoils your lair branches if you dive or get shafted
+NAME:    hellmonk_lair_end_unbranches
+TAGS:    no_monster_gen no_item_gen no_trap_gen
+PLACE:   Lair:$
+ORIENT:  east
+SHUFFLE: A123/B456
+: if crawl.game_started() and dgn.br_exists("Swamp") then
+MONS: manticore / harpy, wind drake / snapping turtle
+MONS: sea snake / harpy band / skyshark
+ITEM: wellspring talisman
+SUBST: A = wWW.
+: elseif crawl.game_started() and dgn.br_exists("Shoals") then
+MONS: vampire mosquito / swamp drake, tyrant leech / goliath frog
+MONS: eight-headed hydra / swamp dragon / alligator
+ITEM: dragon-coil talisman
+SUBST: A = tW
+KFEAT: t = mangrove
+: end
+: if crawl.game_started() and dgn.br_exists("Spider") then
+MONS: water moccasin / black mamba w:3, black mamba / mana viper
+MONS: anaconda / guardian serpent w:2
+ITEM: serpent talisman
+NSUBST: B = 1:B / *=xxl..
+KFEAT: B = trap_tyrant / trap_archmage
+: elseif crawl.game_started() and dgn.br_exists("Snake") then
+MONS: jumping spider / redback, boulder beetle / tarantella
+MONS: wolf spider / torpor snail / demonic crawler
+ITEM: spider talisman
+SUBST: B = xB
+KFEAT: B = web
+: end
+SUBST:   C = cc.
+NSUBST:  4 = 4:4 / *=4.., 1 = 4:1 / *=1..
+NSUBST:  5 = 2:5 / *=5.., 2 = 2:2 / *=2..
+NSUBST:  6 = 1:6 / *:%, 3 = 2:3 / *:%
+KFEAT:   Z = stone_arch
+NSUBST: ' = 1:R / 1 = d e $:140 / *:., % = 10:% / 2 = %$ / 2 = $ / *:.
+: lair_small_ending(_G)
+MAP
+        xxxx     xxxxxxxx
+       xxxxxxxxxxxccccccx
+     xxxBBBxxxxxxcc6%%'cx
+     xBB..4BBxxxxcB..%%cx
+    xxB..44.4xxxxcc.Z.%cx
+    xB4..C...Bxxxc.5..6cx
+    xB..CcC..Bxxx.4.cBccx
+    xB.CcccC5Bxx.B.ccccxx
+    xB.CcccC..x.5.xxxxxxx
+    xB..CCcc.....xxxxxxxx
+   xxxB..4CcC..xxxcccccxx
+  xx4xBB..BcC4C4xxc%'%cxx
+ xxB.xxxB..cC..Bxcc%%%ccx
+ xB..BBxx..cC.CBxcA%%%Acx
+@..........cC.5Bxc%3Z3%cx
+@..........cC.2AxcA.3.Acx
+ xA..AAxx..cC.CAxcc.2.ccx
+ xxA.xxxA..cC..Axxc...cxx
+  xx1xAA..AcC1C1xxcc.ccxx
+   xxxA..1CcC....xxc1cxxx
+    xA..CCcc...x.....xxxx
+    xA.CcccC..xxx2..xxxxx
+    xA.CcccC2Axxxxxxxxxx
+    xA..CcC..Axxxxxxxxx
+    xA1..C...Axxxxxxx
+    xxA..11.1xxxxxx
+     xAA..1AAxxxx
+     xxxAAAxxx
+       xxxxxx
+        xxxx
+ENDMAP
+
+# Flying enemies with some watery shortcuts and eels
+NAME:   hellmonk_lair_end_fliers_eels
+TAGS:   no_pool_fixup
+PLACE:  Lair:$
+ORIENT: northeast
+MONS:   wyvern / killer bee / goblin rider / vampire mosquito
+MONS:   rime drake / steam dragon
+MONS:   raven w:3 / hornet, spriggan rider / skyshark w:15
+MONS:   skyshark w:50 / fire dragon / ice dragon
+KMONS:  6 = electric eel
+KFEAT:  6 = w
+ITEM:   eel talisman
+NSUBST: 3 = 1:3 / *=1
+NSUBST: 5 = 1:5 / 2:4 / *:3
+NSUBST: 1 = 7:1 / *= 1.., 2 = 3:2 / *:.
+NSUBST: % = 10:% / 2 = %$ / 1 = d $:70 / 2=$ / *:.
+NSUBST: w = 3:6 / 3=6w / *:wwW
+SHUFFLE: ABC
+SUBST:  A:xt, B:xt, C:xct
+: lair_small_ending(_G)
+MAP
+  xxxxxxxxxxxxxxxxxx
+  BBBBxxxxxxxxxxxxxx
+  B%%BBCCxxxxxCCAAxx
+ BB%.%BwxxRxxCC%%AAx
+ A%.5..wx%%%ww...%Ax
+ AA.3.wwx35xww.53AAx
+  AA..www..xww...%Bx
+   AA..ww.xxwC..BBBx
+  BBwW..AA.WC..Axxxx
+ BB%%WW.AA.CC..Axxxx
+ B%35.W.A.21C.AAxxxx
+ BC%%..1..2.1AAxxxxx
+  CCCCC..AAA3.AAxxxx
+   ACwWwwAxxx.2Axxxx
+   AwwWW21xxx.1Cxxxx
+   AWW..1..x..CCxxxx
+  xxx.1.BWWWWCCxxxxx
+ xx...BBWWwwCCxxxxxx
+ x11BBwwCCWWCCxxxxxx
+ x11BWWC2.1..AAAxxxx
+ x..BWC.1.xx...BBxxx
+ xA..C1.WWWWx.1.Bxxx
+  AA1..BWWwWWCC.BBxx
+   AAWWBWwwwWCC.1Bx
+    AAwBWWWWWCC..Bx
+    AAwBBWWW....AA
+    xWWBBBBB..AAA
+   xx...1....AA
+  xx.....BBBBA
+ xx...xxBB
+ x...xx
+@...xx
+ ..xx
+  @
+ENDMAP
+
+# vermin (very loosely defined) cave. Each chamber gets a different monster.
+# add trapdoor spiders to this once they exist
+NAME:    hellmonk_lair_end_various_pests
+PLACE:   Lair:$
+ORIENT:  north
+MONS:    hell rat, boulder beetle, black mamba, cane toad / blink frog
+MONS:    oklob plant
+KMONS:   P = plant
+ITEM:    spider talisman / scarab talisman randart / spore talisman randart
+SHUFFLE: 1234
+SUBST:   P = PP..., X = xx.
+NSUBST:  5 = 1:5 / *:.
+NSUBST:  1 = 8:1 / *= 1., 2 = 2:2 / 1=2. / *:., 3 = 2:3 / 4 = 3.. / *:.
+NSUBST:  4 = 4:4 / 4 = 4. / *:.
+NSUBST:  % = 10:% / 2 = %$ / 1 = d $:70 / 2:$ / *:.
+: lair_small_ending(_G)
+MAP
+           xxxxxx
+          xxxxxxxxxxx
+        xxxxP.XXxxxxxxx
+        x.....P..xxxxxxxx
+     xxxxP.xXXx..Xxxxxxxxx
+  xxxx....XxxxxX.xxxxxxxxxx
+  xxx2.XXxxxxxxx..PxXXXXx3xx
+ xx222..2xxxxxxX.3..33.3..%x
+xx.2...2...XxxxxXX.3..3..%%x
+x2..2.2.xX..xxxxxx3..3.3.%xx
+x2..xx2%%xX..xxxxxxx..3.3xxx
+xxX.Xxx%%xxx+x.PPP.+...XXxxx
+xxxP.xxxxxxP......PxxX..xxxxx
+xxxx..xxxxx......PxxxX..Pxxxx
+ xxxxP.xxxxx...PPxxxxxXP..xxx
+ xxxxx..XX.+..x+xxxxxxx...Pxx
+ xxxxX.1...x..x..xxxxxxXX..xx
+ xxX111.1.xx..xx.XXXxxxX..Pxx
+ xxX.1.1.xx...Px4..4.xxxX...x
+ xxx1..11xP..Pxx..4.4..4..Pxx
+ xxxx%1.1x...xxX4.xxx4..PPxx
+  xxx%%%xxP..xx4.XxRxx4.xxx
+   xxxxxxxx+Px..4xxdxx..xx
+    xxxxxxx..xx4..x..X54xx
+     xxxxx..xxxxX.5.5%%xx
+      xxx...xxxxxxxx%%xx
+      xxxx..Pxxxxxxxxxx
+      xxxxxP..xxxxxxx
+       xxxx@@@xxxxxx
+ENDMAP
+
+# fire crab and mountainshell end
+NAME:   hellmonk_lair_end_crabshell
+ORIENT: north
+MONS:   wolf / yak / polar bear, death yak / elephant / komodo dragon
+MONS:   basilisk / rime drake, mountainshell, fire crab
+KMONS:  P = plant
+KMONS:  Q = pile of debris
+ITEM:   fortress talisman
+SHUFFLE: FG, AB, DE, 45, Rd
+SUBST:  A = xxxP., B = xxPQ.., C = xxP.., D = xxQ.., E = xPQ..., l = ll.
+NSUBST: F = 1:4 / 1:PQ / *:., G = 1:3 / *=Q.
+NSUBST: 1 = 5:1 / *=1.., 2 = 2:2 / * = 2..., 3 = 2:3 / *=31
+NSUBST: % = 10:% / 2 = %$ / 2:$ / *:.
+SUBST:  d = d $:70
+: lair_small_ending(_G)
+MAP
+     xxxxxxxx
+  xxxxxxxxxxxxxx
+ xxxxDDxxxxEExxxx
+xxxxD.DDxxEE.Exxxx
+xxxD1D.DxxE.E1Exxx
+xxD23c.DxxE.c32Exx
+xxD2cc.DxxE.cc2Exx
+xD.cc..DxxE..cc.Ex
+xD1c...DDEE...c1Ex
+xD.c....ll2...c.Ex
+xD2c%%.4ll5.%%c2Ex
+xD.cc%%%53%%%cc.Ex
+xD.ccc%%%%%%ccc.Ex
+xD2QccccRdccccQ2Ex
+xDD.DDccccccEE.EEx
+xxxD1.DDFGEE.1Exxx
+xxxxD.2.11.2.Exxxx
+xxxxxDFDxxEGExxxxx
+xxxxxDFDxxEGExxxxx
+xxxxxDFxxxxGExxxxx
+xxxxxDFxxxxGExxxxx
+xxxxxDFxxxxGExxxxx
+xxxxA..Dxx...Bxxxx
+xxxA.2..D1..2.Bxxx
+xxA..AA....BB..Bxx
+xxA.AxxCCCCxxB.Bxx
+xA.AxxxC2CCxxxB.Bx
+xA1xxxxxC1xxxxx1Bx
+xA.Axxxx1CxxxxB.Bx
+xA1.AxxxC1xxxB.1Bx
+xxA1.Axx.CxxB.1Bxx
+xxxA...xC.x...Bxxx
+xxxxAAA.11.BBBxxxx
+xxxxxxxx..xxxxxxxx
+  xxxxxx..xxxxxx
+    xxxc@@cxxx
+ENDMAP
+
 ###############################################################################
 # <<6>> Large (normal) Lair ending vaults.
 ###############################################################################
