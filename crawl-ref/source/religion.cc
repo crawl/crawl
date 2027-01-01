@@ -3388,6 +3388,17 @@ string cannot_join_god_reason(god_type which_god, bool include_temp, bool check_
         return god + " does not accept worship from the loveless!";
     }
 
+    if (you.get_base_mutation_level(MUT_NO_GOLD, true, include_temp, include_temp))
+    {
+        if (which_god == GOD_GOZAG)
+        {
+            return god + " does not accept service from those who have "
+                         "forsworn riches!";
+        }
+        else if (which_god == GOD_ZIN)
+            return god + " does not accept worship from those unable to tithe!";
+    }
+
     if (include_temp && !transformed_player_can_join_god(which_god) && check_gear)
     {
         if (which_god == GOD_OKAWARU)

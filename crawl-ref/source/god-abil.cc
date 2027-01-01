@@ -4907,6 +4907,10 @@ int get_sacrifice_piety(ability_type sac, bool include_skill)
         case ABIL_RU_SACRIFICE_COURAGE:
             piety_gain += 6 * you.get_mutation_level(MUT_INEXPERIENCED);
             break;
+        case ABIL_RU_SACRIFICE_WEALTH:
+            piety_gain -= you.attribute[ATTR_PURCHASES] / 100;
+            piety_gain = max(1, piety_gain);
+            break;
 
         default:
             break;
@@ -5193,6 +5197,12 @@ static void _extra_sacrifice_code(ability_type sac)
             untransform(); // XXX: maybe should warn the player pre-sac?
 
         break;
+
+    case ABIL_RU_SACRIFICE_WEALTH:
+        you.gold = 0;
+        you.force_autopickup[OBJ_GOLD][1] = AP_FORCE_OFF;
+        break;
+
     default:
         break;
     }

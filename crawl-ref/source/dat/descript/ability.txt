@@ -925,6 +925,11 @@ Sacrifice Resistance ability
 Sacrifices your resistance to extreme temperatures, causing you to become
 vulnerable to heat and cold.
 %%%%
+Sacrifice Wealth ability
+
+Sacrifices all your gold, and prevents you from gaining any gold in the future.
+This sacrifice is worth more if you have not spent much gold.
+%%%%
 Reject Sacrifices ability
 
 Rejects all offered sacrifices. Doing so means Ru will take more time

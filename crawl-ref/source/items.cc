@@ -1723,6 +1723,8 @@ void get_gold(const item_def& item, int quant, bool quiet)
 
     if (you_worship(GOD_ZIN))
         quant -= zin_tithe(item, quant, quiet);
+    if (you.has_mutation(MUT_NO_GOLD))
+        quant = 0;
     if (quant <= 0)
         return;
     you.add_gold(quant);
