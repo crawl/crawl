@@ -171,13 +171,8 @@ int player_equip_set::slot_count(equipment_slot slot, string* zero_reason,
             NO_SLOT("You don't have a head.")
         else if (you.has_mutation(MUT_NO_ARMOUR))
             NO_SLOT("That is much too large for your head.")
-        // A hack: in serpent form, we do not count the melded unrand slot even
-        // if asked to. This has the effect that serpent form with melded skull
-        // of zonguldrok has only two hat slots, not a third melded one. This
-        // is better because that third slot could never have a hat in it, but
-        // would still be counted as a slot for the purposes of Ash cursedness.
         else if (_form_slots_apply(transformation::serpent, count_default_form))
-            return 2;
+            count += 2;
         else if (you.get_mutation_level(MUT_HORNS, false) >= 3)
             NO_SLOT("You can't wear any headgear with your large horns!")
         else if (you.get_mutation_level(MUT_ANTENNAE, false) >= 3)
@@ -186,6 +181,15 @@ int player_equip_set::slot_count(equipment_slot slot, string* zero_reason,
             ++count;
 
         break;
+
+    case SLOT_EXTERNAL_HELMET:
+        // A hack: in serpent form, we do not count the melded unrand slot even
+        // if asked to. This is because we will have moved any hat from it to
+        // one of the serpent heads, so it is always empty, and we do not want
+        // to count it for the purposes of ashed cursedness.
+        if (you.form == transformation::serpent)
+            return 0;
+        return count;
 
     case SLOT_GLOVES:
         if (you.has_mutation(MUT_QUADRUMANOUS))
@@ -320,7 +324,7 @@ const static vector<equipment_slot> _flex_slots[] =
     {SLOT_WEAPON, SLOT_WEAPON_OR_OFFHAND},
     {SLOT_OFFHAND, SLOT_WEAPON_OR_OFFHAND},
     {SLOT_BODY_ARMOUR},
-    {SLOT_HELMET, SLOT_HAUNTED_AUX},
+    {SLOT_HELMET, SLOT_EXTERNAL_HELMET, SLOT_HAUNTED_AUX},
     {SLOT_GLOVES, SLOT_HAUNTED_AUX},
     {SLOT_BOOTS, SLOT_HAUNTED_AUX},
     {SLOT_BARDING},
@@ -332,6 +336,7 @@ const static vector<equipment_slot> _flex_slots[] =
     {SLOT_WEAPON_OR_OFFHAND, SLOT_WEAPON, SLOT_OFFHAND},
     {SLOT_HAUNTED_AUX, SLOT_HELMET, SLOT_GLOVES, SLOT_BOOTS, SLOT_CLOAK},
     {SLOT_TWOHANDER_ONLY},
+    {SLOT_EXTERNAL_HELMET},
 
     // NUM_EQUIP_SLOTS
     {},
@@ -342,18 +347,18 @@ const static vector<equipment_slot> _flex_slots[] =
     {SLOT_BOOTS, SLOT_BARDING},
 
     // SLOT_ALL_ARMOUR
-    {SLOT_BODY_ARMOUR, SLOT_HELMET, SLOT_GLOVES, SLOT_BOOTS, SLOT_BARDING,
+    {SLOT_BODY_ARMOUR, SLOT_HELMET, SLOT_EXTERNAL_HELMET, SLOT_GLOVES, SLOT_BOOTS, SLOT_BARDING,
      SLOT_CLOAK, SLOT_HAUNTED_AUX},
 
     // SLOT_ALL_AUX_ARMOUR
-    {SLOT_HELMET, SLOT_GLOVES, SLOT_BOOTS, SLOT_BARDING, SLOT_CLOAK, SLOT_HAUNTED_AUX},
+    {SLOT_HELMET, SLOT_EXTERNAL_HELMET, SLOT_GLOVES, SLOT_BOOTS, SLOT_BARDING, SLOT_CLOAK, SLOT_HAUNTED_AUX},
 
     // SLOT_ALL_JEWELLERY
     {SLOT_RING, SLOT_AMULET},
 
     // SLOT_ALL_EQUIPMENT
-    {SLOT_WEAPON, SLOT_OFFHAND, SLOT_BODY_ARMOUR, SLOT_HELMET, SLOT_GLOVES,
-     SLOT_BOOTS, SLOT_BARDING, SLOT_CLOAK, SLOT_RING, SLOT_AMULET, SLOT_GIZMO,
+    {SLOT_WEAPON, SLOT_OFFHAND, SLOT_BODY_ARMOUR, SLOT_HELMET, SLOT_EXTERNAL_HELMET,
+     SLOT_GLOVES, SLOT_BOOTS, SLOT_BARDING, SLOT_CLOAK, SLOT_RING, SLOT_AMULET, SLOT_GIZMO,
      SLOT_WEAPON_OR_OFFHAND, SLOT_HAUNTED_AUX},
 
     // SLOT_WEAPON_STRICT
@@ -511,6 +516,38 @@ int player_equip_set::unmelded_slot_count(equipment_slot slot) const
     return count + item_granted_slot_count(slot, false);
 }
 
+static string _no_hard_helmet_reason(bool count_default_form)
+{
+    const size_type player_size = you.body_size(PSIZE_TORSO, true);
+    // Serpents can wear helmets even if the player otherwise could not, since
+    // we suppress horns.
+    if (you.form == transformation::serpent
+        || (count_default_form && you.default_form == transformation::serpent))
+    {
+        return "";
+    }
+    if (player_size >= SIZE_LARGE)
+        return "This helmet is too small for your head.";
+    else if (player_size <= SIZE_LITTLE)
+        return "This helmet is too large for your head.";
+    else if (species::is_draconian(you.species))
+        return "You can't wear that with your reptilian head.";
+    else if (you.species == SP_OCTOPODE)
+         return "You can't wear that!";
+    else if (you.has_mutation(MUT_HORNS, false))
+        return "You can't fit that over your horns.";
+    else if (you.has_mutation(MUT_ANTENNAE, false))
+        return "You can't fit that over your antennae.";
+    else if (you.has_mutation(MUT_BEAK, false))
+        return "You can't fit that over your beak.";
+    return "";
+}
+
+bool unfitting_hard_helmet(const item_def &item, bool count_default_form)
+{
+    return is_hard_helmet(item) && !_no_hard_helmet_reason(count_default_form).empty();
+}
+
 /**
  * Returns whether the player is capable of wearing a given item.
  *
@@ -573,6 +610,14 @@ bool can_equip_item(const item_def& item, bool temp, string* veto_reason,
                     if (veto_reason)
                         *veto_reason = "You can't equip that in your current form.";
                 }
+                else if (alt_slot == SLOT_HELMET && unfitting_hard_helmet(item, !temp))
+                {
+                    // This covers the case where we have a helmet slot which
+                    // fits a hard helmet, but it is temporarily covered with
+                    // horns - e.g. a serpent in flux form with horns 1.
+                    if (veto_reason)
+                        *veto_reason = _no_hard_helmet_reason(!temp);
+                }
                 else
                 {
                     found_slot = true;
@@ -586,7 +631,11 @@ bool can_equip_item(const item_def& item, bool temp, string* veto_reason,
 
         // Didn't find any suitable slot.
         if (!found_slot)
+        {
+            if (veto_reason && veto_reason->empty() && is_hard_helmet(item))
+                *veto_reason = _no_hard_helmet_reason(!temp);
             return false;
+        }
     }
 
     // Now that we know that the player has access to a slot of an appropriate
@@ -603,29 +652,6 @@ bool can_equip_item(const item_def& item, bool temp, string* veto_reason,
                 NO_EQUIP(make_stringf("That is too %s for you to equip!",
                                             (bad_size > 0) ? "large" : "small"))
             }
-        }
-
-        if (is_hard_helmet(item))
-        {
-            // Allow serpent form to wear helmets even if the underlying player
-            // could not (since the current implement of hat/helmet limitations
-            // is buggy otherwise).
-            if (you.form == transformation::serpent)
-                return true;
-            if (player_size >= SIZE_LARGE)
-                NO_EQUIP("This helmet is too small for your head.")
-            else if (player_size <= SIZE_LITTLE)
-                NO_EQUIP("This helmet is too large for your head.")
-            else if (species::is_draconian(you.species))
-                NO_EQUIP("You can't wear that with your reptilian head.")
-            else if (you.species == SP_OCTOPODE)
-                NO_EQUIP("Your can't wear that!")
-            else if (you.has_mutation(MUT_HORNS, temp))
-                NO_EQUIP("You can't fit that over your horns.")
-            else if (you.has_mutation(MUT_ANTENNAE, temp))
-                NO_EQUIP("You can't fit that over your antennae.")
-            else if (you.has_mutation(MUT_BEAK, temp))
-                NO_EQUIP("You can't fit that over your beak.")
         }
     }
     else if (item.base_type == OBJ_WEAPONS)
@@ -725,72 +751,21 @@ void player_equip_set::update()
 // This is an ordering of slots such that every slot of every item-granter
 // comes before the item it grants. If we ever don't have such an order, then
 // we could have a granting loop, which is illegal.
-static vector<equipment_slot> _compute_dag_ordered_slots()
-{
-    // Map from equip slots to all slots that grant them.
-    vector<vector<equipment_slot>> grants(NUM_EQUIP_SLOTS);
-    FixedVector<int, NUM_EQUIP_SLOTS> num_granters;
-    num_granters.init(0);
-
-    for (int i = UNRAND_START + 1; i < UNRAND_LAST; ++i)
-    {
-        const vector<granted_slot>& granted = unrand_granted_slots(i);
-        if (granted.empty())
-            continue;
-
-        // get_all_item_slots() needs an item, not an unrand index.
-        item_def granter;
-        granter.base_type = get_unrand_entry(i)->base_type;
-        granter.sub_type = get_unrand_entry(i)->sub_type;
-        granter.unrand_idx = i;
-        granter.flags |= ISFLAG_UNRANDART;
-
-        for (equipment_slot occupied : get_all_item_slots(granter))
-        {
-            for (equipment_slot slot : get_alternate_slots(occupied))
-            {
-                for (const granted_slot& grant : granted)
-                {
-                    grants[slot].push_back(grant.slot);
-                    ++num_granters[grant.slot];
-                }
-            }
-        }
-    }
-
-    // Repeatedly add all slots with all their granters already in the order.
-    vector<equipment_slot> order;
-    FixedVector<bool, NUM_EQUIP_SLOTS> placed;
-    placed.init(false);
-    bool changed = true;
-    while (changed)
-    {
-        changed = false;
-        for (int i = SLOT_FIRST_STANDARD; i < NUM_EQUIP_SLOTS; ++i)
-        {
-            const equipment_slot slot = static_cast<equipment_slot>(i);
-            if (placed[slot] || num_granters[slot] > 0)
-                continue;
-
-            order.push_back(slot);
-            placed[slot] = true;
-            changed = true;
-
-            for (equipment_slot granted : grants[slot])
-                --num_granters[granted];
-        }
-    }
-
-    // Any slot left over is part of a granting loop, which must not happen.
-    ASSERT((int)order.size() == NUM_EQUIP_SLOTS - SLOT_FIRST_STANDARD);
-
-    return order;
-}
-
 static const vector<equipment_slot>& _dag_ordered_slots()
 {
-    static const vector<equipment_slot> order = _compute_dag_ordered_slots();
-    return order;
+    static const vector<equipment_slot> ret = {
+        // Never granted.
+        SLOT_WEAPON, SLOT_OFFHAND, SLOT_BODY_ARMOUR, SLOT_BOOTS, SLOT_BARDING,
+        SLOT_GIZMO, SLOT_WEAPON_OR_OFFHAND, SLOT_HAUNTED_AUX,
+        SLOT_TWOHANDER_ONLY, SLOT_CLOAK,
+        // One-hop grantees. Count external helmets as granted because of hat
+        // swapping trickery.
+        SLOT_HELMET, SLOT_EXTERNAL_HELMET, SLOT_AMULET, SLOT_GLOVES,
+        // Two-hop grantees.
+        SLOT_RING,
+    };
+    ASSERT(ret.size() == NUM_EQUIP_SLOTS - SLOT_FIRST_STANDARD);
+    return ret;
 }
 
 // Meld a single equipment slot.
@@ -911,11 +886,25 @@ void player_equip_set::reconcile_form_change(transformation target,
 
             ASSERT(meldable >= 0);
 
+            if (slot == SLOT_HELMET)
+                scratch.maybe_reseat_headgear();
+
             vector<player_equip_entry*> occupants;
             for (player_equip_entry& entry : scratch.items)
             {
                 if (entry.slot == slot && !entry.melded)
-                    occupants.push_back(&entry);
+                {
+                    // Meld helmets that we can't use, but could in our default
+                    // form, e.g. for serpents in flux form with horns 1.
+                    if (entry.slot == SLOT_HELMET
+                        && unfitting_hard_helmet(entry.get_item(), false)
+                        && !unfitting_hard_helmet(entry.get_item(), true))
+                    {
+                        entry.melded = true;
+                    }
+                    else
+                        occupants.push_back(&entry);
+                }
             }
 
             // Take from the end, so that the gear put on most recently is the
@@ -958,7 +947,11 @@ void player_equip_set::reconcile_form_change(transformation target,
 
     // Now do the actual melding.
     for (size_t i = 0; i < items.size(); ++i)
+    {
         items[i].melded = scratch.items[i].melded;
+        // Helmets may have jumped slots.
+        items[i].slot = scratch.items[i].slot;
+    }
 
     update();
 
@@ -1198,6 +1191,8 @@ int needs_chain_removal(equipment_slot slot, vector<item_def*>& to_replace,
     unwind_var<player_equip_set> unwind_eq(you.equipment);
     for (item_def* removing : already_removing)
         you.equipment.remove(*removing);
+    // Move hats off the skull.
+    you.equipment.maybe_reseat_headgear();
 
     const int usable = you.equipment.unmelded_slot_count(slot);
     const int new_num_slots = melded
@@ -1205,6 +1200,32 @@ int needs_chain_removal(equipment_slot slot, vector<item_def*>& to_replace,
                                 - usable
                               : usable;
 
+    // If we are removing the skull of zonguldrok, allow removing a main hat
+    // instead, if our skull hat can fit in its slot. Do this first so that we
+    // prefer to remove the hat on the skull if there is no choice.
+    if (slot == SLOT_EXTERNAL_HELMET)
+    {
+        const player_equip_entry *skull_hat = nullptr;
+        for (const player_equip_entry& entry : you.equipment.items)
+        {
+            if (entry.slot == SLOT_EXTERNAL_HELMET)
+                skull_hat = &entry;
+        }
+        if (skull_hat)
+        {
+            for (const player_equip_entry& entry : you.equipment.items)
+            {
+                if (entry.slot != SLOT_HELMET || entry.melded != melded)
+                    continue;
+                if (you.equipment.headgear_fits_in_other_slot(*skull_hat, &entry))
+                {
+                    item_def& eq = entry.get_item();
+                    if (cursed_okay || !eq.cursed())
+                        to_replace.push_back(&eq);
+                }
+            }
+        }
+    }
     int count = 0;
     for (const player_equip_entry& entry : you.equipment.items)
     {
@@ -1278,10 +1299,6 @@ static void _add_forced_removals(vector<player_equip_entry*>& candidates,
  * and then items without things like {Contam} or {Fragile}. Otherwise, it will
  * pick the first it sees.
  *
- * @param force_full_check   If true, checks all slots for items that shouldn't
- *                           be able to fit, rather than only looking at slots
- *                           whose capacity has changed since the last call to
- *                           ::update()
  * @param num_direct[out]    If non-null, set to the number of items removed
  *                           directly (ie: the leading entries of the returned
  *                           vector); the rest are due to lost slots.
@@ -1289,8 +1306,7 @@ static void _add_forced_removals(vector<player_equip_entry*>& candidates,
  * @return A vector of references to all items that must be removed for the
  *         player's current state to become valid again.
  */
-vector<item_def*> player_equip_set::get_forced_removal_list(bool force_full_check,
-                                                            size_t* num_direct)
+vector<item_def*> player_equip_set::get_forced_removal_list(size_t* num_direct)
 {
     vector<item_def*> to_remove;
 
@@ -1298,7 +1314,8 @@ vector<item_def*> player_equip_set::get_forced_removal_list(bool force_full_chec
     // (eg: horns 1 blocking a helmet). These *must* all be removed.
     for (const player_equip_entry& entry : items)
     {
-        if (!can_equip_item(entry.get_item()))
+        if (!can_equip_item(entry.get_item())
+            || (entry.slot == SLOT_HELMET && unfitting_hard_helmet(entry.get_item())))
         {
             // But check that this isn't a duplicate one.
             item_def* item = &entry.get_item();
@@ -1318,9 +1335,6 @@ vector<item_def*> player_equip_set::get_forced_removal_list(bool force_full_chec
 
     for (int i = SLOT_UNUSED; i < NUM_EQUIP_SLOTS; ++i)
     {
-        if (!force_full_check && new_num_slots[i] >= num_slots[i])
-            continue;
-
         const equipment_slot slot = static_cast<equipment_slot>(i);
 
         vector<player_equip_entry*> unmelded;
@@ -1715,6 +1729,106 @@ void player_equip_set::swap_offhand_weapon_to_main()
     }
 }
 
+/*
+* Does this entry fit in the other headgear slot, optionally ignoring another
+* entry?
+*/
+bool player_equip_set::headgear_fits_in_other_slot(
+    const player_equip_entry &entry, const player_equip_entry *to_ignore) const
+{
+    equipment_slot target_slot = entry.slot == SLOT_HELMET ? SLOT_EXTERNAL_HELMET : SLOT_HELMET;
+    if (target_slot == SLOT_HELMET && unfitting_hard_helmet(entry.get_item(), false))
+        return false;
+    int unmelded_capacity = unmelded_slot_count(target_slot);
+    int total_capacity = slot_count(target_slot, nullptr, true);
+    int melded = 0;
+    int unmelded = 0;
+    for (const player_equip_entry& other_entry : items)
+    {
+        if (&other_entry == to_ignore)
+            continue;
+        if (other_entry.slot == target_slot)
+        {
+            if (other_entry.melded)
+                melded++;
+            else
+                unmelded++;
+        }
+    }
+    // Must have total capacity for all items, and for unmelded items must also
+    // have unmelded capacity.
+    if (total_capacity <= melded + unmelded)
+        return false;
+    if (!entry.melded && unmelded_capacity <= unmelded)
+        return false;
+    return true;
+}
+
+/**
+ * Attempts to find a new slot for any hat that won't fit in its current one.
+ */
+void player_equip_set::maybe_reseat_headgear()
+{
+    player_equip_entry *bad_helmet = nullptr;
+    for (const equipment_slot slot : {SLOT_HELMET, SLOT_EXTERNAL_HELMET})
+    {
+        size_t unmelded_capacity = unmelded_slot_count(slot);
+        size_t total_capacity = slot_count(slot, nullptr, true);
+        vector<player_equip_entry*> unmelded;
+        vector<player_equip_entry*> melded;
+
+        for (player_equip_entry& entry : items)
+        {
+            if (entry.slot == slot)
+            {
+                (entry.melded ? melded : unmelded).push_back(&entry);
+                if (slot == SLOT_HELMET && unfitting_hard_helmet(entry.get_item(), false))
+                    bad_helmet = &entry;
+            }
+        }
+
+        // Look for an item that overflows the slots
+        if (!bad_helmet)
+        {
+            if (unmelded.size() > unmelded_capacity)
+                bad_helmet = unmelded[unmelded_capacity];
+            else if (melded.size() + unmelded.size() > total_capacity)
+            {
+                int index = total_capacity - unmelded.size();
+                bad_helmet = melded[index];
+            }
+        }
+    }
+
+    if (!bad_helmet)
+        return;
+
+    equipment_slot target_slot = bad_helmet->slot == SLOT_HELMET
+        ? SLOT_EXTERNAL_HELMET
+        : SLOT_HELMET;
+    // Try just moving it across.
+    if (headgear_fits_in_other_slot(*bad_helmet))
+        bad_helmet->slot = target_slot;
+    else
+    {
+        // Try swapping with an item. This may be of a different meldedness, as
+        // a melded item may be occupying an unmelded slot.
+        for (player_equip_entry& candidate : items)
+        {
+            if (candidate.slot != target_slot)
+                continue;
+            // Check each can move to the other's slot.
+            if (headgear_fits_in_other_slot(*bad_helmet, &candidate)
+                && headgear_fits_in_other_slot(candidate, bad_helmet))
+            {
+                candidate.slot = bad_helmet->slot;
+                bad_helmet->slot = target_slot;
+                return;
+            }
+        }
+    }
+}
+
 /**
  * Recalculate the player's max hp and set the current hp based on the %change
  * of max hp. This has resulted from our having equipped an artefact that
@@ -1817,6 +1931,10 @@ bool unequip_item(item_def& item, bool msg, bool skip_effects,
     const int item_slot = item.link;
     bool was_melded = item_is_melded(item);
     you.equipment.remove(item);
+    // Move hats off a removed skull. This doesn't just need calling for the
+    // skull itself, because if we remove a skull and a hat, the move is only
+    // possible after both are gone.
+    you.equipment.maybe_reseat_headgear();
     you.equipment.update();
 
     if (!skip_effects)
@@ -2449,9 +2567,9 @@ static void _zonguldrok_comment_on_hat(const item_def& hat)
     // Make sure this is the hat actually *on* Zonguldrok (which for now we
     // consider to be 'your last one'. It's possible in the future, this may
     // become untrue.)
-    vector<item_def*> hats = you.equipment.get_slot_items(SLOT_HELMET);
+    vector<item_def*> hats = you.equipment.get_slot_items(SLOT_EXTERNAL_HELMET);
     if (hats.empty()
-        || (int)hats.size() != you.equipment.unmelded_slot_count(SLOT_HELMET)
+        || (int)hats.size() != you.equipment.unmelded_slot_count(SLOT_EXTERNAL_HELMET)
         || &hat != hats.back())
     {
         return;

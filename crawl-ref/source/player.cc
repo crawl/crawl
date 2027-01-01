@@ -7182,7 +7182,7 @@ player_stats player::preview_stats_in_specific_form(int scale, const item_def& t
     you.equipment.reconcile_form_change(which_trans, true);
 
     // Pretend incompatible items fell away.
-    vector<item_def*> forced_remove = you.equipment.get_forced_removal_list(true);
+    vector<item_def*> forced_remove = you.equipment.get_forced_removal_list();
     for (item_def* item : forced_remove)
         you.equipment.remove(*item);
 

@@ -121,11 +121,14 @@ struct player_equip_set
     int item_granted_slot_count(equipment_slot slot, bool count_melded) const;
     int unmelded_slot_count(equipment_slot slot) const;
 
-    vector<item_def*> get_forced_removal_list(bool force_full_check = false,
-                                              size_t* num_direct = nullptr);
+    vector<item_def*> get_forced_removal_list(size_t* num_direct = nullptr);
 
     void shift_twohander_to_slot(equipment_slot new_slot);
     void swap_offhand_weapon_to_main();
+    void maybe_reseat_headgear();
+    bool headgear_fits_in_other_slot(
+        const player_equip_entry &entry,
+        const player_equip_entry *to_ignore = nullptr) const;
 
 private:
     void handle_melding(const vector<item_def*>& to_meld);
@@ -145,6 +148,7 @@ const vector<equipment_slot>& get_alternate_slots(equipment_slot slot);
 bool can_equip_item(const item_def& item, bool temp = false,
                     string* veto_reason = nullptr,
                     bool* god_forbids = nullptr);
+bool unfitting_hard_helmet(const item_def &item, bool count_default_form = true);
 
 // XXX: the msg flag isn't implemented in all cases.
 void equip_item(equipment_slot slot, int item_slot, bool msg=true,

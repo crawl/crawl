@@ -3131,7 +3131,10 @@ vector<equipment_slot> get_all_item_slots(const item_def& item)
                     return {SLOT_CLOAK};
 
             case SLOT_HELMET:
-                return {SLOT_HELMET};
+                if (unfitting_hard_helmet(item))
+                    return {SLOT_EXTERNAL_HELMET};
+                else
+                    return {SLOT_HELMET};
 
             case SLOT_GLOVES:
                 if (is_unrandom_artefact(item,UNRAND_CRAB_CLAWS))
@@ -3812,7 +3815,7 @@ const vector<granted_slot>& unrand_granted_slots(int unrand_idx)
     static const vector<granted_slot> one_ring   = {{SLOT_RING, 1}};
     static const vector<granted_slot> two_rings  = {{SLOT_RING, 2}};
     static const vector<granted_slot> one_amulet = {{SLOT_AMULET, 1}};
-    static const vector<granted_slot> one_helmet = {{SLOT_HELMET, 1}};
+    static const vector<granted_slot> one_helmet = {{SLOT_EXTERNAL_HELMET, 1}};
     static const vector<granted_slot> one_gloves = {{SLOT_GLOVES, 1}};
 
     switch (unrand_idx)

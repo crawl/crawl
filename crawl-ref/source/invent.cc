@@ -1217,7 +1217,9 @@ const char* equip_slot_name(equipment_slot type, bool terse)
     {
     case SLOT_WEAPON:      return "Weapon";
     case SLOT_CLOAK:       return "Cloak";
-    case SLOT_HELMET:      return "Helmet";
+    case SLOT_HELMET:
+    case SLOT_EXTERNAL_HELMET:
+        return "Helmet";
     case SLOT_GLOVES:      return "Gloves";
     case SLOT_BOOTS:       return "Boots";
     case SLOT_WEAPON_OR_OFFHAND:

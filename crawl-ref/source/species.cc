@@ -755,6 +755,7 @@ void change_species_to(species_type sp)
     update_vision_range(); // for Ba, and for Ko
 
     // Update equipment slots for new species, then quietly remove unsuitable items.
+    you.equipment.maybe_reseat_headgear();
     vector<item_def*> to_remove = you.equipment.get_forced_removal_list();
     for (item_def* item : to_remove)
     {

@@ -1885,7 +1885,7 @@ static bool _flying_in_new_form(transformation which_trans, const item_def* tali
     you.equipment.reconcile_form_change(which_trans, true);
 
     // Pretend incompatible items fell away.
-    vector<item_def*> forced_remove = you.equipment.get_forced_removal_list(true);
+    vector<item_def*> forced_remove = you.equipment.get_forced_removal_list();
     for (item_def* item : forced_remove)
         you.equipment.remove(*item);
 
@@ -1955,7 +1955,7 @@ bool transforming_is_unsafe(transformation which_trans)
     you.equipment.reconcile_form_change(which_trans, true);
 
     // Pretend incompatible items fell away.
-    vector<item_def*> forced_remove = you.equipment.get_forced_removal_list(true);
+    vector<item_def*> forced_remove = you.equipment.get_forced_removal_list();
     for (item_def* item : forced_remove)
     {
         // Now see if any of them would break if they did so.
@@ -2520,7 +2520,7 @@ void untransform(bool skip_move, bool scale_hp)
     // were wearing, calculate that now and make them fall off. Slots granted by
     // the form we will return to are still ours, so anything left over here has
     // lost its slot for good, whatever we are about to turn into.
-    vector<item_def*> forced_remove = you.equipment.get_forced_removal_list(true);
+    vector<item_def*> forced_remove = you.equipment.get_forced_removal_list();
     for (item_def* item : forced_remove)
     {
         mprf("%s falls away%s!", item->name(DESC_YOUR).c_str(),
