@@ -1629,3 +1629,52 @@ xxxxxxxxxxxxxxxxxxxxx..<..xxxxxxxxxxxxxxxxxxxxxx
 xxxxxxxxxxxxxxxxxxxxxx....xxxxxxxxxxxxxxxxxxxxxx
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ENDMAP
+###############################################################################
+
+###############################################################################
+# Slimecano! Similar to some of the early portal maps based around a singular
+# strong threat, this places one rockslime behind a runed door and a few weaker
+# volcano enemies outside. Most of the loot, which includes a Jiyva altar, will
+# require dealing with the rockslime.
+
+NAME:    hellmonk_slimecano
+TAGS:    no_item_gen no_monster_gen
+ORIENT:  encompass
+WEIGHT:  10
+KITEM:  h = hell knight skeleton
+KITEM:  i = ogre skeleton / salamander skeleton / centaur skeleton
+KMONS:  4 = rockslime
+KFEAT:  _ = altar_jiyva
+NSUBST:  ~ = 2:d / 2:e / 2:f / 4:g / 6:$ / *:.
+NSUBST: 1 = 3:1 / 3=1. / *:., 2 = 2:2 / 2:1 / *=1.
+NSUBST: i = 1:h / 10=i. / *:.
+: fiery_guardians(_G, true)
+: volcano_setup(_G)
+MAP
+            xxxxxxxxxxx
+          xxxxyyxxx<~~xxxx
+         xxxx....yx~22..yxx
+        xxxy..A..yxx..LL..xx
+       xxy....<....xx1LlL1.xx
+      xxy..i.......yx..lll..x
+      xxy....ccc....xx.lllLyx
+      xy...ccc<ccc.iyxy.LlLyx
+      xy..cc~c_c~cc.yx.LllL1x
+   xxxxyi.c~~c~c~~c..+.LLL..x
+  xx.xx...c~~c~c~~c..x....yxx
+ xx.y.+...c.......c..xxxy.xx
+xx.y.xx...c..L4L..c.yyyxxxxx
+x..1xxxy.ic.LlLlLic....yxxxx
+x1.xxxxy..ci.lll..c.yy.yxxxx
+xx..xxxy..cc..i..cc.yyiiyxxx
+xxy.xxxy...cci.icc..yy.iyxxx
+xxy2xxxy....cc=cc......yyxxx
+xx~~xxxy.i......i....yyyxxxx
+xx<xxxxx..i.i.i...xx+xxxxxx
+xxxxxxxx+xx..ii..yx....xxx
+xxxxxxx...xx+xxx+xx...xxx
+    xxx...x...x...+11xxx
+     xxxx1+.2.+.2.xxxxxx
+      xxxxx1~1x1~.xxxx
+        xxxxxxxxxxx
+ENDMAP
