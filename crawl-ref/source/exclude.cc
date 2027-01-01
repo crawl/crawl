@@ -704,6 +704,7 @@ void marshallExcludes(writer& outf, const exclude_set& excludes)
             marshallString(outf, ex.desc);
             // XXX: marshall travel_exclude::vault?
         }
+        marshallSet(outf, excludes.exclude_points, marshallCoord);
     }
 }
 
@@ -722,5 +723,9 @@ void unmarshallExcludes(reader& inf, int minorVersion, exclude_set &excludes)
             const string desc      = unmarshallString(inf);
             excludes.add_exclude(c, radius, autoexcl, desc);
         }
+#if TAG_MAJOR_VERSION == 34
+        if (minorVersion >= TAG_MINOR_SAVE_EXCLUDE_POINTS)
+#endif
+            unmarshallSet(inf, excludes.exclude_points, unmarshallCoord);
     }
 }

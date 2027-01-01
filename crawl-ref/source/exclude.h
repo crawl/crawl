@@ -23,6 +23,12 @@ void set_exclude(const coord_def &p, int radius = LOS_RADIUS,
 void maybe_remove_autoexclusion(const coord_def &p);
 void clear_excludes();
 
+class exclude_set;
+class writer;
+class reader;
+void marshallExcludes(writer& outf, const exclude_set& excludes);
+void unmarshallExcludes(reader& inf, int minorVersion, exclude_set& excludes);
+
 class travel_exclude
 {
 public:
@@ -92,6 +98,9 @@ private:
     exclmap exclude_roots;
     exclset exclude_points;
 
+    friend void marshallExcludes(writer& outf, const exclude_set& excludes);
+    friend void unmarshallExcludes(reader& inf, int minorVersion, exclude_set& excludes);
+
 private:
     void add_exclude_points(travel_exclude& ex);
 };
@@ -99,8 +108,3 @@ private:
 extern exclude_set curr_excludes; // in travel.cc
 
 bool is_excluded(const coord_def &p, const exclude_set &exc = curr_excludes);
-
-class writer;
-class reader;
-void marshallExcludes(writer& outf, const exclude_set& excludes);
-void unmarshallExcludes(reader& inf, int minorVersion, exclude_set& excludes);

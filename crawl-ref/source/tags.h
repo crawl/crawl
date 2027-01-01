@@ -106,6 +106,15 @@ void marshall_level_id(writer& th, const level_id& id);
 void marshallUnsigned(writer& th, uint64_t v);
 void marshallSigned(writer& th, int64_t v);
 
+template <typename data>
+void marshallSet(writer &th, const set<data> &s,
+                 void (*marshall)(writer &, const data &))
+{
+    marshallInt(th, s.size());
+    for (const data &elt : s)
+        marshall(th, elt);
+}
+
 /* ***********************************************************************
  * reader API
  * *********************************************************************** */
@@ -178,6 +187,16 @@ template<typename T>
 static inline void unmarshallSigned(reader& th, T& v)
 {
     v = (T)unmarshallSigned(th);
+}
+
+template <typename data, typename set>
+void unmarshallSet(reader &th, set &dset,
+                   data (*data_unmarshall)(reader &))
+{
+    dset.clear();
+    int len = unmarshallInt(th);
+    for (int i = 0; i < len; ++i)
+        dset.insert(data_unmarshall(th));
 }
 
 void marshallMapCell (writer &, const map_cell &);

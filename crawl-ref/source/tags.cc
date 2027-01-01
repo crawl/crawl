@@ -533,15 +533,6 @@ static void _marshall_as_int(writer& th, const T& t)
     marshallInt(th, static_cast<int>(t));
 }
 
-template <typename data>
-void marshallSet(writer &th, const set<data> &s,
-                 void (*marshall)(writer &, const data &))
-{
-    marshallInt(th, s.size());
-    for (const data &elt : s)
-        marshall(th, elt);
-}
-
 template<typename key, typename value>
 void marshallMap(writer &th, const map<key,value>& data,
                  void (*key_marshall)(writer&, const key&),
@@ -607,16 +598,6 @@ static void _marshall_level_pos(writer& th, const level_pos& lpos)
     marshallInt(th, lpos.pos.x);
     marshallInt(th, lpos.pos.y);
     marshall_level_id(th, lpos.id);
-}
-
-template <typename data, typename set>
-void unmarshallSet(reader &th, set &dset,
-                   data (*data_unmarshall)(reader &))
-{
-    dset.clear();
-    int len = unmarshallInt(th);
-    for (int i = 0; i < len; ++i)
-        dset.insert(data_unmarshall(th));
 }
 
 template<typename key, typename value, typename map>

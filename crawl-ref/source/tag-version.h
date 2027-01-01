@@ -377,6 +377,7 @@ enum tag_minor_version
     TAG_MINOR_FIX_BAD_SKILL_XP,    // Fix up games that had bad you.skill_exp_spent from a experience potion bug
     TAG_MINOR_XOM_BLESSING_BUMP,   // Bump the enum index of Xom blessings to make future edits easier
     TAG_MINOR_FIX_BAD_SKILL_XP_2,  // Fix up games where skill experience spent overflowed
+    TAG_MINOR_SAVE_EXCLUDE_POINTS, // Save the excluded points for a level
 #endif
     NUM_TAG_MINORS,
     TAG_MINOR_VERSION = NUM_TAG_MINORS - 1
