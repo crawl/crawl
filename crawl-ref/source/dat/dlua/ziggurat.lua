@@ -192,7 +192,7 @@ end
 -- Lair, Snake, Swamp, Shoals, Spider, Slime,
 -- Orc, Elf, Vaults, Crypt, Tomb,
 -- Abyss, Gehenna, Cocytus, Dis, Tartarus,
--- Fire, Ice, Air, Earth, Negative Energy, Acid, Holy, Chaos,
+-- Fire, Ice, Air, Earth, Negative Energy, Acid, Poison, Holy, Chaos,
 -- Giants, Dragons, Draconians, Archers, Conjurers, Summoners,
 -- Pan, Lair Roulette, Vestibule / all Hells
 -- By using spec_fn to wrap monster-spec functions, monster weights
@@ -395,6 +395,15 @@ mset(with_props(spec_fn(function ()
          "yellow draconian annihilator w:" .. d .. " / " ..
          "caustic shrike w:" .. d .. " / acid blob w:" .. d + 5 .. " / " ..
          e .. "-headed slymdra w:" .. -5 + d * 3 .. " / orb of entropy w:" .. f
+end), { weight = 2 }))
+
+mset(with_props(spec_fn(function ()
+  local d = 10 + you.zigs_completed() * 16
+  local e = 10 + you.zigs_completed() * you.zigs_completed() * 8
+  return "redback w:5 / swamp dragon / naga ritualist / mongrel wurm / " ..
+         "formless jellyfish / green draconian / putrid mouth / occultist w:1 / " ..
+         "tengu reaver w:" .. d - 5 .. " / green death w:" .. d .. " / " ..
+         "roaming sludgefish w:" .. d .. " / green draconian annihilator w:" .. e
 end), { weight = 2 }))
 
 mset(with_props(spec_fn(function ()
