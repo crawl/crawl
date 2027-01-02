@@ -24,6 +24,10 @@ enum equipment_slot
     SLOT_TWOHANDER_ONLY,        // Fortress Crab's slot for a two-hander (but
                                 // not a shield)
 
+    // A helmet on an item. We don't just make this SLOT_HELMET because it can
+    // always wear a hard helmet.
+    SLOT_EXTERNAL_HELMET,
+
     // End of the 'real' equip slots.
     NUM_EQUIP_SLOTS,
 

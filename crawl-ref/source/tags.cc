@@ -1611,7 +1611,8 @@ void tag_read(reader &inf, tag_type tag_id)
         // because they might cause you to lose flight. That will check
         // the terrain below you and crash if the map hasn't loaded yet.
         {
-            vector<item_def*> to_remove = you.equipment.get_forced_removal_list(true, true);
+            you.equipment.maybe_reseat_headgear();
+            vector<item_def*> to_remove = you.equipment.get_forced_removal_list();
             for (item_def* item : to_remove)
                 unequip_item(*item);
         }

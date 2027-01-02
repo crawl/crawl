@@ -268,6 +268,7 @@ string item_def::name(description_level_type descrip, bool terse, bool ident,
                 case SLOT_OFFHAND:
                 case SLOT_CLOAK:
                 case SLOT_HELMET:
+                case SLOT_EXTERNAL_HELMET:
                 case SLOT_GLOVES:
                 case SLOT_BOOTS:
                 case SLOT_BARDING:

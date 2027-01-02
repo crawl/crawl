@@ -270,27 +270,32 @@ static void _print_version()
 }
 
 // Output a short list of currently equipped items to the message log.
-static void _list_equipment(equipment_slot first_slot, equipment_slot last_slot)
+static void _list_equipment(const vector<equipment_slot> &slots)
 {
     string jstr;
     ostringstream estr;
 
     vector<string> entries;
     int max_len = 0;
-    for (int j = first_slot; j <= last_slot; j++)
+    for (const equipment_slot i : slots)
     {
-        const equipment_slot i = static_cast<equipment_slot>(j);
         const int num_slots = you.equipment.num_slots[i];
         if (num_slots == 0)
             continue;
 
-        if (slot_is_melded(i))
+        const int usable = you.equipment.unmelded_slot_count(i);
+        if (usable == 0)
         {
             entries.emplace_back(make_stringf("<darkgrey>[%s melded]</darkgrey>", equip_slot_name(i, true)));
             continue;
         }
 
         vector<player_equip_entry> items = you.equipment.get_slot_entries(i);
+
+        int free_usable = usable;
+        for (const player_equip_entry& entry : items)
+            if (!entry.melded)
+                --free_usable;
 
         for (int num = 0; num < num_slots; ++num)
         {
@@ -306,7 +311,13 @@ static void _list_equipment(equipment_slot first_slot, equipment_slot last_slot)
 
             if (num >= (int)items.size())
             {
-                estr << "<lightgrey>(nothing)</lightgrey>";
+                if (free_usable <= 0)
+                    estr << "<darkgrey>(unavailable)</darkgrey>";
+                else
+                {
+                    estr << "<lightgrey>(nothing)</lightgrey>";
+                    --free_usable;
+                }
                 entries.emplace_back(estr.str());
                 continue;
             }
@@ -363,15 +374,16 @@ static void _list_equipment(equipment_slot first_slot, equipment_slot last_slot)
 
 void list_armour()
 {
-    _list_equipment(SLOT_MIN_ARMOUR, SLOT_MAX_ARMOUR);
-    // Show haunted slots plus normal offhand slot for poltergeists.
-    if (you.has_mutation(MUT_FORMLESS))
-        _list_equipment(SLOT_HAUNTED_AUX, SLOT_HAUNTED_AUX);
+    _list_equipment({
+            SLOT_OFFHAND, SLOT_BODY_ARMOUR, SLOT_HELMET, SLOT_EXTERNAL_HELMET,
+            SLOT_GLOVES, SLOT_BOOTS, SLOT_BARDING, SLOT_CLOAK,
+            SLOT_HAUNTED_AUX
+        });
 }
 
 void list_jewellery()
 {
-    _list_equipment(SLOT_RING, SLOT_GIZMO);
+    _list_equipment({SLOT_RING, SLOT_AMULET, SLOT_GIZMO});
 }
 
 static const char *targeting_help_1 =

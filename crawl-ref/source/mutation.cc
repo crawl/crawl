@@ -1440,8 +1440,10 @@ int mut_check_conflict(mutation_type mut, bool innate_only)
 static void _maybe_remove_equipment(mutation_type mut)
 {
     size_t num_direct;
+    // First move around any hats that need it.
+    you.equipment.maybe_reseat_headgear();
     vector<item_def*> to_remove =
-        you.equipment.get_forced_removal_list(false, false, &num_direct);
+        you.equipment.get_forced_removal_list(&num_direct);
 
     for (size_t i = 0; i < to_remove.size(); ++i)
     {
@@ -1561,6 +1563,8 @@ static bool _ashenzari_blocks(mutation_type mutat)
     you.mutation[mutat] += 1;
 
     item_def* cursed_item = nullptr;
+    // Note that this deliberately does not reseat headgear - having a cursed
+    // helmet jump onto a temporarily-held skull is undesirable.
     vector<item_def*> items = you.equipment.get_forced_removal_list();
     for (item_def* item : items)
     {
